@@ -16,7 +16,7 @@
 - Platform: Windows 10/11 x64; not Windows ARM64. Release stage: 0.1.0-preview.1.
 - Candidate selection: press Down after the character. Language switching: tap CapsLock. Capitalization: hold CapsLock for about 500 ms, toggling at the threshold.
 - Plain Enter can commit unfinished Bopomofo. Toned Bopomofo appears after Chinese candidates.
-- Floating emoji palette: Ctrl+Alt+E, 3,944 sequences including variants; 2,840 matched Fluent images. Rendering after insertion belongs to the receiving application/device.
+- Floating emoji palette: Ctrl+Alt+E, 3,944 Google Noto Color Emoji sequences (skin-tone variants grouped and selectable via right-click or long-press). Rendering after insertion belongs to the receiving application/device.
 - Added integration code: GPL-2.0. Upstreams retain their own MIT/LGPL/Unicode terms; IDS-derived data retains GPLv2. Do not describe the whole distribution as MIT-only.
 - Local processing; no personal dictionary or typing history is distributed.
 
