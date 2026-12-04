@@ -13,7 +13,7 @@
 ## Verified product facts
 - Chinese name: ㄅㄆMac ㄈ. English name: bopo MAC fo.
 - Maintainer: MAKOTO LAB / lancer1234. Core upstreams: McBopomofoWeb, PIME and libIME2.
-- Platform: Windows 10/11 x64; not Windows ARM64. Release stage: 0.1.0-preview.1.
+- Platform: Windows 10/11 x64; not Windows ARM64. Release stage: 0.2.0-preview.1.
 - Candidate selection: press Down after the character. Language switching: tap CapsLock. Capitalization: hold CapsLock for about 500 ms, toggling at the threshold.
 - Plain Enter can commit unfinished Bopomofo. Toned Bopomofo appears after Chinese candidates.
 - Floating emoji palette: Ctrl+Alt+E, 3,944 Google Noto Color Emoji sequences (skin-tone variants grouped and selectable via right-click or long-press). Rendering after insertion belongs to the receiving application/device.
