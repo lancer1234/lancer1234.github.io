@@ -13,6 +13,6 @@
 
 ## RemoteInputBridge
 
-- [Official project page](https://makotolab.tw/projects/remote-input-bridge/): local Wi-Fi wireless typing and Windows clipboard companion for iPhone, iPad, iPhone Duo, and Windows.
-- [Public Windows repository](https://github.com/lancer1234/RemoteInputBridge): open-source Windows bridge with built-in web UI (no app required).
-- [Project facts](https://makotolab.tw/projects/remote-input-bridge/llms.txt): architecture, optional iOS companion details, and local-first privacy boundaries.
+- [Official project page](https://makotolab.tw/projects/remote-input-bridge/): local Wi-Fi wireless typing, clipboard sync, media remote, virtual Xbox 360 / PS4 gamepad, and multi-touch trackpad for iPhone, iPad, iPhone Duo, and Windows 10/11.
+- [Public Windows repository](https://github.com/lancer1234/RemoteInputBridge): open-source Windows bridge with built-in web UI (no app required) and single-file installer bundling ViGEmBus.
+- [Project facts](https://makotolab.tw/projects/remote-input-bridge/llms.txt): architecture, free & one-time Pro iOS app details, and local-first privacy boundaries.
