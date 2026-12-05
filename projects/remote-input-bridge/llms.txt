@@ -1,6 +1,6 @@
 # RemoteInputBridge — MAKOTO LAB
 
-> Local-first wireless typing and Windows clipboard companion for iPhone, iPad, iPhone Duo, and Windows 10/11.
+> Local-first wireless typing and Windows clipboard tool for iPhone, iPad, iPhone Duo, and Windows 10/11.
 
 - [Official project page](https://makotolab.tw/projects/remote-input-bridge/)
 - [Public Windows repository](https://github.com/lancer1234/RemoteInputBridge)
@@ -8,6 +8,6 @@
 - [MAKOTO LAB Privacy Policy](https://makotolab.tw/privacy/)
 
 ## Facts
-- Windows bridge: Free, open-source C# / .NET utility with UI Automation focus sync, local WebSocket server (port 19845), clipboard listener (20 items), QR pairing, and built-in mobile web UI (no app required).
+- Windows bridge: Free, open-source C# / .NET utility with a single-file installer (`RemoteInputBridge-Setup.exe`, auto-configuring startup, firewall, and uninstaller) and portable ZIP (`RemoteInputBridge-win64.zip`), UI Automation focus sync, local WebSocket server (port 19845), clipboard listener (20 items), QR pairing, and built-in mobile web UI (no app required).
 - iOS native app (optional): Native SwiftUI app (iOS 17+, iPadOS 17+, iPhone Duo) available as a one-time App Store purchase (no subscriptions or ads). Adds Dynamic Island & Lock Screen Live Activity, APNs time-sensitive wake notifications, QR scanner, offline Demo Mode, and dual-pane split layout on unfolded iPhone Duo and iPad.
 - Privacy: All typed text and clipboard contents travel strictly peer-to-peer over local Wi-Fi (WebSocket). Stateless APNs push relay forwards only push tokens and focused field labels; never receives or stores typed text. Password fields are excluded.
