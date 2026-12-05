@@ -10,4 +10,5 @@ layout: null
   <url><loc>{{ post.url | prepend: site.url | xml_escape }}</loc><lastmod>{{ post.date_modified | default: post.date | date: '%Y-%m-%d' }}</lastmod><priority>{% if post.note == 'NOTE 001' %}0.6{% else %}0.8{% endif %}</priority></url>
   {% endunless %}{% endfor %}
   <url><loc>https://makotolab.tw/projects/bopo-mac-fo/</loc><lastmod>2026-10-30</lastmod><priority>0.8</priority></url>
+  <url><loc>https://makotolab.tw/projects/remote-input-bridge/</loc><lastmod>2026-12-05</lastmod><priority>0.8</priority></url>
 </urlset>

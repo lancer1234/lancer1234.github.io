@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-Hant" data-lang="zh">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RemoteInputBridge｜手機打字聽寫即時同步 Windows 輸入框與剪貼簿 — MAKOTO LAB</title>
+<meta name="description" content="RemoteInputBridge 讓你的手機成為 Windows 電腦的低延遲無線輸入與剪貼簿伴侶。Windows 端免費開源且內建網頁版免裝 App 即可使用；選配 iOS 原生 App 更解鎖動態島 Live Activity、背景推播喚醒與 iPhone Duo / iPad 雙欄工作區。">
+<meta name="robots" content="index,follow,max-image-preview:large"><meta name="theme-color" content="#0b0b0b">
+<link rel="canonical" href="https://makotolab.tw/projects/remote-input-bridge/">
+<meta property="og:type" content="website"><meta property="og:locale" content="zh_TW"><meta property="og:site_name" content="MAKOTO LAB">
+<meta property="og:title" content="RemoteInputBridge｜把最順手的手機輸入，帶進你的 Windows 桌面">
+<meta property="og:description" content="Windows 端免費開源、掃碼免裝 App 即用；選配 iOS 原生伴侶 App 解鎖動態島、鎖定畫面秒開鍵盤與剪貼簿即時同步。">
+<meta property="og:url" content="https://makotolab.tw/projects/remote-input-bridge/">
+<meta property="og:image" content="https://makotolab.tw/projects/remote-input-bridge/images/sync-light.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/lab-language.css">
+<link rel="stylesheet" href="/projects/remote-input-bridge/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://makotolab.tw/#organization","name":"MAKOTO LAB","url":"https://makotolab.tw/"},{"@type":"WebPage","@id":"https://makotolab.tw/projects/remote-input-bridge/#webpage","url":"https://makotolab.tw/projects/remote-input-bridge/","name":"RemoteInputBridge — MAKOTO LAB","inLanguage":["zh-Hant-TW","en"],"dateModified":"2026-12-05","publisher":{"@id":"https://makotolab.tw/#organization"}},{"@type":"SoftwareApplication","@id":"https://makotolab.tw/projects/remote-input-bridge/#software","name":"RemoteInputBridge","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows 10/11, iOS 17+, iPadOS 17+","url":"https://makotolab.tw/projects/remote-input-bridge/","downloadUrl":"https://github.com/lancer1234/RemoteInputBridge/releases/latest","author":{"@id":"https://makotolab.tw/#organization"},"offers":[{"@type":"Offer","name":"Windows Companion (Open Source + Built-in Web UI)","price":"0","priceCurrency":"USD","url":"https://github.com/lancer1234/RemoteInputBridge/releases/latest"},{"@type":"Offer","name":"iOS Native Companion App (Optional)","price":"1.99","priceCurrency":"USD"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MAKOTO LAB","item":"https://makotolab.tw/"},{"@type":"ListItem","position":2,"name":"RemoteInputBridge","item":"https://makotolab.tw/projects/remote-input-bridge/"}]}]}</script>
+<script src="/analytics.js" defer></script>
+<link rel="stylesheet" href="/assets/site-motion.css?v=03" />
+<script src="/assets/site-motion.js?v=03" defer></script>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="/">MAKOTO LAB</a>
+  <nav aria-label="專案導覽">
+    <a href="/#projects"><span class="lang-zh">所有專案</span><span class="lang-en">Projects</span></a>
+    <a href="/privacy/"><span class="lang-zh">隱私權</span><span class="lang-en">Privacy</span></a>
+    <a href="https://github.com/lancer1234/RemoteInputBridge" target="_blank" rel="noreferrer">GitHub ↗</a>
+    <button class="lang-toggle" type="button" aria-label="Switch language"><span class="lang-zh">EN</span><span class="lang-en">中文</span></button>
+  </nav>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <div class="eyebrow">MAKOTO LAB / WINDOWS &amp; IOS / LOCAL-FIRST</div>
+    <h1>RemoteInputBridge<span class="sub-title"><span class="lang-zh">手機輸入，直達 Windows 桌面。</span><span class="lang-en">Type on iPhone. Sync to Windows.</span></span></h1>
+    <p class="lead">
+      <span class="lang-zh">用最順手的手機鍵盤與語音聽寫，<br>低延遲寫回 Windows 任意輸入框。</span>
+      <span class="lang-en">Bring your favorite phone keyboard and voice dictation straight to any Windows text field.</span>
+    </p>
+    <p class="intro">
+      <span class="lang-zh">在 Windows 上點選瀏覽器搜尋欄、聊天視窗或編輯器，焦點與文字即透過區域網路同步至手機。Windows 端完全免費開源且內建網頁介面，<strong>不裝 App 也能直接用</strong>；搭配選配的 iOS 原生伴侶 App，更能解鎖動態島即時顯示、背景通知秒開鍵盤與原生淺深色體驗。</span>
+      <span class="lang-en">Click any editable input field on Windows and sync text over local Wi-Fi straight to your phone. The open-source Windows companion includes a built-in web UI so <strong>no app is strictly required</strong>; the optional native iOS companion unlocks Dynamic Island Live Activity, wake alerts, and a faster native flow.</span>
+    </p>
+    <div class="actions">
+      <a class="primary" href="https://github.com/lancer1234/RemoteInputBridge/releases/latest" target="_blank" rel="noreferrer"><span class="lang-zh">下載 Windows 免費開源版 ↗</span><span class="lang-en">Download Free Windows App ↗</span></a>
+      <a class="secondary" href="#ios-companion"><span class="lang-zh">了解選配 iOS 伴侶 App ↓</span><span class="lang-en">Optional iOS Companion ↓</span></a>
+      <a href="https://github.com/lancer1234/RemoteInputBridge" target="_blank" rel="noreferrer"><span class="lang-zh">GitHub 原始碼 ↗</span><span class="lang-en">Source on GitHub ↗</span></a>
+    </div>
+    <p class="release-note">
+      <span class="lang-zh">Windows 10 / 11（免費開源 · 免安裝執行檔） · iOS 17+ / iPadOS 17+ / iPhone Duo（App Store 一次買斷，無訂閱無廣告）</span>
+      <span class="lang-en">Windows 10 / 11 (Free &amp; Open Source) · iOS 17+ / iPadOS 17+ / iPhone Duo (One-time App Store purchase, no subscriptions or ads)</span>
+    </p>
+  </section>
+
+  <section class="wrap section" aria-labelledby="at-a-glance">
+    <div class="section-label" id="at-a-glance">AT A GLANCE / <span class="lang-zh">專案摘要</span><span class="lang-en">OVERVIEW</span></div>
+    <dl class="facts">
+      <div>
+        <dt><span class="lang-zh">它解決什麼問題</span><span class="lang-en">What it solves</span></dt>
+        <dd><span class="lang-zh">習慣用手機打字、注音選字或語音聽寫，卻需要在電腦輸入長文或回覆訊息時，省去自己傳給自己、來回複製貼上的麻煩。</span><span class="lang-en">Skip messaging yourself or copy-pasting when you prefer typing or dictating on your phone while working at a Windows PC.</span></dd>
+      </div>
+      <div>
+        <dt><span class="lang-zh">零門檻開始</span><span class="lang-en">No app required</span></dt>
+        <dd><span class="lang-zh">Windows 端內建區網網頁版，iPhone / Android 用瀏覽器開啟網址就能雙向同步輸入與查看電腦剪貼簿。</span><span class="lang-en">The Windows bridge serves a local web editor—open it in Safari or Chrome on any phone to sync typing and clipboard right away.</span></dd>
+      </div>
+      <div>
+        <dt><span class="lang-zh">隱私邊界清楚</span><span class="lang-en">Clear privacy boundaries</span></dt>
+        <dd><span class="lang-zh">所有輸入文字與剪貼簿內容 100% 走區網 WebSocket 點對點傳輸，密碼框預設略過，絕不上傳雲端。</span><span class="lang-en">All typed text and clipboard history travel peer-to-peer over your local Wi-Fi. Password fields are excluded and text never touches the cloud.</span></dd>
+      </div>
+    </dl>
+  </section>
+
+  <section class="wrap section" id="ios-companion" aria-labelledby="compare-title">
+    <div class="section-label" id="compare-title">WEB VS NATIVE APP / <span class="lang-zh">網頁版就能用，原生 App 讓節奏更完整</span><span class="lang-en">OPTIONAL COMPANION, FASTER FLOW</span></div>
+    <div class="compare">
+      <div class="compare-card">
+        <span class="tag"><span class="lang-zh">免費內建 · 免裝 App</span><span class="lang-en">FREE · BUILT-IN WEB UI</span></span>
+        <h2><span class="lang-zh">區網網頁版（Windows 隨附）</span><span class="lang-en">Local Web Editor (Included)</span></h2>
+        <p><span class="lang-zh">下載 Windows 執行檔開啟後立即生效，任何手機瀏覽器連上同一個 Wi-Fi 即可使用。</span><span class="lang-en">Works out of the box once you launch the Windows bridge—just open the local URL in any mobile browser.</span></p>
+        <ul>
+          <li><span class="lang-zh">雙向即時文字同步與語音聽寫</span><span class="lang-en">Two-way live text sync and dictation</span></li>
+          <li><span class="lang-zh">一鍵清空與送出 Enter</span><span class="lang-en">One-tap Clear and Send Enter</span></li>
+          <li><span class="lang-zh">Windows 剪貼簿最近 20 筆即時讀取</span><span class="lang-en">Live Windows clipboard history (20 items)</span></li>
+          <li><span class="lang-zh">跨 iOS / Android 免安裝零門檻</span><span class="lang-en">Works on both iOS and Android browsers</span></li>
+        </ul>
+      </div>
+      <div class="compare-card highlight">
+        <span class="tag"><span class="lang-zh">選配升級 · App Store 一次買斷</span><span class="lang-en">OPTIONAL · ONE-TIME APP STORE PURCHASE</span></span>
+        <h2><span class="lang-zh">iOS 原生伴侶 App（RemoteInputBridge）</span><span class="lang-en">Native iOS Companion App</span></h2>
+        <p><span class="lang-zh">不是使用前提，但將操作距離縮短到一步，並支持獨立開發與推播中繼維運。一次買斷（約 NT$60–70 / US$1.99），無訂閱無廣告。</span><span class="lang-en">Optional upgrade that removes the last bit of friction and supports ongoing development. One-time purchase (US$1.99), no ads or subscriptions.</span></p>
+        <ul>
+          <li><span class="lang-zh"><strong>動態島與鎖定畫面 Live Activity</strong>：隨時顯示目前電腦聚焦欄位，點一下秒開鍵盤</span><span class="lang-en"><strong>Dynamic Island &amp; Lock Screen Live Activity</strong>: shows your active Windows field and jumps straight to typing</span></li>
+          <li><span class="lang-zh"><strong>背景 APNs 一鍵喚醒</strong>：在 Windows 按 <code>Ctrl + Alt + P</code> 立即喚醒鎖定中的 iPhone</span><span class="lang-en"><strong>Instant Wake Push</strong>: press <code>Ctrl + Alt + P</code> on Windows to wake your locked iPhone</span></li>
+          <li><span class="lang-zh"><strong>QR Code 秒速配對</strong>與持久化自動重連</span><span class="lang-en"><strong>QR Code Pairing</strong> with persistent auto-reconnect</span></li>
+          <li><span class="lang-zh"><strong>淺深色極簡原生介面</strong>，並針對 <strong>iPhone Duo / iPad</strong> 自動雙欄並排顯示輸入與剪貼簿</span><span class="lang-en"><strong>Adaptive Light/Dark UI</strong> with side-by-side Editor + Clipboard layout on unfolded <strong>iPhone Duo &amp; iPad</strong></span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="features">
+    <div class="section-label" id="features">FEATURES / <span class="lang-zh">核心設計細節</span><span class="lang-en">KEY DETAILS</span></div>
+    <div class="features">
+      <article>
+        <span class="num">01 / FOCUS &amp; IME</span>
+        <h2><span class="lang-zh">精準焦點跟隨，<br>不吃注音不誤抓。</span><span class="lang-en">Accurate focus.<br>Clean text injection.</span></h2>
+        <p><span class="lang-zh">透過 Windows UI Automation 自動過濾唯讀網頁與密碼欄位；針對 Chromium、Electron 與中文輸入法環境採無痕寫入，避免注音組字攔截或亂碼。</span><span class="lang-en">Uses Windows UI Automation to skip read-only web pages and password fields while bypassing desktop IME interception cleanly.</span></p>
+      </article>
+      <article>
+        <span class="num">02 / CLIPBOARD</span>
+        <h2><span class="lang-zh">電腦 Ctrl + C，<br>手機即刻可貼。</span><span class="lang-en">Copy on Windows.<br>Paste on iPhone.</span></h2>
+        <p><span class="lang-zh">即時監聽 Windows 剪貼簿純文字變更，最多保留最近 20 筆紀錄。在 iPhone 點一下卡片即可複製，網址、驗證碼或筆記隨手銜接。</span><span class="lang-en">Tracks up to 20 recent plain-text clipboard items from Windows and lets you copy any item to your iPhone with one tap.</span></p>
+      </article>
+      <article>
+        <span class="num">03 / LIVE ACTIVITY &amp; DUO</span>
+        <h2><span class="lang-zh">動態島待命，<br>大螢幕雙欄並排。</span><span class="lang-en">Live Activity ready.<br>Adapted for Duo &amp; iPad.</span></h2>
+        <p><span class="lang-zh">鎖定畫面與動態島即時同步目前電腦程式與輸入欄位；展開 iPhone Duo 或在 iPad 上開啟時，自動將輸入同步與剪貼簿並排呈現。</span><span class="lang-en">Dynamic Island tracks your desktop field live; unfolded iPhone Duo and iPad expand into a side-by-side Editor and Clipboard workspace.</span></p>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="screens">
+    <div class="section-label" id="screens">IN USE / <span class="lang-zh">介面預覽</span><span class="lang-en">SCREENSHOTS</span></div>
+    <div class="gallery">
+      <figure>
+        <img src="images/sync-light.png" alt="RemoteInputBridge 淺色極簡同步輸入畫面" loading="lazy">
+        <figcaption><span class="lang-zh">淺色模式：單行底部動作列零重疊，支援原生鍵盤與語音聽寫。</span><span class="lang-en">Light Mode: single-row footer with zero overlap and native dictation.</span></figcaption>
+      </figure>
+      <figure>
+        <img src="images/sync-dark.png" alt="RemoteInputBridge 深色夜間同步輸入畫面" loading="lazy">
+        <figcaption><span class="lang-zh">深色模式：自動跟隨系統外觀，夜間純黑背景減少干擾。</span><span class="lang-en">Dark Mode: follows system appearance automatically on pure black.</span></figcaption>
+      </figure>
+      <figure>
+        <img src="images/clipboard.png" alt="RemoteInputBridge Windows 剪貼簿同步分頁" loading="lazy">
+        <figcaption><span class="lang-zh">Windows 剪貼簿分頁：保留最近 20 筆複製紀錄，點一下即複製。</span><span class="lang-en">Windows Clipboard tab: one-tap copy for your last 20 PC text clips.</span></figcaption>
+      </figure>
+    </div>
+    <div class="gallery-wide">
+      <figure style="margin:0">
+        <img src="images/ipad-split.png" alt="RemoteInputBridge 在 iPad 與展開的 iPhone Duo 呈現左右雙欄工作區" loading="lazy">
+        <figcaption style="color:#a5a5a5;font-size:13px;line-height:1.7;margin-top:14px"><span class="lang-zh">iPhone Duo 展開與 iPad 大螢幕：左側同步輸入、右側 Windows 剪貼簿雙欄並排。</span><span class="lang-en">Unfolded iPhone Duo &amp; iPad: Editor and Windows Clipboard arranged side by side.</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="quickstart">
+    <div class="section-label" id="quickstart">QUICK START / <span class="lang-zh">三步驟開始</span><span class="lang-en">GETTING STARTED</span></div>
+    <ol class="steps">
+      <li><span class="lang-zh">在 Windows 電腦前往 <a href="https://github.com/lancer1234/RemoteInputBridge/releases/latest" target="_blank" rel="noreferrer">GitHub Releases</a> 下載並解壓執行 <code>RemoteInputBridge.exe</code>。</span><span class="lang-en">Download and run <code>RemoteInputBridge.exe</code> from <a href="https://github.com/lancer1234/RemoteInputBridge/releases/latest" target="_blank" rel="noreferrer">GitHub Releases</a> on your Windows PC.</span></li>
+      <li><span class="lang-zh">確認手機與 Windows 連在同一個 Wi-Fi；用手機瀏覽器開啟顯示網址（免費免裝 App），或開啟 iOS App 掃描視窗右側 QR Code 完成配對。</span><span class="lang-en">Ensure your phone and Windows PC share the same Wi-Fi. Open the local URL in a browser, or scan the QR code with the iOS companion app.</span></li>
+      <li><span class="lang-zh">在 Windows 點擊任何輸入框即可即時同步輸入；按 <code>Ctrl + C</code> 同步剪貼簿，按 <code>Ctrl + Alt + P</code> 發送喚醒推播。</span><span class="lang-en">Click any text field on Windows to sync typing, press <code>Ctrl + C</code> to share clipboard text, or <code>Ctrl + Alt + P</code> to send a wake notification.</span></li>
+    </ol>
+  </section>
+
+  <section class="wrap section" aria-labelledby="privacy-section">
+    <div class="section-label" id="privacy-section">PRIVACY / <span class="lang-zh">資料與隱私邊界</span><span class="lang-en">PRIVACY BOUNDARIES</span></div>
+    <div class="privacy-box">
+      <h2><span class="lang-zh">你的文字，只留在你家 Wi-Fi 裡。</span><span class="lang-en">Your text stays on your local Wi-Fi.</span></h2>
+      <p><span class="lang-zh">輸入內容與剪貼簿紀錄完全透過區域網路 WebSocket 點對點傳送，不經過任何雲端資料庫。當使用動態島更新或背景喚醒通知時，無狀態推播中繼站僅轉發 Apple 推播權杖與聚焦視窗名稱至 Apple APNs，絕不接收或留存任何文字內容。</span><span class="lang-en">Typed text and clipboard history travel exclusively peer-to-peer over local WebSocket. When Live Activity or wake push notifications are enabled, our stateless relay forwards only Apple push tokens and focused field titles to Apple APNs—never your text.</span></p>
+      <div class="actions"><a href="/privacy/"><span class="lang-zh">閱讀完整 MAKOTO LAB 隱私權政策 ↗</span><span class="lang-en">Read full MAKOTO LAB Privacy Policy ↗</span></a></div>
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="faq">
+    <div class="section-label" id="faq">FAQ / <span class="lang-zh">常見問題</span><span class="lang-en">QUESTIONS</span></div>
+    <div class="faq">
+      <details>
+        <summary><span class="lang-zh">一定要買 iOS App 才能用嗎？</span><span class="lang-en">Do I have to buy the iOS app to use RemoteInputBridge?</span></summary>
+        <p><span class="lang-zh">不用。Windows 端免費開源且內建區網網頁版，任何手機用瀏覽器打開就能同步輸入與讀取剪貼簿。iOS 原生 App 是選配的一次買斷升級，提供動態島 Live Activity、背景喚醒通知與更流暢的原生介面。</span><span class="lang-en">No. The Windows bridge is free and open-source with a built-in web editor that works in any mobile browser. The iOS app is an optional one-time purchase that adds Dynamic Island Live Activity, wake alerts, and a native experience.</span></p>
+      </details>
+      <details>
+        <summary><span class="lang-zh">為什麼點密碼欄位沒有反應？</span><span class="lang-en">Why don't password fields sync?</span></summary>
+        <p><span class="lang-zh">基於安全考量，Windows 端會自動偵測並忽略密碼輸入框，不會將密碼傳送至手機或外部裝置。</span><span class="lang-en">By design, the Windows bridge detects and ignores password fields so sensitive credentials are never transmitted.</span></p>
+      </details>
+      <details>
+        <summary><span class="lang-zh">沒有 Windows 電腦前可以先看 iOS App 的操作嗎？</span><span class="lang-en">Can I preview the iOS app without a Windows PC?</span></summary>
+        <p><span class="lang-zh">可以。開啟 iOS App 後在首頁或設定頁點選「離線體驗 Demo 模式」，即可直接試用模擬視窗切換、同步編輯、範例剪貼簿與實機動態島互動。</span><span class="lang-en">Yes. Tap "Try Offline Demo Mode" on the welcome screen or in Settings to explore simulated window switching, live editing, sample clipboard items, and real Dynamic Island Live Activity.</span></p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer class="bar footer">
+  <a class="brand" href="/">MAKOTO LAB</a>
+  <span>INDEPENDENT STUDIO / TAIPEI</span>
+  <a href="/privacy/"><span class="lang-zh">隱私權政策</span><span class="lang-en">Privacy Policy</span></a>
+</footer>
+<script src="/lab-language.js"></script>
+<script src="/text-symbols.js"></script>
+</body>
+</html>

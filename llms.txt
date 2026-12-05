@@ -10,3 +10,9 @@
 - [Repository](https://github.com/lancer1234/bopo-mac-fo): source, license details and issue tracking.
 - [Releases](https://github.com/lancer1234/bopo-mac-fo/releases): Windows x64 preview installer, source and checksums.
 - [Project facts](https://makotolab.tw/projects/bopo-mac-fo/llms.txt): supported platforms, keyboard behavior, upstream credits and limitations.
+
+## RemoteInputBridge
+
+- [Official project page](https://makotolab.tw/projects/remote-input-bridge/): local Wi-Fi wireless typing and Windows clipboard companion for iPhone, iPad, iPhone Duo, and Windows.
+- [Public Windows repository](https://github.com/lancer1234/RemoteInputBridge): open-source Windows bridge with built-in web UI (no app required).
+- [Project facts](https://makotolab.tw/projects/remote-input-bridge/llms.txt): architecture, optional iOS companion details, and local-first privacy boundaries.
