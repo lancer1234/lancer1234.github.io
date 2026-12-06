@@ -15,5 +15,5 @@
 
 - [Official project page](https://makotolab.tw/projects/remote-input-bridge/): local Wi-Fi cross-platform file transfer, lossless screenshot sync, wireless typing, media remote, virtual Xbox 360 / PS4 gamepad, and multi-touch trackpad for iPhone, iPad, iPhone Duo, and Windows 10/11.
 - [iOS App Store](https://apps.apple.com/app/remoteinput/id6843201241): free download with zero ads, a 7-day no-card Pro trial, and an optional one-time lifetime Pro unlock.
-- [Public Windows repository](https://github.com/lancer1234/RemoteInputBridge): open-source Windows bridge with built-in web UI, Chrome extension, and single-file installer bundling ViGEmBus.
+- [Public Windows repository](https://github.com/lancer1234/RemoteInputBridge): open-source Windows bridge with built-in web UI and single-file installer bundling ViGEmBus.
 - [Project facts](https://makotolab.tw/projects/remote-input-bridge/llms.txt): architecture, free & one-time Pro iOS app details, and local-first privacy boundaries.
