@@ -1,14 +1,14 @@
-# RemoteInputBridge — MAKOTO LAB
+# RemoteInput — MAKOTO LAB
 
-> Local-first cross-platform file drop, lossless screenshot sync, wireless typing, clipboard sync, media remote, Xbox 360 / PS4 virtual gamepad, and multi-touch trackpad for iPhone, iPad, iPhone Duo, and Windows 10/11.
+> Local-first cross-platform file transfer, lossless screenshots, wireless typing, media remote, Xbox 360 / PS4 virtual gamepad, and multi-touch trackpad for Windows 10/11 and iOS 17+.
 
 - [Official project page](https://makotolab.tw/projects/remote-input-bridge/)
-- [iOS App Store (RemoteInput)](https://apps.apple.com/app/remoteinput/id6843201241)
+- [iOS App Store](https://apps.apple.com/app/remoteinput/id6843201241)
 - [Public Windows repository](https://github.com/lancer1234/RemoteInputBridge)
 - [Windows Releases](https://github.com/lancer1234/RemoteInputBridge/releases/latest)
 - [MAKOTO LAB Privacy Policy](https://makotolab.tw/privacy/)
 
 ## Facts
-- Windows bridge: Free, open-source C# / .NET utility with a single-file installer (`RemoteInputBridge-Setup.exe`, auto-configuring startup, firewall, optional bundled ViGEmBus driver, and uninstaller) and portable ZIP (`RemoteInputBridge-win64.zip`). Includes drag-and-drop & right-click multi-file/URL sharing, lossless clipboard image serving, UI Automation focus sync, local WebSocket server (port 19845), UDP low-latency discovery & fast path (port 19846), clipboard listener (20 items), Windows SMTC media remote (album art, progress scrubbing, master volume), ViGEmBus Xbox 360 & DualShock 4 virtual gamepad, multi-touch trackpad & shortcut keys, QR pairing, and a built-in mobile web UI.
-- iOS native app ("RemoteInput"): Free to download on the App Store with zero ads and no subscriptions (iOS 17+, iPadOS 17+, iPhone Duo). Free tier includes LAN auto-discovery, QR pairing, live two-way typing/dictation, webpage link sharing, latest text clipboard item, Control Center / Action Button launch, and offline Demo Mode. Includes a 7-day no-card Pro trial (automatically reverts to Free with zero auto-charges) and an optional one-time Non-Consumable In-App Purchase ("RemoteInput Pro") that permanently unlocks LAN multi-file drop (unlimited streaming size & batch Save All), lossless PC screenshot sync, Dynamic Island & Lock Screen Live Activity, instant wake push (`Ctrl + Alt + P`), full 20-item clipboard history, native Media Remote, full-screen landscape Xbox 360 / PS4 virtual gamepad with haptic feedback, and multi-touch Trackpad with presentation & shortcut controls.
-- Privacy: All shared files, lossless screenshots, typed text, clipboard contents, media controls, gamepad inputs, and trackpad gestures travel strictly peer-to-peer over local Wi-Fi. Stateless APNs push relay forwards only push tokens and minimal status labels; never receives or stores typed text or files. Password fields are excluded. In-app purchases are handled exclusively by Apple StoreKit.
+- Windows app: Free, open-source C# / .NET desktop app (`RemoteInputBridge-Setup.exe`). Supports multi-file & URL transfer, lossless clipboard image sync, UI Automation focus sync, local WebSocket & UDP fast path, SMTC media remote, ViGEmBus Xbox 360 / PS4 virtual gamepad, trackpad controls, and a built-in mobile web UI.
+- iOS app ("RemoteInput"): Free download on the App Store with zero ads and no subscriptions. Free tier includes live typing/dictation, PC-to-iPhone link sharing, and latest text clipboard sync. Pro includes a 7-day free trial and an optional one-time purchase unlocking multi-file LAN drop, lossless screenshot sync, multi-touch Trackpad with presentation controls, Xbox 360 / PS4 virtual gamepad, Media Remote, Dynamic Island Live Activity, and full 20-item clipboard history.
+- Privacy: All files, screenshots, text, and controls travel strictly peer-to-peer over local Wi-Fi. Password fields are excluded automatically.
