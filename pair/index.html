@@ -298,7 +298,8 @@
       }
 
       var openAppBtn = document.getElementById("openAppBtn");
-      openAppBtn.href = "engawa://pair?" + deepParams.toString();
+      // Use remoteinput:// scheme so both iOS v1.1 (legacy) and Engawa v1.2+ open & pair directly.
+      openAppBtn.href = "remoteinput://pair?" + deepParams.toString();
       openAppBtn.classList.add("visible");
 
       var webUrl = "http://" + rawHost + ":" + port + "/";
