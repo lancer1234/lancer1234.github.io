@@ -4,8 +4,8 @@
 
 - [Official project page](https://makotolab.tw/projects/engawa/)
 - [iOS App Store](https://apps.apple.com/app/remoteinput/id6843201241)
-- [Public Windows repository](https://github.com/lancer1234/RemoteInputBridge)
-- [Windows Releases](https://github.com/lancer1234/RemoteInputBridge/releases/latest)
+- [Public Windows repository](https://github.com/lancer1234/Engawa)
+- [Windows Releases](https://github.com/lancer1234/Engawa/releases/latest)
 - [MAKOTO LAB Privacy Policy](https://makotolab.tw/privacy/)
 
 ## Facts
