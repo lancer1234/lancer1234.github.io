@@ -189,7 +189,7 @@
   <main>
     <div class="mark" aria-hidden="true">縁側</div>
     <p class="eyebrow">Engawa</p>
-    <h1>連線至你的 Windows</h1>
+    <h1 id="heading">連線至你的 Windows</h1>
     <p class="desc" id="desc">安裝 Engawa iOS App 後，再次掃描電腦上的 QR Code 即可自動配對。</p>
 
     <div class="host-pill" id="hostPill">
@@ -210,13 +210,64 @@
       改以瀏覽器開啟區網頁面
     </a>
 
-    <p class="footnote">
+    <p class="footnote" id="footnote">
       配對資訊僅留在本機瀏覽器中處理，不會傳送至外部伺服器。
     </p>
   </main>
 
   <script>
     (function () {
+      var navLang = (navigator.language || "").toLowerCase();
+      var lang = navLang.startsWith("zh") ? "zh" : (navLang.startsWith("ja") ? "ja" : "en");
+      document.documentElement.lang = lang === "zh" ? "zh-Hant" : lang;
+
+      var copy = {
+        zh: {
+          title: "Engawa — 配對裝置",
+          heading: "連線至你的 Windows",
+          descIOS: "安裝 Engawa iOS App 後，再次掃描電腦上的 QR Code 即可自動配對。",
+          descOther: "在 iPhone 上使用 Engawa App 獲得完整體驗，或直接以瀏覽器開啟區網頁面。",
+          descAndroid: "正在開啟本機區網同步網頁… 若未自動跳轉，請點下方按鈕。",
+          appStore: "前往 App Store 下載",
+          openApp: "已安裝？在 Engawa 中開啟並配對",
+          webFallback: "改以瀏覽器開啟區網頁面",
+          openWebPrimary: "立即開啟區網同步網頁",
+          footnote: "配對資訊僅留在本機瀏覽器中處理，不會傳送至外部伺服器。"
+        },
+        en: {
+          title: "Engawa — Pair Device",
+          heading: "Connect to your Windows PC",
+          descIOS: "Install Engawa on iOS, then scan the QR code on Windows again to pair automatically.",
+          descOther: "Use the Engawa iOS app for the full experience, or open the local web page in your browser.",
+          descAndroid: "Opening your local Wi-Fi web page… Tap below if it doesn't open automatically.",
+          appStore: "Download on the App Store",
+          openApp: "Already installed? Open in Engawa",
+          webFallback: "Open local web page in browser instead",
+          openWebPrimary: "Open Local Web Page Now",
+          footnote: "Pairing info stays strictly inside your local browser and is never sent to external servers."
+        },
+        ja: {
+          title: "縁側 (Engawa) — デバイスをペアリング",
+          heading: "Windows PC に接続",
+          descIOS: "縁側 - Engawa のiOSアプリをインストール後、もう一度PCのQRコードをスキャンすると自動ペアリングされます。",
+          descOther: "iPhoneでは専用アプリで全機能をご利用いただけます。ブラウザでローカルWeb版を開くこともできます。",
+          descAndroid: "ローカルWi-FiのWeb画面を開いています… 自動で開かない場合は下のボタンをタップしてください。",
+          appStore: "App Store で入手",
+          openApp: "インストール済み？縁側で開いて接続",
+          webFallback: "代わりにブラウザでローカルWeb版を開く",
+          openWebPrimary: "ローカルWeb版を今すぐ開く",
+          footnote: "ペアリング情報はブラウザ内のみで処理され、外部サーバーには一切送信されません。"
+        }
+      }[lang];
+
+      document.title = copy.title;
+      document.getElementById("heading").textContent = copy.heading;
+      document.getElementById("desc").textContent = copy.descIOS;
+      document.getElementById("appStoreBtn").textContent = copy.appStore;
+      document.getElementById("openAppBtn").textContent = copy.openApp;
+      document.getElementById("webFallbackLink").textContent = copy.webFallback;
+      document.getElementById("footnote").textContent = copy.footnote;
+
       var hashStr = window.location.hash ? window.location.hash.slice(1) : "";
       var queryStr = window.location.search ? window.location.search.slice(1) : "";
       var params = new URLSearchParams(hashStr || queryStr);
@@ -264,17 +315,15 @@
 
       if (isAndroid) {
         // On Android, skip the iOS App Store screen and jump straight to the local LAN web UI!
-        document.getElementById("desc").textContent =
-          "正在開啟本機區網同步網頁… 若未自動跳轉，請點下方按鈕。";
+        document.getElementById("desc").textContent = copy.descAndroid;
         var appStoreBtn = document.getElementById("appStoreBtn");
-        appStoreBtn.textContent = "立即開啟區網同步網頁";
+        appStoreBtn.textContent = copy.openWebPrimary;
         appStoreBtn.href = webUrl;
         openAppBtn.classList.remove("visible");
         webFallbackLink.classList.remove("visible");
         window.location.replace(webUrl);
       } else if (!isIOS) {
-        document.getElementById("desc").textContent =
-          "在 iPhone 上使用 Engawa App 獲得完整體驗，或直接以瀏覽器開啟區網頁面。";
+        document.getElementById("desc").textContent = copy.descOther;
       }
     })();
   </script>
