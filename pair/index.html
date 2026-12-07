@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-itunes-app" content="app-id=6843201241">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0a0a0c">
+  <title>Engawa — 配對裝置</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0a0a0c;
+      --surface: #121216;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f5f5f7;
+      --muted: #8e8e96;
+      --accent: #ffffff;
+      --accent-ink: #0a0a0c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang TC", "Noto Sans TC", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    main {
+      width: 100%;
+      max-width: 400px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px 28px 28px;
+      text-align: center;
+    }
+
+    .mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, #1b1b20 0%, #101014 100%);
+      margin-bottom: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      color: #d4d4dc;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+      margin-bottom: 12px;
+    }
+
+    .desc {
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--muted);
+      margin-bottom: 26px;
+    }
+
+    .host-pill {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 8px 14px;
+      margin: -10px auto 24px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      font-size: 12px;
+      color: #d4d4dc;
+      width: fit-content;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .host-pill.visible {
+      display: inline-flex;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #34c759;
+      flex: none;
+    }
+
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .btn-secondary {
+      display: none;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary.visible {
+      display: inline-flex;
+    }
+
+    .web-link {
+      display: none;
+      margin-top: 16px;
+      font-size: 13px;
+      color: var(--muted);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .web-link.visible {
+      display: inline-block;
+    }
+
+    .footnote {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      line-height: 1.6;
+      color: #6f6f78;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="mark" aria-hidden="true">縁側</div>
+    <p class="eyebrow">Engawa</p>
+    <h1>連線至你的 Windows</h1>
+    <p class="desc" id="desc">安裝 Engawa iOS App 後，再次掃描電腦上的 QR Code 即可自動配對。</p>
+
+    <div class="host-pill" id="hostPill">
+      <span class="dot" aria-hidden="true"></span>
+      <span id="hostText"></span>
+    </div>
+
+    <div class="actions">
+      <a class="btn btn-primary" id="appStoreBtn" href="https://apps.apple.com/app/remoteinput/id6843201241">
+        前往 App Store 下載
+      </a>
+      <a class="btn btn-secondary" id="openAppBtn" href="#">
+        已安裝？在 Engawa 中開啟並配對
+      </a>
+    </div>
+
+    <a class="web-link" id="webFallbackLink" href="#">
+      改以瀏覽器開啟區網頁面
+    </a>
+
+    <p class="footnote">
+      配對資訊僅留在本機瀏覽器中處理，不會傳送至外部伺服器。
+    </p>
+  </main>
+
+  <script>
+    (function () {
+      var hashStr = window.location.hash ? window.location.hash.slice(1) : "";
+      var queryStr = window.location.search ? window.location.search.slice(1) : "";
+      var params = new URLSearchParams(hashStr || queryStr);
+
+      var rawHost = (params.get("host") || "").trim();
+      var rawPort = (params.get("port") || "19845").trim();
+      var rawToken = (params.get("token") || "").trim();
+
+      var hostSafe = /^[a-zA-Z0-9.\-:]+$/.test(rawHost) && rawHost.length > 0 && rawHost.length <= 128;
+      var portNum = parseInt(rawPort, 10);
+      var portSafe = !isNaN(portNum) && portNum >= 1 && portNum <= 65535;
+
+      if (!hostSafe) {
+        return;
+      }
+
+      var port = portSafe ? String(portNum) : "19845";
+      var hostPill = document.getElementById("hostPill");
+      var hostText = document.getElementById("hostText");
+      hostText.textContent = rawHost + ":" + port;
+      hostPill.classList.add("visible");
+
+      var deepParams = new URLSearchParams();
+      deepParams.set("host", rawHost);
+      deepParams.set("port", port);
+      if (rawToken) {
+        deepParams.set("token", rawToken);
+      }
+
+      var openAppBtn = document.getElementById("openAppBtn");
+      openAppBtn.href = "engawa://pair?" + deepParams.toString();
+      openAppBtn.classList.add("visible");
+
+      var webUrl = "http://" + rawHost + ":" + port + "/";
+      if (rawToken) {
+        webUrl += "?token=" + encodeURIComponent(rawToken);
+      }
+      var webFallbackLink = document.getElementById("webFallbackLink");
+      webFallbackLink.href = webUrl;
+      webFallbackLink.classList.add("visible");
+
+      var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+        (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      if (!isIOS) {
+        document.getElementById("desc").textContent =
+          "在 iPhone 上使用 Engawa App 獲得完整體驗，或直接以瀏覽器開啟區網頁面。";
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -3,3 +3,5 @@ url: https://makotolab.tw
 markdown: kramdown
 timezone: Asia/Taipei
 permalink: pretty
+include:
+  - .well-known

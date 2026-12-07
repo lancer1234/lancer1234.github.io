@@ -1,0 +1,21 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "AVB9XWKS5D.com.lancer1234.RemoteInputBridge"
+        ],
+        "components": [
+          {
+            "/": "/pair",
+            "comment": "Universal Link pairing"
+          },
+          {
+            "/": "/pair/*",
+            "comment": "Universal Link pairing subpath"
+          }
+        ]
+      }
+    ]
+  }
+}
