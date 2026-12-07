@@ -260,7 +260,19 @@
 
       var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
         (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-      if (!isIOS) {
+      var isAndroid = /Android/i.test(navigator.userAgent);
+
+      if (isAndroid) {
+        // On Android, skip the iOS App Store screen and jump straight to the local LAN web UI!
+        document.getElementById("desc").textContent =
+          "正在開啟本機區網同步網頁… 若未自動跳轉，請點下方按鈕。";
+        var appStoreBtn = document.getElementById("appStoreBtn");
+        appStoreBtn.textContent = "立即開啟區網同步網頁";
+        appStoreBtn.href = webUrl;
+        openAppBtn.classList.remove("visible");
+        webFallbackLink.classList.remove("visible");
+        window.location.replace(webUrl);
+      } else if (!isIOS) {
         document.getElementById("desc").textContent =
           "在 iPhone 上使用 Engawa App 獲得完整體驗，或直接以瀏覽器開啟區網頁面。";
       }
