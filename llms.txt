@@ -11,9 +11,9 @@
 - [Releases](https://github.com/lancer1234/bopo-mac-fo/releases): Windows x64 preview installer, source and checksums.
 - [Project facts](https://makotolab.tw/projects/bopo-mac-fo/llms.txt): supported platforms, keyboard behavior, upstream credits and limitations.
 
-## RemoteInputBridge
+## Engawa (formerly RemoteInputBridge)
 
-- [Official project page](https://makotolab.tw/projects/remote-input-bridge/): local Wi-Fi cross-platform file transfer, lossless screenshot sync, wireless typing, media remote, virtual Xbox 360 / PS4 gamepad, and multi-touch trackpad for iPhone, iPad, iPhone Duo, and Windows 10/11.
+- [Official project page](https://makotolab.tw/projects/engawa/): local Wi-Fi cross-platform file transfer, lossless screenshot sync, wireless typing, media remote, virtual Xbox 360 / PS4 gamepad, multi-touch trackpad, and iPhone Duo dual-screen layouts for iPhone, iPad, and Windows 10/11.
 - [iOS App Store](https://apps.apple.com/app/remoteinput/id6843201241): free download with zero ads, a 7-day Pro free trial, and a one-time lifetime Pro unlock.
 - [Public Windows repository](https://github.com/lancer1234/RemoteInputBridge): open-source Windows bridge with built-in web UI and single-file installer bundling ViGEmBus.
-- [Project facts](https://makotolab.tw/projects/remote-input-bridge/llms.txt): architecture, free & one-time Pro iOS app details, and local-first privacy boundaries.
+- [Project facts](https://makotolab.tw/projects/engawa/llms.txt): architecture, free & one-time Pro iOS app details, and local-first privacy boundaries.

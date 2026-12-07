@@ -1,0 +1,14 @@
+# Engawa（縁側）— MAKOTO LAB
+
+> Local-first cross-platform file transfer, lossless screenshots, wireless typing, media remote, Xbox 360 / PS4 virtual gamepad, and multi-touch trackpad for Windows 10/11 and iOS 17+ (including iPhone Duo). Formerly RemoteInput / RemoteInputBridge.
+
+- [Official project page](https://makotolab.tw/projects/engawa/)
+- [iOS App Store](https://apps.apple.com/app/remoteinput/id6843201241)
+- [Public Windows repository](https://github.com/lancer1234/RemoteInputBridge)
+- [Windows Releases](https://github.com/lancer1234/RemoteInputBridge/releases/latest)
+- [MAKOTO LAB Privacy Policy](https://makotolab.tw/privacy/)
+
+## Facts
+- Windows app: Free, open-source C# / .NET desktop app (`RemoteInputBridge-Setup.exe`). Supports multi-file & URL transfer, lossless clipboard image sync, UI Automation focus sync, local WebSocket & UDP fast path, SMTC media remote, ViGEmBus Xbox 360 / PS4 virtual gamepad, trackpad controls, Apple Universal Links QR pairing (`https://makotolab.tw/pair#...`), and a built-in mobile web UI.
+- iOS app ("Engawa", localized as "縁側" in Japanese): Free download on the App Store with zero ads and no subscriptions. Free tier includes live typing/dictation, PC-to-iPhone link sharing, and latest text clipboard sync. Engawa Pro includes a 7-day free trial and an optional one-time purchase unlocking multi-file LAN drop, lossless screenshot sync, multi-touch Trackpad with presentation controls, auto-landscape Xbox 360 / PS4 virtual gamepad, Media Remote, Dynamic Island Live Activity with animated waveform, full 20-item clipboard history, and iPhone Duo hinge-aligned dual-screen layouts.
+- Privacy: All files, screenshots, text, and controls travel strictly peer-to-peer over local Wi-Fi. Password fields are excluded automatically.
