@@ -40,9 +40,11 @@ a,
   .blog-hero h1,
   .blog-hero h1 .lang-en,
   .blog-hero h1 .lang-zh,
+  .blog-hero h1 .lang-ja,
   .article h1,
   .article h1 .lang-en,
   .article h1 .lang-zh,
+  .article h1 .lang-ja,
   .article .dek,
   .article-body,
   .article-body p,
@@ -66,9 +68,11 @@ a,
   .blog-hero h1,
   .blog-hero h1 .lang-en,
   .blog-hero h1 .lang-zh,
+  .blog-hero h1 .lang-ja,
   .article h1,
   .article h1 .lang-en,
-  .article h1 .lang-zh {
+  .article h1 .lang-zh,
+  .article h1 .lang-ja {
     font-size: clamp(38px, 10.5vw, 48px);
     line-height: 1.02;
     letter-spacing: -0.04em;
@@ -76,7 +80,8 @@ a,
 
   .blog-hero h1,
   .blog-hero h1 .lang-en,
-  .blog-hero h1 .lang-zh {
+  .blog-hero h1 .lang-zh,
+  .blog-hero h1 .lang-ja {
     font-size: clamp(42px, 12vw, 54px);
     line-height: 1.02;
     letter-spacing: -0.045em;

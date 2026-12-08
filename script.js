@@ -9,8 +9,26 @@ if (!document.querySelector('link[href="/layout-fixes.css"]')) {
 
 const root = document.documentElement;
 const languageButton = document.querySelector('.lang-toggle');
-const savedLanguage = localStorage.getItem('portfolio-language');
-const browserLanguage = navigator.language && navigator.language.toLowerCase().startsWith('zh') ? 'zh' : 'en';
+const normalizeLang = (tag) => {
+  const value = (tag || '').trim().toLowerCase();
+  if (value.startsWith('zh')) return 'zh';
+  if (value.startsWith('ja')) return 'ja';
+  if (value.startsWith('en')) return 'en';
+  return null;
+};
+const detectBrowserLang = () => {
+  const list = Array.isArray(navigator.languages) && navigator.languages.length
+    ? navigator.languages
+    : [navigator.language || ''];
+  for (const item of list) {
+    const matched = normalizeLang(item);
+    if (matched) return matched;
+  }
+  return 'en';
+};
+const queryLanguage = normalizeLang(new URLSearchParams(window.location.search).get('lang'));
+const savedLanguage = normalizeLang(localStorage.getItem('portfolio-language'));
+const browserLanguage = detectBrowserLang();
 
 const mainNav = document.querySelector('.topbar nav');
 if (mainNav) {
@@ -19,14 +37,14 @@ if (mainNav) {
   if (!mainNav.querySelector('a[href="/about/"]')) {
     const aboutLink = document.createElement('a');
     aboutLink.href = '/about/';
-    aboutLink.innerHTML = '<span class="lang-en">ABOUT</span><span class="lang-zh">關於我</span>';
+    aboutLink.innerHTML = '<span class="lang-en">ABOUT</span><span class="lang-zh">關於我</span><span class="lang-ja">プロフィール</span>';
     mainNav.insertBefore(aboutLink, contactLink || null);
   }
 
   if (!mainNav.querySelector('a[href="/blog/"]')) {
     const blogLink = document.createElement('a');
     blogLink.href = '/blog/';
-    blogLink.innerHTML = '<span class="lang-en">BLOG</span><span class="lang-zh">文章</span>';
+    blogLink.innerHTML = '<span class="lang-en">BLOG</span><span class="lang-zh">文章</span><span class="lang-ja">記事</span>';
     mainNav.insertBefore(blogLink, contactLink || null);
   }
 }
@@ -49,16 +67,20 @@ if (carrefourProject) {
   const title = carrefourProject.querySelector('h2');
   const titleEn = title?.querySelector('.lang-en');
   const titleZh = title?.querySelector('.lang-zh');
+  const titleJa = title?.querySelector('.lang-ja');
   if (titleEn) titleEn.innerHTML = 'Carrefour Cheer Squad<br>KOL Coordination';
   if (titleZh) titleZh.innerHTML = '家樂福應援團<br>KOL 對接管理';
+  if (titleJa) titleJa.innerHTML = 'カルフール応援団<br>KOL 進行管理';
 }
 
 const carrefourDescription = document.querySelector('#work .project .project-main > p:nth-of-type(2)');
 if (carrefourDescription) {
   const en = carrefourDescription.querySelector('.lang-en');
   const zh = carrefourDescription.querySelector('.lang-zh');
+  const ja = carrefourDescription.querySelector('.lang-ja');
   if (en) en.textContent = 'Owned the marketing campaign and task mechanics behind the event website, including campaign flow, mission design, project management, content publishing, and launch execution.';
   if (zh) zh.textContent = '負責活動網站背後的行銷活動與任務機制規劃，包含活動流程、任務設計、專案管理與內容上架，並統籌整體上線執行。';
+  if (ja) ja.textContent = '特設サイト裏側のマーケティング企画とミッション設計を担当。キャンペーン導線、タスク設計、進行管理、コンテンツ公開、ローンチ実行まで一貫して統括しました。';
 }
 
 const tianmuProject = document.querySelector('#work .project-numbers');
@@ -134,8 +156,8 @@ document.querySelectorAll('#lab a.lab-card').forEach((card) => {
   const actions = document.createElement('div');
   actions.className = 'lab-actions';
   actions.innerHTML = `
-    <a class="lab-live" href="${demo.live}" target="_blank" rel="noreferrer"><span class="lang-en">OPEN LIVE APP ↗</span><span class="lang-zh">開啟實際程式 ↗</span></a>
-    <a class="lab-source" href="${demo.repo}" target="_blank" rel="noreferrer"><span class="lang-en">SOURCE / GITHUB ↗</span><span class="lang-zh">原始碼 / GITHUB ↗</span></a>
+    <a class="lab-live" href="${demo.live}" target="_blank" rel="noreferrer"><span class="lang-en">OPEN LIVE APP ↗</span><span class="lang-zh">開啟實際程式 ↗</span><span class="lang-ja">アプリを開く ↗</span></a>
+    <a class="lab-source" href="${demo.repo}" target="_blank" rel="noreferrer"><span class="lang-en">SOURCE / GITHUB ↗</span><span class="lang-zh">原始碼 / GITHUB ↗</span><span class="lang-ja">ソース / GITHUB ↗</span></a>
   `;
 
   replacement.appendChild(actions);
@@ -144,14 +166,14 @@ document.querySelectorAll('#lab a.lab-card').forEach((card) => {
 
 const profileQuote = document.querySelector('.profile .big-copy');
 if (profileQuote) {
-  profileQuote.innerHTML = '<span class="lang-en">I believe data provides direction, while human insight and on-the-ground details bring warmth to strategy.</span><span class="lang-zh">我相信數據提供方向，而人性與現場細節讓策略更有溫度。</span>';
+  profileQuote.innerHTML = '<span class="lang-en">I believe data provides direction, while human insight and on-the-ground details bring warmth to strategy.</span><span class="lang-zh">我相信數據提供方向，而人性與現場細節讓策略更有溫度。</span><span class="lang-ja">データは方向を示し、人への洞察と現場のディテールが戦略に温度を与えると信じています。</span>';
 }
 
 const profileCopy = document.querySelector('.profile .profile-copy');
 if (profileCopy && !profileCopy.querySelector('.profile-tagline')) {
   const tagline = document.createElement('p');
   tagline.className = 'profile-tagline';
-  tagline.innerHTML = '<span class="lang-en">“See the direction through data insight, and tell brand stories through on-the-ground detail and imagery.”</span><span class="lang-zh">「以數據洞察看清方向，用現場細節與影像說好品牌故事。」</span>';
+  tagline.innerHTML = '<span class="lang-en">“See the direction through data insight, and tell brand stories through on-the-ground detail and imagery.”</span><span class="lang-zh">「以數據洞察看清方向，用現場細節與影像說好品牌故事。」</span><span class="lang-ja">「データ洞察で方向を見定め、現場のディテールと映像でブランドの物語を伝える。」</span>';
   profileCopy.insertBefore(tagline, profileCopy.firstChild);
 }
 
@@ -159,43 +181,42 @@ if (profileCopy && !profileCopy.querySelector('a[href="/about/"]')) {
   const aboutLink = document.createElement('a');
   aboutLink.className = 'text-link profile-about-link';
   aboutLink.href = '/about/';
-  aboutLink.innerHTML = '<span class="lang-en">READ FULL BIO ↗</span><span class="lang-zh">閱讀完整自傳 ↗</span>';
+  aboutLink.innerHTML = '<span class="lang-en">READ FULL BIO ↗</span><span class="lang-zh">閱讀完整自傳 ↗</span><span class="lang-ja">詳しいプロフィールを読む ↗</span>';
   profileCopy.appendChild(aboutLink);
 }
 
 const experienceEntries = [
-  { companyZh: '洲際聯合有限公司', companyEn: 'OCEAN CITY', roleZh: '公關副理', roleEn: 'Assistant PR Manager' },
-  { companyZh: 'One Rule_規則王股份有限公司', companyEn: 'One Rule_規則王股份有限公司', roleZh: '行銷企劃 / 專案合作', roleEn: 'Marketing Planner / Project Contractor' },
-  { companyZh: '隔壁老王數位行銷有限公司', companyEn: '隔壁老王數位行銷有限公司', roleZh: '行銷企劃 / 專案執行', roleEn: 'Marketing Planner / Project Specialist' },
-  { companyZh: '殿梵聲研有限公司', companyEn: '殿梵聲研有限公司', roleZh: '營運企劃 / 專案合作', roleEn: 'Operations Planner / Project Collaboration' },
-  { companyZh: '社團法人台北市美僑協會', companyEn: 'American Club Taipei', roleZh: '調酒師', roleEn: 'Bartender' },
-  { companyZh: '果子電影有限公司', companyEn: 'ARS FILM PRODUCTIONS CO., LTD.', roleZh: '製片助理 / 實習', roleEn: 'Production Assistant / Intern' },
-  { companyZh: '積木影像', companyEn: 'BIT Production Co., Ltd.', roleZh: '攝影助理 / 實習', roleEn: 'Camera Assistant / Intern' }
+  { companyZh: '洲際聯合有限公司', companyEn: 'OCEAN CITY', companyJa: 'OCEAN CITY（洲際聯合有限公司）', roleZh: '公關副理', roleEn: 'Assistant PR Manager', roleJa: 'PR アシスタントマネージャー' },
+  { companyZh: 'One Rule_規則王股份有限公司', companyEn: 'One Rule_規則王股份有限公司', companyJa: 'One Rule（規則王股份有限公司）', roleZh: '行銷企劃 / 專案合作', roleEn: 'Marketing Planner / Project Contractor', roleJa: 'マーケティングプランナー / プロジェクト協業' },
+  { companyZh: '隔壁老王數位行銷有限公司', companyEn: '隔壁老王數位行銷有限公司', companyJa: '隔壁老王デジタルマーケティング', roleZh: '行銷企劃 / 專案執行', roleEn: 'Marketing Planner / Project Specialist', roleJa: 'マーケティングプランナー / プロジェクト進行' },
+  { companyZh: '殿梵聲研有限公司', companyEn: '殿梵聲研有限公司', companyJa: '殿梵聲研有限公司', roleZh: '營運企劃 / 專案合作', roleEn: 'Operations Planner / Project Collaboration', roleJa: 'オペレーション企画 / プロジェクト協業' },
+  { companyZh: '社團法人台北市美僑協會', companyEn: 'American Club Taipei', companyJa: 'アメリカンクラブ台北（American Club Taipei）', roleZh: '調酒師', roleEn: 'Bartender', roleJa: 'バーテンダー' },
+  { companyZh: '果子電影有限公司', companyEn: 'ARS FILM PRODUCTIONS CO., LTD.', companyJa: 'ARS FILM PRODUCTIONS（果子電影）', roleZh: '製片助理 / 實習', roleEn: 'Production Assistant / Intern', roleJa: '制作アシスタント / インターン' },
+  { companyZh: '積木影像', companyEn: 'BIT Production Co., Ltd.', companyJa: 'BIT Production（積木影像）', roleZh: '攝影助理 / 實習', roleEn: 'Camera Assistant / Intern', roleJa: '撮影アシスタント / インターン' }
 ];
 
 function updateExperienceLanguage(lang) {
-  const isEnglish = lang === 'en';
   const currentRoleTitle = document.querySelector('.current-role strong');
-  if (currentRoleTitle) currentRoleTitle.textContent = isEnglish ? 'Assistant PR Manager' : '公關副理';
+  if (currentRoleTitle) currentRoleTitle.textContent = lang === 'en' ? 'Assistant PR Manager' : (lang === 'ja' ? 'PR アシスタントマネージャー' : '公關副理');
   const currentRoleCompany = document.querySelector('.current-role b');
-  if (currentRoleCompany) currentRoleCompany.textContent = isEnglish ? 'OCEAN CITY' : '洲際聯合有限公司';
+  if (currentRoleCompany) currentRoleCompany.textContent = lang === 'en' ? 'OCEAN CITY' : (lang === 'ja' ? 'OCEAN CITY（洲際聯合）' : '洲際聯合有限公司');
   const currentFeatureCompany = document.querySelector('.current-grid h2');
-  if (currentFeatureCompany) currentFeatureCompany.textContent = isEnglish ? 'OCEAN CITY' : '洲際聯合有限公司';
+  if (currentFeatureCompany) currentFeatureCompany.textContent = lang === 'en' ? 'OCEAN CITY' : (lang === 'ja' ? 'OCEAN CITY' : '洲際聯合有限公司');
   const currentFeatureRole = document.querySelector('.role-title');
-  if (currentFeatureRole) currentFeatureRole.textContent = isEnglish ? 'Assistant PR Manager' : '公關副理';
+  if (currentFeatureRole) currentFeatureRole.textContent = lang === 'en' ? 'Assistant PR Manager' : (lang === 'ja' ? 'PR アシスタントマネージャー' : '公關副理');
 
   [...document.querySelectorAll('.exp-list .exp')].forEach((row, index) => {
     const entry = experienceEntries[index];
     if (!entry) return;
     const company = row.querySelector('h3');
     const role = row.querySelector('p');
-    if (company) company.textContent = isEnglish ? entry.companyEn : entry.companyZh;
-    if (role) role.textContent = isEnglish ? entry.roleEn : entry.roleZh;
+    if (company) company.textContent = lang === 'en' ? entry.companyEn : (lang === 'ja' ? entry.companyJa : entry.companyZh);
+    if (role) role.textContent = lang === 'en' ? entry.roleEn : (lang === 'ja' ? entry.roleJa : entry.roleZh);
   });
 }
 
 function updateEducationLanguage(lang) {
-  const education = [...document.querySelectorAll('.profile-copy p')].find((p) => p.textContent.includes('銘傳大學') || p.textContent.includes('Ming Chuan University'));
+  const education = [...document.querySelectorAll('.profile-copy p')].find((p) => p.textContent.includes('銘傳大學') || p.textContent.includes('Ming Chuan University') || p.textContent.includes('銘傳大学'));
   if (!education) return;
   const lineBreaks = education.querySelectorAll('br');
   if (!lineBreaks.length) return;
@@ -209,27 +230,45 @@ function updateEducationLanguage(lang) {
   lineBreaks[0].after(document.createTextNode(
     lang === 'en'
       ? 'Ming Chuan University — Department of New Media and Communication Administration'
-      : '銘傳大學 新媒體暨傳播管理學系'
+      : (lang === 'ja'
+        ? '銘傳大学 ニューメディア・コミュニケーション管理学科'
+        : '銘傳大學 新媒體暨傳播管理學系')
   ));
 }
 
-function setLanguage(language) {
-  const lang = language === 'en' ? 'en' : 'zh';
+function setLanguage(language, persist = true) {
+  const lang = language === 'zh' ? 'zh' : (language === 'ja' ? 'ja' : 'en');
   root.dataset.lang = lang;
-  root.lang = lang === 'zh' ? 'zh-Hant' : 'en';
-  localStorage.setItem('portfolio-language', lang);
+  root.lang = lang === 'zh' ? 'zh-Hant' : (lang === 'ja' ? 'ja' : 'en');
+  if (persist) localStorage.setItem('portfolio-language', lang);
   updateExperienceLanguage(lang);
   updateEducationLanguage(lang);
   if (languageButton) {
-    languageButton.setAttribute('aria-label', lang === 'zh' ? 'Switch to English' : '切換至中文');
-    languageButton.setAttribute('title', lang === 'zh' ? 'English' : '中文');
+    const next = lang === 'zh' ? 'en' : (lang === 'en' ? 'ja' : 'zh');
+    const labels = {
+      zh: ['切換至中文', '中文'],
+      en: ['Switch to English', 'English'],
+      ja: ['日本語に切替', '日本語']
+    };
+    languageButton.setAttribute('aria-label', labels[next][0]);
+    languageButton.setAttribute('title', labels[next][1]);
   }
 }
 
-setLanguage(savedLanguage || browserLanguage);
+setLanguage(queryLanguage || savedLanguage || browserLanguage, Boolean(queryLanguage || savedLanguage));
 if (languageButton) {
-  languageButton.addEventListener('click', () => setLanguage(root.dataset.lang === 'zh' ? 'en' : 'zh'));
+  languageButton.addEventListener('click', () => {
+    const cur = root.dataset.lang;
+    const next = cur === 'zh' ? 'en' : (cur === 'en' ? 'ja' : 'zh');
+    setLanguage(next, true);
+  });
 }
+
+window.addEventListener('languagechange', () => {
+  if (!queryLanguage && !localStorage.getItem('portfolio-language')) {
+    setLanguage(detectBrowserLang(), false);
+  }
+});
 
 document.querySelectorAll('a').forEach((link) => {
   const walker = document.createTreeWalker(link, NodeFilter.SHOW_TEXT);

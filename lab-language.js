@@ -2,10 +2,26 @@
   const root = document.documentElement;
   const button = document.querySelector('.lang-toggle');
   const supportsJa = Boolean(document.querySelector('.lang-ja'));
-  const queryLang = new URLSearchParams(window.location.search).get('lang')?.toLowerCase();
-  const saved = localStorage.getItem('portfolio-language');
-  const navLang = (navigator.language || '').toLowerCase();
-  const browser = navLang.startsWith('zh') ? 'zh' : (navLang.startsWith('ja') ? 'ja' : 'en');
+  const normalize = (tag) => {
+    const value = (tag || '').trim().toLowerCase();
+    if (value.startsWith('zh')) return 'zh';
+    if (value.startsWith('ja')) return 'ja';
+    if (value.startsWith('en')) return 'en';
+    return null;
+  };
+  const detectBrowser = () => {
+    const list = Array.isArray(navigator.languages) && navigator.languages.length
+      ? navigator.languages
+      : [navigator.language || ''];
+    for (const item of list) {
+      const matched = normalize(item);
+      if (matched) return matched;
+    }
+    return 'en';
+  };
+  const queryLang = normalize(new URLSearchParams(window.location.search).get('lang'));
+  const saved = normalize(localStorage.getItem('portfolio-language'));
+  const browser = detectBrowser();
 
   const resolveLang = (language) => {
     if (language === 'zh') return 'zh';
@@ -41,11 +57,9 @@
     }
   };
 
-  const initial = (queryLang === 'zh' || queryLang === 'en' || queryLang === 'ja')
-    ? queryLang
-    : (saved || browser);
+  const initial = queryLang || saved || browser;
   // Don't overwrite a user's saved 'ja' preference when they visit a 2-language page
-  const shouldPersist = !(saved === 'ja' && !supportsJa && !queryLang);
+  const shouldPersist = Boolean(queryLang || saved) && !(saved === 'ja' && !supportsJa && !queryLang);
   setLanguage(initial, shouldPersist);
 
   button?.addEventListener('click', () => {
@@ -54,5 +68,11 @@
       ? (cur === 'zh' ? 'en' : (cur === 'en' ? 'ja' : 'zh'))
       : (cur === 'zh' ? 'en' : 'zh');
     setLanguage(next, true);
+  });
+
+  window.addEventListener('languagechange', () => {
+    if (!queryLang && !localStorage.getItem('portfolio-language')) {
+      setLanguage(detectBrowser(), false);
+    }
   });
 })();

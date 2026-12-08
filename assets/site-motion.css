@@ -38,6 +38,7 @@ html.site-motion-ready { scroll-padding-top: var(--site-nav-clearance, 104px); }
   .site-motion-enter > div:nth-child(2) { animation: site-motion-content .38s ease-out both; }
   html.site-motion-language[data-lang="zh"] :is(main,header,footer) .lang-zh { animation: site-motion-zh .18s ease-out; }
   html.site-motion-language[data-lang="en"] :is(main,header,footer) .lang-en { animation: site-motion-en .18s ease-out; }
+  html.site-motion-language[data-lang="ja"] :is(main,header,footer) .lang-ja { animation: site-motion-ja .18s ease-out; }
 }
 @media (prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine) {
   :is(.lab-project-links a,a.lab-project,.post-row,.site-motion-nav a,.project .inline-links a):hover .site-motion-arrow {
@@ -52,3 +53,4 @@ html.site-motion-ready { scroll-padding-top: var(--site-nav-clearance, 104px); }
 @keyframes site-motion-content { from { opacity: .78; translate: 0 5px; } to { opacity: 1; translate: 0 0; } }
 @keyframes site-motion-zh { from { opacity: .65; } to { opacity: 1; } }
 @keyframes site-motion-en { from { opacity: .65; } to { opacity: 1; } }
+@keyframes site-motion-ja { from { opacity: .65; } to { opacity: 1; } }

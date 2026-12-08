@@ -217,8 +217,23 @@
 
   <script>
     (function () {
-      var navLang = (navigator.language || "").toLowerCase();
-      var lang = navLang.startsWith("zh") ? "zh" : (navLang.startsWith("ja") ? "ja" : "en");
+      function normLang(tag) {
+        var v = (tag || "").trim().toLowerCase();
+        if (v.indexOf("zh") === 0) return "zh";
+        if (v.indexOf("ja") === 0) return "ja";
+        if (v.indexOf("en") === 0) return "en";
+        return null;
+      }
+      var queryLang = normLang(new URLSearchParams(window.location.search).get("lang"));
+      var navList = (Array.isArray(navigator.languages) && navigator.languages.length) ? navigator.languages : [navigator.language || ""];
+      var lang = queryLang;
+      if (!lang) {
+        for (var i = 0; i < navList.length; i++) {
+          lang = normLang(navList[i]);
+          if (lang) break;
+        }
+      }
+      if (!lang) lang = "en";
       document.documentElement.lang = lang === "zh" ? "zh-Hant" : lang;
 
       var copy = {

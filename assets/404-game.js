@@ -1,10 +1,36 @@
 (() => {
   const get = (id) => document.getElementById(id);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let language = navigator.language.toLowerCase().startsWith('zh') ? 'zh' : 'en';
-  try { language = localStorage.getItem('portfolio-language') || language; } catch {}
-  language = language === 'en' ? 'en' : 'zh';
-  const say = (zh, en) => language === 'zh' ? zh : en;
+  const SUPPORTED_LANGS = ['zh', 'en', 'ja'];
+  function normalizeLang(val) {
+    if (!val) return '';
+    const v = String(val).toLowerCase().trim();
+    if (v.startsWith('zh')) return 'zh';
+    if (v.startsWith('ja')) return 'ja';
+    if (v.startsWith('en')) return 'en';
+    return '';
+  }
+  function detectInitialLanguage() {
+    try {
+      const param = new URLSearchParams(window.location.search).get('lang');
+      const fromParam = normalizeLang(param);
+      if (fromParam) return fromParam;
+    } catch {}
+    try {
+      const saved = localStorage.getItem('portfolio-language');
+      if (SUPPORTED_LANGS.includes(saved)) return saved;
+    } catch {}
+    const langs = (Array.isArray(navigator.languages) && navigator.languages.length)
+      ? navigator.languages
+      : [navigator.language || ''];
+    for (const entry of langs) {
+      const matched = normalizeLang(entry);
+      if (matched) return matched;
+    }
+    return 'en';
+  }
+  let language = detectInitialLanguage();
+  const say = (zh, en, ja) => language === 'zh' ? zh : (language === 'ja' ? (ja ?? en) : en);
   const canvas = get('view');
   let ctx = null;
   try {
@@ -47,46 +73,46 @@
 
   // 5 Symbols for Locker Keypad (Pick 3 in order -> 60 combinations, never solvable by clicking 1-2-3)
   const symbolDefs = [
-    ['彎月', 'Crescent'],
-    ['圓圈', 'Circle'],
-    ['水波', 'Wave'],
-    ['星芒', 'Star'],
-    ['山稜', 'Peak'],
+    ['彎月', 'Crescent', '三日月'],
+    ['圓圈', 'Circle', '円環'],
+    ['水波', 'Wave', '水波'],
+    ['星芒', 'Star', '星芒'],
+    ['山稜', 'Peak', '山稜'],
   ];
   const stationDefs = [
-    ['樟溪月台', 'Camphor Platform'],
-    ['霧河岸', 'Misty Riverside'],
-    ['望山隘口', 'Mountain Pass'],
+    ['樟溪月台', 'Camphor Platform', '樟渓ホーム'],
+    ['霧河岸', 'Misty Riverside', '霧河岸'],
+    ['望山隘口', 'Mountain Pass', '望山峠'],
   ];
   // 4 Circuits on Console (Engage 3 in order, avoiding Ground)
   const circuitDefs = [
-    ['照明迴路', 'Lighting'],
-    ['廣播迴路', 'Broadcast'],
-    ['號誌迴路', 'Signal'],
-    ['備用接地迴路', 'Ground Circuit'],
+    ['照明迴路', 'Lighting', '照明回路'],
+    ['廣播迴路', 'Broadcast', '放送回路'],
+    ['號誌迴路', 'Signal', '信号回路'],
+    ['備用接地迴路', 'Ground Circuit', '予備接地回路'],
   ];
   // 3 Suitcase Dials x 5 Options = 125 combinations (1 from Letter, 1 from Pillar, 1 from Ticket)
   const dialOptions = [
     [
-      ['春霧', 'Spring Mist'],
-      ['夏雷', 'Summer Thunder'],
-      ['秋霜', 'Autumn Frost'],
-      ['冬雪', 'Winter Snow'],
-      ['梅雨', 'Plum Rain'],
+      ['春霧', 'Spring Mist', '春霧'],
+      ['夏雷', 'Summer Thunder', '夏雷'],
+      ['秋霜', 'Autumn Frost', '秋霜'],
+      ['冬雪', 'Winter Snow', '冬雪'],
+      ['梅雨', 'Plum Rain', '梅雨'],
     ],
     [
-      ['110 cm', '110 cm'],
-      ['125 cm', '125 cm'],
-      ['140 cm', '140 cm'],
-      ['155 cm', '155 cm'],
-      ['168 cm', '168 cm'],
+      ['110 cm', '110 cm', '110 cm'],
+      ['125 cm', '125 cm', '125 cm'],
+      ['140 cm', '140 cm', '140 cm'],
+      ['155 cm', '155 cm', '155 cm'],
+      ['168 cm', '168 cm', '168 cm'],
     ],
     [
-      ['102 番', 'Track 102'],
-      ['207 番', 'Track 207'],
-      ['305 番', 'Track 305'],
-      ['404 番', 'Track 404'],
-      ['510 番', 'Track 510'],
+      ['102 番', 'Track 102', '102番線'],
+      ['207 番', 'Track 207', '207番線'],
+      ['305 番', 'Track 305', '305番線'],
+      ['404 番', 'Track 404', '404番線'],
+      ['510 番', 'Track 510', '510番線'],
     ],
   ];
 
@@ -139,16 +165,19 @@
     const poeticLine = ending === 'board'
       ? say(
           `在名為 404 的迷途之地，你是第 ${rankNum} 位接通失落訊號、尋回歸途的旅人。`,
-          `In this limbo called 404, you are the ${ordinalEn(rankNum)} lost traveler to reconnect the signal and find the way home.`
+          `In this limbo called 404, you are the ${ordinalEn(rankNum)} lost traveler to reconnect the signal and find the way home.`,
+          `404という迷い人の狭間で、あなたは失われた信号を繋ぎ、帰路を見出した${rankNum}人目の旅人です。`
         )
       : (ending === 'send'
         ? say(
             `在名為 404 的迷途月台，你是第 ${rankNum} 位在長夜盡頭尋獲訊號、替老站長送別黎明的旅人。`,
-            `On Platform 404 for the lost, you are the ${ordinalEn(rankNum)} traveler to find the signal at night’s end and send off the dawn.`
+            `On Platform 404 for the lost, you are the ${ordinalEn(rankNum)} traveler to find the signal at night’s end and send off the dawn.`,
+            `迷い人の集う404番ホームで、あなたは長い夜の果てに信号を受け取り、老駅長に代わって夜明けを見送った${rankNum}人目の旅人です。`
           )
         : say(
             `在名為 404 的迷途之夜，你是第 ${rankNum} 位誤入此地、於破曉前走出地下月台的旅人。`,
-            `In the mist of 404, you are the ${ordinalEn(rankNum)} wandering traveler to pass through this hidden station before daybreak.`
+            `In the mist of 404, you are the ${ordinalEn(rankNum)} wandering traveler to pass through this hidden station before daybreak.`,
+            `404の深い霧の夜、あなたはこの地下ホームに迷い込み、夜明け前に地上へ歩み出た${rankNum}人目の旅人です。`
           ));
     counterEl.replaceChildren();
     const badge = document.createElement('span');
@@ -611,20 +640,20 @@
   // Piano & Cursor-Following Ticket Punch State
   // =========================================================================
   const pianoNotes = [
-    { key: '1', alt: 'a', label: ['一音 · Do', '1 · Do'], freq: 261.63 },
-    { key: '2', alt: 's', label: ['二音 · Re', '2 · Re'], freq: 293.66 },
-    { key: '3', alt: 'd', label: ['三音 · Mi', '3 · Mi'], freq: 329.63 },
-    { key: '4', alt: 'f', label: ['四音 · Fa', '4 · Fa'], freq: 349.23 },
-    { key: '5', alt: 'g', label: ['五音 · Sol', '5 · Sol'], freq: 392.00 },
-    { key: '6', alt: 'h', label: ['六音 · La', '6 · La'], freq: 440.00 },
-    { key: '7', alt: 'j', label: ['七音 · Si', '7 · Ti'], freq: 493.88 },
+    { key: '1', alt: 'a', label: ['一音 · Do', '1 · Do', '一音 · ド'], freq: 261.63 },
+    { key: '2', alt: 's', label: ['二音 · Re', '2 · Re', '二音 · レ'], freq: 293.66 },
+    { key: '3', alt: 'd', label: ['三音 · Mi', '3 · Mi', '三音 · ミ'], freq: 329.63 },
+    { key: '4', alt: 'f', label: ['四音 · Fa', '4 · Fa', '四音 · ファ'], freq: 349.23 },
+    { key: '5', alt: 'g', label: ['五音 · Sol', '5 · Sol', '五音 · ソ'], freq: 392.00 },
+    { key: '6', alt: 'h', label: ['六音 · La', '6 · La', '六音 · ラ'], freq: 440.00 },
+    { key: '7', alt: 'j', label: ['七音 · Si', '7 · Ti', '七音 · シ'], freq: 493.88 },
   ];
   const pianoBlackNotes = [
-    { slot: 0, key: 'w', label: ['升一音 · C♯', '♯1 · C♯'], freq: 277.18 },
-    { slot: 1, key: 'e', label: ['升二音 · D♯', '♯2 · D♯'], freq: 311.13 },
-    { slot: 3, key: 't', label: ['升四音 · F♯', '♯4 · F♯'], freq: 369.99 },
-    { slot: 4, key: 'y', label: ['升五音 · G♯', '♯5 · G♯'], freq: 415.30 },
-    { slot: 5, key: 'u', label: ['升六音 · A♯', '♯6 · A♯'], freq: 466.16 },
+    { slot: 0, key: 'w', label: ['升一音 · C♯', '♯1 · C♯', '嬰一音 · C♯'], freq: 277.18 },
+    { slot: 1, key: 'e', label: ['升二音 · D♯', '♯2 · D♯', '嬰二音 · D♯'], freq: 311.13 },
+    { slot: 3, key: 't', label: ['升四音 · F♯', '♯4 · F♯', '嬰四音 · F♯'], freq: 369.99 },
+    { slot: 4, key: 'y', label: ['升五音 · G♯', '♯5 · G♯', '嬰五音 · G♯'], freq: 415.30 },
+    { slot: 5, key: 'u', label: ['升六音 · A♯', '♯6 · A♯', '嬰六音 · A♯'], freq: 466.16 },
   ];
   let pianoTarget = [2, 4, 5, 4]; // Randomized 4-note melody indices (0..6)
   let pianoInput = [];
@@ -646,11 +675,11 @@
     { x: 238, y: 92, stIdx: 4 },
   ];
   const allStationNames = [
-    ['樟溪', 'Camphor'],
-    ['霧河', 'Misty River'],
-    ['望山', 'Mt. Pass'],
-    ['海岬', 'Cape'],
-    ['舊城', 'Old Town'],
+    ['樟溪', 'Camphor', '樟渓'],
+    ['霧河', 'Misty River', '霧河'],
+    ['望山', 'Mt. Pass', '望山'],
+    ['海岬', 'Cape', '海岬'],
+    ['舊城', 'Old Town', '旧城'],
   ];
 
   // Hands-Free Story Cutscene State
@@ -707,7 +736,8 @@
       } else {
         feedback = [
           `琴音在空曠的大廳裡輕輕迴盪。照著父親〈寄遠人〉詩中首句的四個音彈奏，就能解開譜架下的暗格。`,
-          `The note echoes gently through the hall. Play the four notes from the first line of your father’s poem to unlock the music stand.`
+          `The note echoes gently through the hall. Play the four notes from the first line of your father’s poem to unlock the music stand.`,
+          `ピアノの響きが人気のない待合室に静かに溶けてゆく。父の詩〈遠き人へ〉の冒頭に記された四つの音を弾けば、譜面台の下の隠し扉が開くはずだ。`
         ];
       }
       render();
@@ -729,7 +759,8 @@
     if (puzzle === 'pianoGame' && !pianoSolved) {
       feedback = [
         `半音黑鍵的餘韻在候車大廳裡靜靜散開。`,
-        `The sharp black key resonates softly through the waiting hall.`
+        `The sharp black key resonates softly through the waiting hall.`,
+        `半音の黒鍵の余韻が、静かな待合室に淡く広がった。`
       ];
       render();
     } else {
@@ -759,35 +790,39 @@
   // =========================================================================
   const actCards = {
     1: {
-      eyebrow: ['ACT I · 第一幕', 'ACT I'],
-      title: ['微涼的餘溫', 'Still Warmth'],
+      eyebrow: ['ACT I · 第一幕', 'ACT I', 'ACT I · 第一幕'],
+      title: ['微涼的餘溫', 'Still Warmth', '微かなぬくもり'],
       sub: [
         '「如果有人醒來，檔案室桌上有熱茶，別著涼了。」',
-        '“If anyone wakes up, there is warm tea on the archive table.”'
+        '“If anyone wakes up, there is warm tea on the archive table.”',
+        '「もし目が覚めたら、資料室の机に温かいお茶がある。身体を冷やさないようにな。」'
       ],
     },
     2: {
-      eyebrow: ['ACT II · 第二幕', 'ACT II'],
-      title: ['未寄出的家書', 'The Unsent Letter'],
+      eyebrow: ['ACT II · 第二幕', 'ACT II', 'ACT II · 第二幕'],
+      title: ['未寄出的家書', 'The Unsent Letter', '届かなかった手紙'],
       sub: [
         '「桌上的茶還是溫熱的，壓在杯底的信籤已經等了你一整年。」',
-        '“The tea on the desk is still warm, and the letter beneath it has waited all year.”'
+        '“The tea on the desk is still warm, and the letter beneath it has waited all year.”',
+        '「机のお茶はまだ温かい。湯呑みの下に敷かれた便箋は、一年ずっとお前を待っていた。」'
       ],
     },
     3: {
-      eyebrow: ['ACT III · 第三幕', 'ACT III'],
-      title: ['穿過長夜的訊號', 'Signal Through the Night'],
+      eyebrow: ['ACT III · 第三幕', 'ACT III', 'ACT III · 第三幕'],
+      title: ['穿過長夜的訊號', 'Signal Through the Night', '長い夜を越える信号'],
       sub: [
         '「別怪自己回來得太晚，也別怪自己還不知道要找什麼。」',
-        '“Don’t blame yourself for coming home late, or for not knowing what you seek.”'
+        '“Don’t blame yourself for coming home late, or for not knowing what you seek.”',
+        '「帰るのが遅くなったことを責めるな。何を探しているか分からなくてもいい。」'
       ],
     },
     4: {
-      eyebrow: ['FINALE · 終章', 'FINALE'],
-      title: ['破曉前的末班車', 'The Last Train Before Dawn'],
+      eyebrow: ['FINALE · 終章', 'FINALE', 'FINALE · 終章'],
+      title: ['破曉前的末班車', 'The Last Train Before Dawn', '夜明け前の最終列車'],
       sub: [
         '「天亮以後，別再回頭看這座舊車站了，好好往前走。」',
-        '“When morning comes, don’t look back at this old station anymore.”'
+        '“When morning comes, don’t look back at this old station anymore.”',
+        '「夜が明けたら、もうこの古い駅を振り返るな。真っ直ぐ前へ歩いてゆくんだ。」'
       ],
     },
   };
@@ -820,18 +855,21 @@
       if (progress < 0.36) {
         return say(
           '很多年前的下雨午後，候車大廳的燈也是這樣暖黃。年幼的你坐在琴椅上夠不到踏板，老站長父親坐在身旁，寬厚的手掌輕輕覆在你的手背上。',
-          'Many years ago on a rainy afternoon, the hall lamp glowed this same warm amber. Young you sat at the piano unable to reach the pedals, while your father gently guided your hands across the keys.'
+          'Many years ago on a rainy afternoon, the hall lamp glowed this same warm amber. Young you sat at the piano unable to reach the pedals, while your father gently guided your hands across the keys.',
+          'ずっと昔の雨の午後、待合室の灯りもこんな琥珀色をしていた。ペダルに足の届かない幼いあなたの隣で、老駅長の父が大きな手のひらをそっとあなたの手の甲に重ねた。'
         );
       }
       if (progress < 0.72) {
         return say(
           '彈完那首曲子，他拿著鉛筆蹲在磁磚柱前，在柱面上畫下一道刻痕，笑著說：「等你長到比這道刻痕高的時候，就能一個人搭車去很遠的地方了。」',
-          'After the song, he knelt by the tile pillar with a pencil, marking a line on the column with a smile: “When you grow taller than this mark, you’ll be able to take the train anywhere on your own.”'
+          'After the song, he knelt by the tile pillar with a pencil, marking a line on the column with a smile: “When you grow taller than this mark, you’ll be able to take the train anywhere on your own.”',
+          'その曲を弾き終えると、父は鉛筆を持ってタイル張りの柱の前にしゃがみ、柱に一本しるしを引いて笑った。「この線より大きくなったら、一人で汽車に乗って遠くまで行けるぞ。」'
         );
       }
       return say(
         '往事的光影隨雨聲漸漸淡去。琴譜架下的暗格喀一聲彈開，露出裡面泛黃的舊信紙。',
-        'The memory dissolves softly into the sound of rain. A hidden compartment beneath the music stand clicks open, revealing yellowed pages inside.'
+        'The memory dissolves softly into the sound of rain. A hidden compartment beneath the music stand clicks open, revealing yellowed pages inside.',
+        '過ぎた日の光と影が雨音に溶けてゆく。譜面台の下の隠し扉がカチリと開き、黄ばんだ古い紙片が顔を覗かせた。'
       );
     }
 
@@ -839,18 +877,21 @@
       if (progress < 0.35) {
         return say(
           '七年前的那個夜晚，傾盆大雨打在月台遮雨棚上。年輕氣盛的你提著行李走向列車，頭也沒有回地說：「這座小站太小了，我走了以後不會再回來。」',
-          'Seven years ago, rain lashed the platform roof. Carrying your bag toward the train without looking back, you told him: “This station is too small. Once I leave, I’m not coming back.”'
+          'Seven years ago, rain lashed the platform roof. Carrying your bag toward the train without looking back, you told him: “This station is too small. Once I leave, I’m not coming back.”',
+          '七年前のあの夜、土砂降りの雨がホームの屋根を叩いていた。若さに任せて鞄を提げ、振り返りもせず列車へ歩きながらあなたは言い放った。「こんな小さな駅はもううんざりだ。一度出たら二度と戻らない。」'
         );
       }
       if (progress < 0.72) {
         return say(
           '老站長撐著一把黑傘追到月台邊，卻被緩緩關上的車門隔開。他隔著起霧的車窗大喊：「外面的路要是走累了，隨時回來！只要我還在，末班車就會等你！」',
-          'Your father hurried to the platform edge holding out a black umbrella, separated from you by the closing doors. Through the fogged glass he called out: “If you ever get tired out there, come home! As long as I’m here, the last train will wait!”'
+          'Your father hurried to the platform edge holding out a black umbrella, separated from you by the closing doors. Through the fogged glass he called out: “If you ever get tired out there, come home! As long as I’m here, the last train will wait!”',
+          '老駅長は黒い傘を手にホームの際まで駆け寄ったが、ゆっくり閉まる扉に隔てられた。曇った窓ガラス越しに父は叫んだ。「外の道に歩き疲れたら、いつでも帰ってこい！　俺がいる限り、最終列車はお前を待っている！」'
         );
       }
       return say(
         '列車駛進黑暗的隧道。年邁的他獨自站在空蕩蕩的月台燈下，舉著那把沒能送出去的黑傘，直到車尾燈徹底消失。而現在，這把傘終於回到了你手裡。',
-        'The train vanished into the tunnel. He stood alone beneath the platform lamp holding the umbrella he couldn’t give you. Now, after seven years, that umbrella is finally in your hands.'
+        'The train vanished into the tunnel. He stood alone beneath the platform lamp holding the umbrella he couldn’t give you. Now, after seven years, that umbrella is finally in your hands.',
+        '列車は暗いトンネルへと吸い込まれていった。年老いた父は誰もいないホームの灯りの下、渡せなかった黒い傘を握りしめたまま、尾灯が消えるまで立ち尽くしていた。――そして今、七年越しにその傘があなたの手に戻った。'
       );
     }
 
@@ -858,18 +899,21 @@
       if (progress < 0.38) {
         return say(
           '隧道深處的霧氣被兩道刺眼的暖白車頭燈劃破。鐵軌微微震動，銀灰色的末班列車伴隨著悠長的鳴笛，沿著枕木與鋼軌緩緩滑入第四〇四號月台。',
-          'Twin warm headlights pierce the tunnel mist. The rails hum as the silver-gray last train sounds a long horn and glides along the tracks into Platform 404.'
+          'Twin warm headlights pierce the tunnel mist. The rails hum as the silver-gray last train sounds a long horn and glides along the tracks into Platform 404.',
+          'トンネルの奥の濃霧を、二条の温かい前照灯が切り裂く。線路がかすかに震え、銀灰色の最終列車が長い汽笛とともに枕木の上を滑り、404番ホームへと静かに進入してくる。'
         );
       }
       if (progress < 0.74) {
         return say(
           '列車在月台黃線旁平穩停妥，氣動雙扇車門輕輕向兩側滑開，溫暖的木質車廂燈光頃刻傾瀉而出，在潮濕的磨石子地磚上映出長長的光影。',
-          'The train brakes smoothly beside the yellow platform line. Its pneumatic double doors slide apart, spilling warm golden light from the wooden carriage across the wet terrazzo tiles.'
+          'The train brakes smoothly beside the yellow platform line. Its pneumatic double doors slide apart, spilling warm golden light from the wooden carriage across the wet terrazzo tiles.',
+          '列車はホームの黄線の脇に穏やかに停車した。空気音を立てて両開きの扉が滑り開くと、木造客車の柔らかな灯りが溢れ出し、濡れたテラゾーの床に長い光の帯を落とした。'
         );
       }
       return say(
         '老站長一生守候的最後一班車，已經敞開車門停在你面前了。',
-        'The final train your father waited his whole life to send off now stands open before you.'
+        'The final train your father waited his whole life to send off now stands open before you.',
+        '老駅長が一生を懸けて見守り続けた最後の一本が、いま扉を開けてあなたの前に佇んでいる。'
       );
     }
 
@@ -877,18 +921,21 @@
       if (progress < 0.34) {
         return say(
           '你提著那把遲到了七年的黑傘踏入溫暖的車廂。氣動車門在身後輕輕合攏，車窗外的月台燈下，彷彿佇立著老站長戴著制帽、微笑舉手敬禮的身影。',
-          'Carrying the black umbrella seven years late, you step into the warm carriage. As the doors slide shut behind you, beneath the platform lamp outside stands the gentle silhouette of the old stationmaster raising his hand to his cap in farewell.'
+          'Carrying the black umbrella seven years late, you step into the warm carriage. As the doors slide shut behind you, beneath the platform lamp outside stands the gentle silhouette of the old stationmaster raising his hand to his cap in farewell.',
+          '七年遅れて受け取った黒い傘を手に、あなたは温かな客車へと足を踏み入れた。背後で扉が静かに閉まる。窓外のホームの灯りの下には、制帽を被り、微笑みながら敬礼する老駅長の影が佇んでいるように見えた。'
         );
       }
       if (progress < 0.67) {
         return say(
           '列車在幽暗的地底隧道裡加速前行。父親的黑傘靜靜靠在膝旁，剪過三枚歸途印記的車票躺在木窗台上，隧道盡頭漸漸泛起一抹破曉的金光。',
-          'The train gathers speed through the underground tunnel. Your father’s black umbrella rests by your knee and the punched return ticket lies on the wooden sill as a golden glimmer blooms at the tunnel’s end.'
+          'The train gathers speed through the underground tunnel. Your father’s black umbrella rests by your knee and the punched return ticket lies on the wooden sill as a golden glimmer blooms at the tunnel’s end.',
+          '列車は暗い地下トンネルの中を次第に速度を上げてゆく。父の黒い傘を膝に寄せ、三つの帰路の印を切った切符を木の窓枠に置くと、トンネルの果てに夜明けの金色がかすかに滲み始めた。'
         );
       }
       return say(
         '第一道金白色的晨光穿透車窗灑滿車廂。波光粼粼的霧河岸與雲海翻湧的望山隘口在窗外次第展開——這一次，你終於帶著他的祝福，真正踏上了歸途。',
-        'The first golden-white rays of daybreak flood the carriage. As the shimmering Misty Riverside and the sea of clouds over Mountain Pass unfold outside, you are finally on your way home.'
+        'The first golden-white rays of daybreak flood the carriage. As the shimmering Misty Riverside and the sea of clouds over Mountain Pass unfold outside, you are finally on your way home.',
+        '最初の一筋の朝陽が窓を貫き、車内を白金に染め上げる。きらめく霧河岸と雲海の広がる望山峠が車窓の向こうに次々と開けてゆく――今度こそ、父の祈りを胸に、あなたは本当の帰路についた。'
       );
     }
 
@@ -896,18 +943,21 @@
       if (progress < 0.35) {
         return say(
           '你握著父親留下的黑傘與黃銅號誌燈站在月台黃線後。氣動車門輕輕合上，一格格溫暖的車窗光影從你眼前緩緩滑過。',
-          'Holding your father’s black umbrella and brass signal lantern behind the yellow line, you watch the doors close as the warm carriage windows glide past.'
+          'Holding your father’s black umbrella and brass signal lantern behind the yellow line, you watch the doors close as the warm carriage windows glide past.',
+          '父の残した黒い傘と真鍮の合図灯を握りしめ、あなたは黄線の内側に立ち尽くす。扉がそっと閉まり、温かな車窓の光がひと枠ずつ目の前を滑り過ぎてゆく。'
         );
       }
       if (progress < 0.70) {
         return say(
           '兩盞紅色的車尾燈漸漸遠去，沒入隧道彼端的晨光裡。老站長掛念了一輩子的最後一班車，終於由你親手替他安全送出了第四〇四號月台。',
-          'Twin red tail-lights recede into the morning light at the far end of the tunnel. You have safely sent off the final train your father watched over his whole life.'
+          'Twin red tail-lights recede into the morning light at the far end of the tunnel. You have safely sent off the final train your father watched over his whole life.',
+          '二つの赤い尾灯が遠ざかり、トンネルの向こうの朝光へと溶けてゆく。老駅長が生涯気にかけていた最終列車を、いまあなた自身の手で404番ホームから無事に送り出したのだ。'
         );
       }
       return say(
         '你合上值班日誌，帶著那把黑傘拾級走上長長的石階。無名街口的天空已經破曉，雨後初晴的晨風正溫柔地吹過整座城市。',
-        'Closing the shift log, you carry the black umbrella up the long stone stairs. Dawn has broken over the street, and a gentle morning breeze sweeps across the rain-washed city.'
+        'Closing the shift log, you carry the black umbrella up the long stone stairs. Dawn has broken over the street, and a gentle morning breeze sweeps across the rain-washed city.',
+        '当直日誌を閉じ、黒い傘を携えて長い石段を昇る。名もなき街角の空はすでに白み、雨上がりの朝の風が街じゅうを優しく吹き抜けていた。'
       );
     }
 
@@ -915,12 +965,14 @@
       if (progress < 0.50) {
         return say(
           '你沒有等待那班尚未進站的列車，獨自穿過升起的鐵捲門，沿著長長的石階一步步走向地面。',
-          'Without waiting for the train, you pass beneath the raised iron grille and climb the long stone stairs toward the surface.'
+          'Without waiting for the train, you pass beneath the raised iron grille and climb the long stone stairs toward the surface.',
+          'まだ見ぬ列車を待つことなく、あなたは上がった鉄格子の下をくぐり、長い石段を一歩ずつ地上へと昇っていった。'
         );
       }
       return say(
         '微涼的夜風吹過黎明前的無名街口。身後的地底深處，那盞為晚歸旅人留著的燈火依然安靜地亮著。',
-        'A cool night breeze drifts across the pre-dawn street. Deep underground behind you, the lamp left for a late traveler still glows quietly.'
+        'A cool night breeze drifts across the pre-dawn street. Deep underground behind you, the lamp left for a late traveler still glows quietly.',
+        '夜明け前の肌寒い風が名もなき街角を吹き抜ける。背後の地下深くでは、遅い帰りの旅人のために点された灯りが、いまも静かに燃え続けている。'
       );
     }
     return '';
@@ -949,15 +1001,15 @@
   // Classical Poetic Clues (古詩線索，無括號直白劇透，與隨機謎題完全同步)
   // =========================================================================
   const roomMeta = {
-    station: { code: ['01 / 第四〇四號月台', '01 / PLATFORM 404'] },
-    service: { code: ['02 / 維修室', '02 / SERVICE ROOM'] },
-    archive: { code: ['03 / 站務檔案室', '03 / ARCHIVE'] },
-    booth: { code: ['04 / 配電控制室', '04 / CONTROL ROOM'] },
-    lounge: { code: ['05 / 候車大廳', '05 / WAITING HALL'] },
-    gate: { code: ['06 / 出口閘門', '06 / EXIT GATE'] },
-    radio: { code: ['07 / 廣播室', '07 / BROADCAST ROOM'] },
-    outside: { code: ['08 / 地面無名街口', '08 / STREET LEVEL'] },
-    carriage: { code: ['09 / 末班車廂', '09 / LAST TRAIN'] },
+    station: { code: ['01 / 第四〇四號月台', '01 / PLATFORM 404', '01 / 404番ホーム'] },
+    service: { code: ['02 / 維修室', '02 / SERVICE ROOM', '02 / 整備室'] },
+    archive: { code: ['03 / 站務檔案室', '03 / ARCHIVE', '03 / 駅務資料室'] },
+    booth: { code: ['04 / 配電控制室', '04 / CONTROL ROOM', '04 / 配電制御室'] },
+    lounge: { code: ['05 / 候車大廳', '05 / WAITING HALL', '05 / 待合室'] },
+    gate: { code: ['06 / 出口閘門', '06 / EXIT GATE', '06 / 出口改札'] },
+    radio: { code: ['07 / 廣播室', '07 / BROADCAST ROOM', '07 / 放送室'] },
+    outside: { code: ['08 / 地面無名街口', '08 / STREET LEVEL', '08 / 地上の街角'] },
+    carriage: { code: ['09 / 末班車廂', '09 / LAST TRAIN', '09 / 最終列車'] },
   };
 
   const cnNums = ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九'];
@@ -989,12 +1041,34 @@
         '終歸耿耿星芒曉',
         '終歸巍巍山稜巔',
       ];
+      const jaFirstLines = [
+        '発つは細き三日月の下',
+        '発つは澄める円環の月',
+        '発つは揺らぐ水波のほとり',
+        '発つは瞬く星芒の底',
+        '発つは蒼き山稜の口',
+      ];
+      const jaMidLines = [
+        '半ば渡るは三日月の影',
+        '半ば渡るは円環の光',
+        '半ば渡るは水波の声',
+        '半ば渡るは星芒の雨',
+        '半ば渡るは山稜の雪',
+      ];
+      const jaEndLines = [
+        '終に還るは三日月の眠り',
+        '終に還るは円環の夢',
+        '終に還るは水波のあわい',
+        '終に還るは星芒の暁',
+        '終に還るは山稜の嶺',
+      ];
       const s1 = symbolDefs[lockerTarget[0]][1];
       const s2 = symbolDefs[lockerTarget[1]][1];
       const s3 = symbolDefs[lockerTarget[2]][1];
       return [
         `〈夜車行〉「夜雨孤燈四〇四，歸程三印莫相忘：${firstLines[lockerTarget[0]]}，${midLines[lockerTarget[1]]}，${endLines[lockerTarget[2]]}。」`,
-        `[Verse of the Night Train] “Lonely lamp on Platform 404, remember the three emblems of the homeward journey: First departing beneath the ${s1}, crossing at mid-journey through the ${s2}, and finally coming home to rest beside the ${s3}.”`
+        `[Verse of the Night Train] “Lonely lamp on Platform 404, remember the three emblems of the homeward journey: First departing beneath the ${s1}, crossing at mid-journey through the ${s2}, and finally coming home to rest beside the ${s3}.”`,
+        `〈夜汽車の詩〉「夜雨の孤灯四〇四、帰路の三印忘るるなかれ。${jaFirstLines[lockerTarget[0]]}、${jaMidLines[lockerTarget[1]]}、${jaEndLines[lockerTarget[2]]}。」`
       ];
     }
     if (key === 'manual') {
@@ -1015,12 +1089,28 @@
         '終教萬里廣播開',
         '終教萬里號誌開',
       ];
+      const jaCFirst = [
+        '先ず照明回路を灯し闇のホームを照らせ',
+        '先ず放送回路を繋ぎ夜のホームに響かせ',
+        '先ず信号回路を掲げ闇のホームを定めよ',
+      ];
+      const jaCSecond = [
+        '次いで照明回路を温め静寂を解き',
+        '次いで放送回路を開き霧の奥へ届け',
+        '次いで信号回路を点し列車を招き',
+      ];
+      const jaCThird = [
+        '終に照明回路を結び万灯を輝かせよ',
+        '終に放送回路を結び遠き声を通わせよ',
+        '終に信号回路を結び帰路を拓け',
+      ];
       const e1 = circuitDefs[circuitTarget[0]][1];
       const e2 = circuitDefs[circuitTarget[1]][1];
       const e3 = circuitDefs[circuitTarget[2]][1];
       return [
         `〈送電吟〉「${cFirst[circuitTarget[0]]}，${cSecond[circuitTarget[1]]}。${cThird[circuitTarget[2]]}，地脈沉雷莫妄動。」`,
-        `[Verse of the Circuits] “First awaken ${e1} across the dark platform, next kindle ${e2} through the mist; finally let ${e3} open the way, and leave the grounded earth untouched.”`
+        `[Verse of the Circuits] “First awaken ${e1} across the dark platform, next kindle ${e2} through the mist; finally let ${e3} open the way, and leave the grounded earth untouched.”`,
+        `〈送電の歌〉「${jaCFirst[circuitTarget[0]]}。${jaCSecond[circuitTarget[1]]}。${jaCThird[circuitTarget[2]]}。されど大地の接地回路には触るるなかれ。」`
       ];
     }
     if (key === 'letter') {
@@ -1035,156 +1125,176 @@
       const phWord = cnNums[tunerTargetPhase + 1];
       return [
         `〈寄遠人〉「舊譜輕彈${nStr}音，空堂聽雨憶兒時。猶記${sWord}別離夜，柱留${hWord}寸心知。票印${trWord}歸期遠，頻尋${chWord}道${phWord}相思。」`,
-        `[Poem for the Traveler] “Lightly play the old score of ${nEn} as rain falls on the hall. I still remember the night of ${dialOptions[0][dialTarget[0]][1]} when you left; the pillar keeps your mark at ${dialOptions[1][dialTarget[1]][1]}, and your ticket bears ${dialOptions[2][dialTarget[2]][1]}. To hear my parting words, seek channel ${tunerTargetFreq + 1} and phase ${tunerTargetPhase + 1}.”`
+        `[Poem for the Traveler] “Lightly play the old score of ${nEn} as rain falls on the hall. I still remember the night of ${dialOptions[0][dialTarget[0]][1]} when you left; the pillar keeps your mark at ${dialOptions[1][dialTarget[1]][1]}, and your ticket bears ${dialOptions[2][dialTarget[2]][1]}. To hear my parting words, seek channel ${tunerTargetFreq + 1} and phase ${tunerTargetPhase + 1}.”`,
+        `〈遠き人へ〉「古き楽譜に${nEn}の音を弾けば、雨降る待合に幼き日が甦る。今も忘れじ、${dialOptions[0][dialTarget[0]][2]}の別れの夜。柱に残せし印は${dialOptions[1][dialTarget[1]][2]}、切符に刻みしは${dialOptions[2][dialTarget[2]][2]}。我が言の葉を聴かんとせば、第${tunerTargetFreq + 1}波段・第${tunerTargetPhase + 1}位相を尋ねよ。」`
       ];
     }
-    return ['', ''];
+    return ['', '', ''];
   }
 
   function getRoomText(key) {
     if (key === 'station') {
       if (trainArrived) {
         return [
-          ['第四〇四號月台', 'Platform 404'],
+          ['第四〇四號月台', 'Platform 404', '404番ホーム'],
           [
             '銀灰色的末班列車靜靜停靠在月台邊，敞開的車門透出溫暖柔和的燈光，在潮濕的地磚上映出長長的光影。\n\n老站長守候了一整生的最後一班車，已經準備好發車了。',
-            'The silver-gray last train rests beside the platform, warm light spilling from its open doors across the wet tiles.\n\nThe final train the old stationmaster waited his whole life to send off is ready for departure.'
+            'The silver-gray last train rests beside the platform, warm light spilling from its open doors across the wet tiles.\n\nThe final train the old stationmaster waited his whole life to send off is ready for departure.',
+            '銀灰色の最終列車がホームの脇に静かに停まり、開いた扉から温かく柔らかな灯りが濡れた床へ長く伸びている。\n\n老駅長が一生を懸けて見守り続けた最後の一本が、まもなく発車しようとしている。'
           ]
         ];
       }
       if (trainApproaching) {
         return [
-          ['第四〇四號月台', 'Platform 404'],
+          ['第四〇四號月台', 'Platform 404', '404番ホーム'],
           [
             '隧道深處傳來低沉的鐵軌共鳴，兩道車頭燈光在濃霧裡若隱若現。\n\n月台柱旁掛著父親生前使用的黃銅手提號誌燈——需要有人站在月台邊舉燈打出三次進站號誌，引導末班車安全停靠。',
-            'A deep rumble echoes from the tunnel as twin headlights glimmer through the mist.\n\nYour father’s brass signal lantern hangs by the pillar—someone must raise it three times at the platform edge to guide the last train in.'
+            'A deep rumble echoes from the tunnel as twin headlights glimmer through the mist.\n\nYour father’s brass signal lantern hangs by the pillar—someone must raise it three times at the platform edge to guide the last train in.',
+            'トンネルの奥から低いレールの響きが伝わり、二条の前照灯が濃霧の中に浮かび上がっている。\n\nホームの柱には父が生前使っていた真鍮の手提げ合図灯が掛かっている――誰かがホームの際で三度合図を送り、最終列車を安全に迎え入れなければならない。'
           ]
         ];
       }
       if (powered) {
         return [
-          ['第四〇四號月台', 'Platform 404'],
+          ['第四〇四號月台', 'Platform 404', '404番ホーム'],
           [
             '頭頂的日光燈管一盞盞亮起，微涼的光束穿過地底薄霧灑在磨石子地磚上。月台對面的「候車大廳」毛玻璃門已經解鎖，透出溫暖的琥珀色燈光。\n\n你忽然想起，檔案室桌上還留著那杯溫熱的茶。',
-            'Overhead fluorescent tubes hum softly, casting cool light shafts through the underground mist onto the terrazzo floor. Across the tracks, the frosted glass doors of the Waiting Hall glow with warm amber light.\n\nYou remember the cup of warm tea waiting on the desk in the Archive.'
+            'Overhead fluorescent tubes hum softly, casting cool light shafts through the underground mist onto the terrazzo floor. Across the tracks, the frosted glass doors of the Waiting Hall glow with warm amber light.\n\nYou remember the cup of warm tea waiting on the desk in the Archive.',
+            '頭上の蛍光灯がひとつずつ灯り、冷ややかな光の筋が地下の薄霧を貫いてテラゾーの床を照らした。向かいの「待合室」のすりガラス扉も解錠され、温かな琥珀色の灯りが漏れている。\n\nふと、資料室の机に置かれていたあの温かいお茶を思い出した。'
           ]
         ];
       }
       return [
-        ['第四〇四號月台', 'Platform 404'],
+        ['第四〇四號月台', 'Platform 404', '404番ホーム'],
         [
           '你在微涼的地下月台長椅上醒來，肩上蓋著一件熟悉的舊站務大衣，口袋裡揣著一張七年前的回程票。廣播說到「末班車即將……」便斷了電。\n\n維修室門上貼著老站長熟悉的字跡：「又在車上睡著了吧？地底風涼，備用保險絲鎖在維修櫃裡。先把電接上，檔案室桌上有溫熱的茶。」',
-          'You wake on a cool underground platform bench with a familiar old station coat draped over your shoulders and a seven-year-old return ticket in your pocket. The PA cuts out at “The last train will…”\n\nA note in the old stationmaster’s handwriting is taped to the service door: “Fell asleep on the train again? It’s cold underground—the spare fuse is in the service cabinet. Turn the power on first; there is warm tea on the archive table.”'
+          'You wake on a cool underground platform bench with a familiar old station coat draped over your shoulders and a seven-year-old return ticket in your pocket. The PA cuts out at “The last train will…”\n\nA note in the old stationmaster’s handwriting is taped to the service door: “Fell asleep on the train again? It’s cold underground—the spare fuse is in the service cabinet. Turn the power on first; there is warm tea on the archive table.”',
+          'ひんやりとした地下ホームのベンチで目が覚めた。肩には見覚えのある古い駅員コートが掛けられ、ポケットには七年前の帰りの切符が入っている。構内放送が「最終列車がまもなく……」と言いかけて途絶えた。\n\n整備室の扉に老駅長の見慣れた筆跡のメモが貼られている。「また車内で眠り込んだのか？　地下は冷える。予備ヒューズは整備棚の中だ。先に電気を通せ。資料室の机に温かいお茶がある。」'
         ]
       ];
     }
     if (key === 'service') {
       return [
-        ['維修室', 'Service Room'],
+        ['維修室', 'Service Room', '整備室'],
         lockerOpen
           ? [
               '工作台旁的鐵櫃已經打開，老舊的燈泡在牆面投下柔和的暗影。牆角整齊排著老站長保養了數十年的維修工具。',
-              'The metal cabinet beside the workbench stands open beneath a dim work lamp. Tools maintained for decades line the corner neatly.'
+              'The metal cabinet beside the workbench stands open beneath a dim work lamp. Tools maintained for decades line the corner neatly.',
+              '作業台の脇の鉄製ロッカーはすでに開いている。古びた裸電球が壁に柔らかな影を落とし、部屋の隅には老駅長が何十年も手入れしてきた工具が整然と並んでいる。'
             ]
           : [
               '機油與舊鐵器的氣味瀰漫在狹小的房間裡。備用保險絲鎖在牆角的鐵櫃中，鎖面嵌著五枚黃銅符號按鍵，旁邊刻著一行小字：「依月台題詩〈夜車行〉之三印順序開啟。」',
-              'The scent of machine oil fills the small room. A spare fuse is locked inside the corner cabinet. Its brass keypad bears five symbols, inscribed: “Press the three emblems in the order of the platform poem.”'
+              'The scent of machine oil fills the small room. A spare fuse is locked inside the corner cabinet. Its brass keypad bears five symbols, inscribed: “Press the three emblems in the order of the platform poem.”',
+              '機械油と古い鉄の匂いが狭い部屋に漂っている。予備ヒューズは隅の鉄製ロッカーに納められ、錠前には五つの真鍮の紋章ボタンが嵌め込まれている。傍らに小さな刻字がある。「ホームの詩〈夜汽車の詩〉にある三印の順に押せ。」'
             ]
       ];
     }
     if (key === 'archive') {
       return [
-        ['站務檔案室', 'Station Archive'],
+        ['站務檔案室', 'Station Archive', '駅務資料室'],
         teaChecked
           ? [
               '一排排值班日誌整齊停在去年冬天。木桌上那杯溫熱的茶散發著熟悉的清香，壓在杯底的家書背面題著一首老站長親筆寫下的〈寄遠人〉。\n\n他生前怕你在廢站這晚回來時面對一座冰冷黑暗的空車站，依然像從前一樣，替晚歸的你留了一盞燈與一杯溫熱的茶。',
-              'Rows of shift journals end last winter. The cup of warm tea on the desk gives off a familiar fragrance, and on the back of the letter beneath it is a poem written in your father’s hand.\n\nAfraid you might return on the night the station closed to find it dark and cold, he left a lamp and a cup of warm tea waiting for you, just as he always did.'
+              'Rows of shift journals end last winter. The cup of warm tea on the desk gives off a familiar fragrance, and on the back of the letter beneath it is a poem written in your father’s hand.\n\nAfraid you might return on the night the station closed to find it dark and cold, he left a lamp and a cup of warm tea waiting for you, just as he always did.',
+              '並ぶ当直日誌は去年の冬で途切れている。木の机の上の温かいお茶が懐かしい香りを立て、湯呑みの下に敷かれた手紙の裏には、老駅長直筆の詩〈遠き人へ〉が記されていた。\n\n廃駅の夜に帰ってきたあなたが冷たく暗い無人駅に迎えられないよう、父は昔と変わらず、遅い帰りのために灯りと温かいお茶を残していたのだ。'
             ]
           : [
               '高窗透進微弱的月光，照見一排排停在同一晚的值班日誌。前景木桌上放著一杯溫熱的茶，旁邊擺著一本題有〈送電吟〉的配電手札，讓人以為老站長才剛離開座位不久。',
-              'Faint moonlight filters through the high window across rows of shift logs. On the wooden table sits a cup of warm tea beside a power manual, as if the stationmaster just stepped away.'
+              'Faint moonlight filters through the high window across rows of shift logs. On the wooden table sits a cup of warm tea beside a power manual, as if the stationmaster just stepped away.',
+              '高い窓から淡い月明かりが差し込み、同じ夜で止まった当直日誌の列を照らしている。手前の木の机には温かいお茶と、〈送電の歌〉が記された配電手帖が置かれ、まるで老駅長が今しがた席を立ったばかりのように見える。'
             ]
       ];
     }
     if (key === 'booth') {
       return [
-        ['配電控制室', 'Control Room'],
+        ['配電控制室', 'Control Room', '配電制御室'],
         powered
           ? [
               '三支主迴路閘刀都已推至頂端，類比電壓表散發著溫暖的琥珀色背光，指針穩定停在中央。',
-              'All three main circuit levers are engaged at the top. The analog voltage gauges glow with warm amber backlight.'
+              'All three main circuit levers are engaged at the top. The analog voltage gauges glow with warm amber backlight.',
+              '三本の主回路レバーはすべて上端まで押し上げられ、アナログ電圧計が温かな琥珀色のバックライトを灯して中央で安定している。'
             ]
           : [
               '四支沉重的黃銅閘刀排在斷電的配電盤前。出口閘門、候車大廳與廣播室都仰賴這組備援電源。',
-              'Four heavy brass breaker levers sit on the dead distribution board. The exit gate, waiting hall, and broadcast room all rely on this backup supply.'
+              'Four heavy brass breaker levers sit on the dead distribution board. The exit gate, waiting hall, and broadcast room all rely on this backup supply.',
+              '電源の落ちた配電盤に、四本の重い真鍮レバーが並んでいる。出口改札も待合室も放送室も、この予備電源に繋がっている。'
             ]
       ];
     }
     if (key === 'lounge') {
       return [
-        ['候車大廳', 'Waiting Hall'],
+        ['候車大廳', 'Waiting Hall', '待合室'],
         suitcaseOpen
           ? [
               '氣窗外下著綿密的夜雨，琥珀色立燈將溫暖的光暈灑在木長椅與角落那台老立式鋼琴上。\n\n長椅上的舊皮箱已經打開，裡面放著父親留給你的黑傘、合照、站長驗票鉗與那捲 B 面錄音帶。大廳盡頭通往「廣播室」的側門正亮著微光，那裡有可以播放這捲磁帶的盤式錄音機。',
-              'Night rain streaks down the high window while an amber floor lamp bathes the wooden bench and the old upright piano in warm light.\n\nThe leather suitcase on the bench lies open, holding the black umbrella, photo, ticket punch, and Side-B cassette tape. At the end of the hall, the side door to the Broadcast Room glows softly—its tape deck can play the cassette.'
+              'Night rain streaks down the high window while an amber floor lamp bathes the wooden bench and the old upright piano in warm light.\n\nThe leather suitcase on the bench lies open, holding the black umbrella, photo, ticket punch, and Side-B cassette tape. At the end of the hall, the side door to the Broadcast Room glows softly—its tape deck can play the cassette.',
+              '高窓の外では細やかな夜雨が降り続き、琥珀色のスタンドライトが木のベンチと隅の古いアップライトピアノを優しく照らしている。\n\nベンチの古い革トランクはすでに開かれ、父が残した黒い傘、写真、改札鋏、そしてB面のテープが納められていた。待合室の奥にある「放送室」への脇戸が淡く光っている――そこにはこのテープを再生できるオープンリール録音機がある。'
             ]
           : [
               '氣窗外下著綿密的夜雨，雨滴在玻璃上折射出微光。琥珀色立燈照亮了木長椅上的舊皮箱，大廳角落靜靜擺著一台老舊的立式鋼琴，旁邊的磁磚柱上留著幾道鉛筆刻痕。',
-              'Rain streaks down the high windowpane, catching the light. An amber floor lamp illuminates an old leather suitcase on the wooden bench, while a weathered upright piano stands quietly in the corner beside a tile pillar marked with pencil lines.'
+              'Rain streaks down the high windowpane, catching the light. An amber floor lamp illuminates an old leather suitcase on the wooden bench, while a weathered upright piano stands quietly in the corner beside a tile pillar marked with pencil lines.',
+              '高窓の外を夜雨が伝い、ガラスに微かな光を滲ませている。琥珀色のスタンドライトが木のベンチの古い革トランクを照らし、隅には年季の入ったアップライトピアノと、鉛筆の背比べの跡が残るタイル張りの柱が静かに佇んでいる。'
             ]
       ];
     }
     if (key === 'gate') {
       return [
-        ['出口閘門', 'Exit Gate'],
+        ['出口閘門', 'Exit Gate', '出口改札'],
         powered
           ? [
               '鐵捲門已經升起，露出通往地面街口的長階梯。側邊是亮著暖紅「ON AIR」燈號的廣播室木門。',
-              'The iron grille has risen, revealing the long stairs up to the street. Beside it stands the broadcast room door beneath a warm “ON AIR” lamp.'
+              'The iron grille has risen, revealing the long stairs up to the street. Beside it stands the broadcast room door beneath a warm “ON AIR” lamp.',
+              '鉄格子のシャッターが上がり、地上の街角へと続く長い石段が現れた。その脇には、柔らかな赤い「ON AIR」ランプが灯る放送室の木扉がある。'
             ]
           : [
               '沉重的鐵欄擋住了去路。門後有通往地面的樓梯與廣播室，但控制線路目前沒有電。',
-              'A heavy iron grille blocks the way to the stairs and the broadcast room. The control line is currently unpowered.'
+              'A heavy iron grille blocks the way to the stairs and the broadcast room. The control line is currently unpowered.',
+              '重い鉄格子が行く手を塞いでいる。その先には地上への階段と放送室があるが、制御回線はまだ停電したままだ。'
             ]
       ];
     }
     if (key === 'radio') {
       return [
-        ['廣播室', 'Broadcast Room'],
+        ['廣播室', 'Broadcast Room', '放送室'],
         sideBPlayed
           ? [
               '盤式錄音機的捲軸安靜停下，真空管示波器還閃著柔和的餘暉。老站長留在人世的最後一段話已經播完了，窗外的月台正傳來末班車進站的震動聲。',
-              'The tape reels have come to rest while the vacuum-tube oscilloscope glows softly. Your father’s final message has finished playing, and the vibration of the approaching last train echoes from the platform outside.'
+              'The tape reels have come to rest while the vacuum-tube oscilloscope glows softly. Your father’s final message has finished playing, and the vibration of the approaching last train echoes from the platform outside.',
+              'オープンリールの回転が静かに止まり、真空管オシロスコープに柔らかな余韻が揺れている。老駅長がこの世に残した最後の言葉は流れ終え、窓外のホームからは最終列車が近づく地響きが伝わってくる。'
             ]
           : [
               '隔音玻璃外就是無名月台。桌上的盤式錄音機緩緩轉動，真空管示波器泛著微光。耳機裡重複著老站長生前錄下的例行廣播：「我答應過，只要那孩子回來找這個地方，我就給他留一盞燈。」',
-              'Beyond the glass lies the platform. On the desk, a tape deck spins slowly beside a glowing vacuum-tube oscilloscope. In the headphones, the attendant’s routine recording repeats: “I promised that if my child ever came back looking for this place, I would leave a light on.”'
+              'Beyond the glass lies the platform. On the desk, a tape deck spins slowly beside a glowing vacuum-tube oscilloscope. In the headphones, the attendant’s routine recording repeats: “I promised that if my child ever came back looking for this place, I would leave a light on.”',
+              '防音ガラスの向こうに静かなホームが広がっている。机上のオープンリールがゆっくりと回り、真空管オシロスコープが淡く光る。ヘッドホンからは老駅長が生前に吹き込んだ定時放送が繰り返し流れていた。「約束したんだ。あの子がここを探して戻ってきたなら、いつだって灯りを点けておくと。」'
             ]
       ];
     }
     if (key === 'carriage') {
       return [
-        ['末班車廂 · 破曉歸途', 'Last Train · Homeward at Daybreak'],
+        ['末班車廂 · 破曉歸途', 'Last Train · Homeward at Daybreak', '最終列車 · 夜明けの帰路'],
         [
           '你坐在溫暖的木質車廂窗邊，父親留下的黑傘安靜靠在膝旁，親手剪下三枚歸途印記的回程票平放在窗台上。\n\n列車駛出幽暗的地底隧道，窗外依序掠過波光粼粼的霧河岸與雲海翻湧的望山隘口。破曉的第一道金白晨光穿透車窗灑在你肩上，彷彿那件舊站務大衣依然帶著父親掌心的溫度。\n\n第四〇四號月台不再是迷途者的滯留之地。那杯溫熱的茶、那首雨天的鋼琴曲、那把遲到了七年的黑傘，都在這個黎明化作了送你前行的力量。天亮以後，你終於可以不再回頭，好好地往前走了。',
-          'You sit by the warm wooden carriage window with your father’s black umbrella resting against your knee and the return ticket—clipped with the three emblems of home—lying on the sill.\n\nEmerging from the underground tunnel, the train glides past the shimmering waters of Misty Riverside and the cloud-wreathed peaks of Mountain Pass. The first golden-white rays of daybreak warm your shoulders like the old station coat.\n\nPlatform 404 is no longer a limbo for the lost. The cup of warm tea, the rainy-day piano melody, and the umbrella that waited seven years have all become the strength carrying you forward into the morning.'
+          'You sit by the warm wooden carriage window with your father’s black umbrella resting against your knee and the return ticket—clipped with the three emblems of home—lying on the sill.\n\nEmerging from the underground tunnel, the train glides past the shimmering waters of Misty Riverside and the cloud-wreathed peaks of Mountain Pass. The first golden-white rays of daybreak warm your shoulders like the old station coat.\n\nPlatform 404 is no longer a limbo for the lost. The cup of warm tea, the rainy-day piano melody, and the umbrella that waited seven years have all become the strength carrying you forward into the morning.',
+          '温かな木造客車の窓辺に腰掛け、父の残した黒い傘を膝に立てかける。三つの帰路の印を自分で切った帰りの切符が、木の窓枠に静かに置かれている。\n\n暗い地下トンネルを抜けると、車窓の向こうにきらめく霧河岸と、雲海が湧き立つ望山峠が次々と流れてゆく。夜明けの最初の光が窓越しに肩を照らし、古い駅員コート越しに父の手のひらのぬくもりが伝わるようだった。\n\n404番ホームはもう迷い人の留まる場所ではない。あの一杯の温かいお茶も、雨の日のピアノの旋律も、七年遅れて届いた黒い傘も、すべてがこの夜明けにあなたを前へ送り出す力へと変わった。朝が来たら、もう振り返らずに歩いてゆける。'
         ]
       ];
     }
     if (ending === 'send') {
       return [
-        ['地面街口 · 目送黎明', 'Street Level · Sending Off the Dawn'],
+        ['地面街口 · 目送黎明', 'Street Level · Sending Off the Dawn', '地上の街角 · 夜明けを見送る'],
         [
           '你在月台邊替老站長打完最後三次進站號誌，目送那班銀灰色的末班車載著溫暖的燈火駛向破曉，隨後撐起父親留下的黑傘，拾級走上地面的無名街口。\n\n雨已經停了，天邊浮起溫柔的金橘色朝霞。身後的地下車站完成了它最後一次發車，安靜地沉入晨光之中。\n\n你摸了摸口袋裡那張寫著「永遠有效」的回程車票。這一次，你替父親守完了最後一班夜車，也終於在黎明的微風裡與過去達成了和解。',
-          'After raising the brass lantern three times on the platform to guide the final train into the dawn, you carry your father’s black umbrella up the stone steps to the street.\n\nThe night rain has cleared, and a rose-gold sunrise warms the city skyline. Beneath your feet, Platform 404 has completed its final departure and rests in peace.\n\nYour fingers brush the ticket in your pocket marked “Always Valid.” Having fulfilled your father’s final watch, you step forward into the morning breeze at peace with the past.'
+          'After raising the brass lantern three times on the platform to guide the final train into the dawn, you carry your father’s black umbrella up the stone steps to the street.\n\nThe night rain has cleared, and a rose-gold sunrise warms the city skyline. Beneath your feet, Platform 404 has completed its final departure and rests in peace.\n\nYour fingers brush the ticket in your pocket marked “Always Valid.” Having fulfilled your father’s final watch, you step forward into the morning breeze at peace with the past.',
+          'ホームの際で老駅長に代わり最後の三度の合図を送り、温かな灯りを乗せた銀灰色の最終列車が夜明けへ走り去るのを見届けたあと、父の黒い傘を手に地上の街角へと石段を昇った。\n\n雨はすでに上がり、東の空には柔らかな朝焼けが広がっている。足元の地下駅は最後の発車を終え、朝の光の中へ静かに眠りについた。\n\nポケットの奥で「永久有効」と記された帰りの切符に指が触れる。父の最後の当直を見届けた今、夜明けの微風の中で、ようやく過去と和解できた気がした。'
         ]
       ];
     }
     return [
-      ['地面街口 · 未竟之夜', 'Street Level · The Unfinished Night'],
+      ['地面街口 · 未竟之夜', 'Street Level · The Unfinished Night', '地上の街角 · 終わらぬ夜'],
       [
         '你穿過升起的鐵捲門，沿著長長的石階走上地面。黎明前的無名街口還籠罩在微涼的薄霧裡，遠處偶爾傳來一兩聲早班車的回音。\n\n身後的地下月台依然亮著剛恢復的燈火。你總覺得候車大廳的皮箱裡、或是廣播室緩緩轉動的磁帶上，還有老站長沒來得及對你說完的話。',
-        'Passing through the raised iron gate, you climb the long stairs to the surface. The pre-dawn street lies wrapped in cool mist.\n\nDeep underground behind you, the restored lights of Platform 404 still hum softly—and you sense that in the Waiting Hall suitcase or the Broadcast Room tape deck, your father’s final words are still waiting to be heard.'
+        'Passing through the raised iron gate, you climb the long stairs to the surface. The pre-dawn street lies wrapped in cool mist.\n\nDeep underground behind you, the restored lights of Platform 404 still hum softly—and you sense that in the Waiting Hall suitcase or the Broadcast Room tape deck, your father’s final words are still waiting to be heard.',
+        '上がった鉄格子をくぐり、長い石段を昇って地上へ出た。夜明け前の名もなき街角はまだ肌寒い薄霧に包まれ、遠くから始発列車の微かな響きが届いている。\n\n背後の地下ホームには復旧したばかりの灯りが静かに点っている。待合室の革トランクの中か、あるいは放送室で回り続けるテープの奥に、老駅長がまだ伝えきれていない言葉が残っているような気がしてならない。'
       ]
     ];
   }
@@ -1192,90 +1302,122 @@
   function getPuzzleConfig(key) {
     if (key === 'locker') {
       return {
-        title: ['維修櫃 · 五鍵符號鎖', 'Service Cabinet · Symbol Lock'],
+        title: ['維修櫃 · 五鍵符號鎖', 'Service Cabinet · Symbol Lock', '整備棚 · 五鍵紋章錠'],
         labels: symbolDefs,
         order: lockerTarget,
         prompt: [
           '五枚黃銅按鍵分別刻著「彎月、圓圈、水波、星芒、山稜」。請參照月台木牌上的古詩〈夜車行〉，依「初發、中渡、終歸」之序按下三枚印記。',
-          'Five brass keys bear the Crescent, Circle, Wave, Star, and Peak. Follow the platform verse “Verse of the Night Train” and press the three emblems in order.'
+          'Five brass keys bear the Crescent, Circle, Wave, Star, and Peak. Follow the platform verse “Verse of the Night Train” and press the three emblems in order.',
+          '五つの真鍮ボタンには「三日月・円環・水波・星芒・山稜」が刻まれている。ホームの木札に記された〈夜汽車の詩〉を辿り、「発つ・半ば渡る・終に還る」の順に三つの紋章を押そう。'
         ],
         hint: clues.has('schedule')
           ? getNoteText('schedule')
-          : ['月台牆上的木牌似乎題著一首關於行車印記的〈夜車行〉。', 'A wooden plaque on the platform bears a poem about the route’s emblems.'],
+          : [
+              '月台牆上的木牌似乎題著一首關於行車印記的〈夜車行〉。',
+              'A wooden plaque on the platform bears a poem about the route’s emblems.',
+              'ホームの壁の木札に、帰路の紋章を詠んだ〈夜汽車の詩〉が書かれていたはずだ。'
+            ],
       };
     }
     if (key === 'circuits') {
       return {
-        title: ['配電控制室 · 備援配電盤', 'Control Room · Breaker Board'],
+        title: ['配電控制室 · 備援配電盤', 'Control Room · Breaker Board', '配電制御室 · 予備配電盤'],
         labels: circuitDefs,
         order: circuitTarget,
         prompt: [
           '四支沉重的黃銅閘刀排在配電盤上。請參照檔案室手札上的〈送電吟〉，避開地脈接地，依詩中「先、繼、終」之序推上三道迴路。',
-          'Four brass levers line the breaker board. Follow the “Verse of the Circuits” from the Archive manual to engage the three main circuits in order.'
+          'Four brass levers line the breaker board. Follow the “Verse of the Circuits” from the Archive manual to engage the three main circuits in order.',
+          '四本の重い真鍮レバーが配電盤に並んでいる。資料室の手帖にある〈送電の歌〉に従い、接地回路を避けて「先ず・次いで・終に」の順に三つの主回路を投入しよう。'
         ],
         hint: clues.has('manual')
           ? getNoteText('manual')
-          : ['站務檔案室的木桌上有一本題著〈送電吟〉的手札。', 'A manual on the Archive desk contains the “Verse of the Circuits.”'],
+          : [
+              '站務檔案室的木桌上有一本題著〈送電吟〉的手札。',
+              'A manual on the Archive desk contains the “Verse of the Circuits.”',
+              '駅務資料室の木の机に、〈送電の歌〉が記された手帖が置かれている。'
+            ],
       };
     }
     if (key === 'pianoGame') {
       return {
-        title: ['候車大廳 · 立式鋼琴', 'Waiting Hall · Upright Piano'],
+        title: ['候車大廳 · 立式鋼琴', 'Waiting Hall · Upright Piano', '待合室 · アップライトピアノ'],
         prompt: [
           '指尖輕觸黑白琴鍵，琴聲便在空曠的候車大廳裡迴盪。若依序彈出父親家書題詩〈寄遠人〉首句所藏的四個音，就能解開譜架下的暗格。',
-          'Touch the ivory and ebony keys to let the melody echo through the hall. Playing the four notes hidden in the first line of your father’s poem will unlock the compartment beneath the music stand.'
+          'Touch the ivory and ebony keys to let the melody echo through the hall. Playing the four notes hidden in the first line of your father’s poem will unlock the compartment beneath the music stand.',
+          '白と黒の鍵盤に指を触れると、音色が静かな待合室に響き渡る。父の手紙の詩〈遠き人へ〉の冒頭に隠された四つの音を順に弾けば、譜面台の下の隠し扉が開く。'
         ],
         hint: clues.has('letter')
           ? getNoteText('letter')
-          : ['接通電源後，去站務檔案室看看那杯溫熱的茶與壓在杯底的家書吧。', 'Once power is on, check the warm teacup and the letter beneath it in the Archive.'],
+          : [
+              '接通電源後，去站務檔案室看看那杯溫熱的茶與壓在杯底的家書吧。',
+              'Once power is on, check the warm teacup and the letter beneath it in the Archive.',
+              '電気を通したら、駅務資料室の温かいお茶と、その下に敷かれた手紙を確かめよう。'
+            ],
       };
     }
     if (key === 'suitcase') {
       return {
-        title: ['舊皮箱 · 三輪記憶鎖', 'Leather Suitcase · Memory Lock'],
+        title: ['舊皮箱 · 三輪記憶鎖', 'Leather Suitcase · Memory Lock', '古い革トランク · 三連ダイヤル錠'],
         prompt: [
           '三組黃銅轉輪分別刻著季節、身高刻痕與車票番號。請吟味老站長家書背面的古詩〈寄遠人〉，對準三組轉輪後壓下銅扣開鎖。',
-          'The three brass wheels bear the Season, Height Mark, and Ticket Track. Read your father’s poem to align the three wheels and press the brass latches.'
+          'The three brass wheels bear the Season, Height Mark, and Ticket Track. Read your father’s poem to align the three wheels and press the brass latches.',
+          '三つの真鍮ダイヤルにはそれぞれ季節、背比べの印、切符の番線が刻まれている。父の手紙の裏の詩〈遠き人へ〉を読み解き、三つを合わせて留め金を押し込もう。'
         ],
         hint: clues.has('letter')
           ? getNoteText('letter')
-          : ['線索藏在檔案室家書背面的〈寄遠人〉詩中，亦可查看大廳磁磚柱與隨身車票。', 'Clues are woven into the poem on the back of the Archive letter, as well as the hall pillar and your ticket.'],
+          : [
+              '線索藏在檔案室家書背面的〈寄遠人〉詩中，亦可查看大廳磁磚柱與隨身車票。',
+              'Clues are woven into the poem on the back of the Archive letter, as well as the hall pillar and your ticket.',
+              '手がかりは資料室の手紙の裏にある〈遠き人へ〉に織り込まれている。待合室の柱や手元の切符も確かめてみよう。'
+            ],
       };
     }
     if (key === 'punchGame') {
       return {
-        title: ['站長驗票鉗 · 歸途車票', 'Conductor’s Ticket Punch · Return Ticket'],
+        title: ['站長驗票鉗 · 歸途車票', 'Conductor’s Ticket Punch · Return Ticket', '駅長の改札鋏 · 帰りの切符'],
         prompt: [
           '手上的黃銅驗票鉗跟隨著你的視線與手勢移動。車票上印著「彎月、圓圈、水波、星芒、山稜」五格印記，請依月台古詩〈夜車行〉中「初發、中渡、終歸」三印之序，將驗票鉗移至對應印記格上方並剪下圓孔。',
-          'The brass ticket punch moves with your hand across the five emblem boxes on the ticket. Following the platform poem “Verse of the Night Train”, position the punch over each of the three emblems in order and clip the holes.'
+          'The brass ticket punch moves with your hand across the five emblem boxes on the ticket. Following the platform poem “Verse of the Night Train”, position the punch over each of the three emblems in order and clip the holes.',
+          '手にした真鍮の改札鋏があなたの動きに合わせて動く。切符には「三日月・円環・水波・星芒・山稜」の五枠が並んでいる。ホームの詩〈夜汽車の詩〉にある三印の順に、該当する枠へ鋏を合わせて穴を開けよう。'
         ],
         hint: clues.has('schedule')
           ? getNoteText('schedule')
-          : ['月台木牌上的古詩〈夜車行〉記載了初發、中渡、終歸的三枚印記。', 'The poem on the platform plaque describes the three emblems in travel order.'],
+          : [
+              '月台木牌上的古詩〈夜車行〉記載了初發、中渡、終歸的三枚印記。',
+              'The poem on the platform plaque describes the three emblems in travel order.',
+              'ホームの木札にある〈夜汽車の詩〉に、帰路の三つの紋章の順が記されている。'
+            ],
       };
     }
     if (key === 'tunerGame') {
       return {
-        title: ['廣播室 · 真空管調頻台', 'Broadcast Room · Wave Receiver'],
+        title: ['廣播室 · 真空管調頻台', 'Broadcast Room · Wave Receiver', '放送室 · 真空管同調盤'],
         prompt: [
           '轉動右側的頻率波段與相位微調旋鈕，參照家書〈寄遠人〉末句所藏的道數，讓亮白色的即時波形與基準波完全重合。',
-          'Turn the Frequency and Phase knobs on the right, following the final line of your father’s poem until the live waveform locks onto the reference wave.'
+          'Turn the Frequency and Phase knobs on the right, following the final line of your father’s poem until the live waveform locks onto the reference wave.',
+          '右側の波段と位相のつまみを回し、手紙〈遠き人へ〉の結びの句に従って、白い波形を基準波にぴったり重ねよう。'
         ],
         hint: clues.has('letter')
           ? getNoteText('letter')
-          : ['家書背面的〈寄遠人〉末句「頻尋……道……相思」記載了波段與相位。', 'The final line of the poem in the Archive letter holds the channel and phase numbers.'],
+          : [
+              '家書背面的〈寄遠人〉末句「頻尋……道……相思」記載了波段與相位。',
+              'The final line of the poem in the Archive letter holds the channel and phase numbers.',
+              '資料室の手紙の裏にある〈遠き人へ〉の結びに、波段と位相の番号が記されている。'
+            ],
       };
     }
     if (key === 'lanternGame') {
       return {
-        title: ['第四〇四號月台 · 手提號誌燈', 'Platform 404 · Signal Lantern'],
+        title: ['第四〇四號月台 · 手提號誌燈', 'Platform 404 · Signal Lantern', '404番ホーム · 手提げ合図灯'],
         prompt: [
           '凝視手提號誌燈的琥珀色光圈，當外圍收縮的光環與中央燈框重疊時舉起提燈，向隧道裡的末班車發送三次進站號誌。',
-          'Watch the lantern’s amber glow and raise the lantern when the converging ring overlaps the inner frame, sending three docking signals to the approaching train.'
+          'Watch the lantern’s amber glow and raise the lantern when the converging ring overlaps the inner frame, sending three docking signals to the approaching train.',
+          '合図灯の琥珀色の光を見つめ、収束する光の輪が中央の枠に重なる瞬間に灯りを掲げよう。トンネルの奥の最終列車へ三度進入合図を送るのだ。'
         ],
         hint: [
           '待收縮的亮白光環進入提燈中央的雙線圓框時即可揮燈回應。',
-          'Raise the lantern when the shrinking white ring enters the double circle at the center of the globe.'
+          'Raise the lantern when the shrinking white ring enters the double circle at the center of the globe.',
+          '縮んでくる白い光の輪が中央の二重円に入った瞬間に合図灯を掲げよう。'
         ],
       };
     }
@@ -1288,55 +1430,61 @@
     items.push({
       id: 'ticket',
       name: ticketPunched
-        ? ['已剪孔的回程票', 'Punched Ticket']
-        : ['七年前的回程票', 'Old Return Ticket'],
+        ? ['已剪孔的回程票', 'Punched Ticket', '入鋏済みの切符']
+        : ['七年前的回程票', 'Old Return Ticket', '七年前の帰りの切符'],
       desc: ticketPunched
         ? [
             '車票上已由你親手剪下三枚整齊的圓孔，背面浮現出老站長用鉛筆寫的一行小字：「無論走得多遠，這張車票永遠有效。」',
-            'Three neat holes are clipped into the ticket, revealing pencil writing on the back: “No matter how far you go, this ticket is always valid.”'
+            'Three neat holes are clipped into the ticket, revealing pencil writing on the back: “No matter how far you go, this ticket is always valid.”',
+            '自分の手で三つの丸穴を開けた切符の裏に、老駅長の鉛筆書きが浮かび上がっていた。「どれほど遠くへ行こうとも、この切符は永久に有効だ。」'
           ]
         : [
             `七年前老站長塞進你大衣口袋的回程票。票面角落印著微小的「${trWord}番」字樣，五格印記欄還未剪上驗票孔。`,
-            `The return ticket your father tucked into your coat seven years ago. The corner is faintly stamped “Track ${dialOptions[2][dialTarget[2]][1]}”, and its five emblem boxes are still unpunched.`
+            `The return ticket your father tucked into your coat seven years ago. The corner is faintly stamped “Track ${dialOptions[2][dialTarget[2]][1]}”, and its five emblem boxes are still unpunched.`,
+            `七年前、老駅長があなたのコートのポケットに忍ばせた帰りの切符。券面の隅に小さく「${dialOptions[2][dialTarget[2]][2]}」と印字され、五つの紋章欄はまだ入鋏されていない。`
           ]
     });
     if (hasFuse) {
       items.push({
         id: 'fuse',
-        name: ['備用保險絲', 'Spare Fuse'],
+        name: ['備用保險絲', 'Spare Fuse', '予備ヒューズ'],
         desc: [
           '從維修櫃取出的玻璃管保險絲，鎢絲完好，可以裝進配電控制室的主電源槽。',
-          'A heavy-duty glass fuse from the service cabinet. It fits the main socket in the Control Room.'
+          'A heavy-duty glass fuse from the service cabinet. It fits the main socket in the Control Room.',
+          '整備棚から取り出したガラス管ヒューズ。フィラメントは無傷で、配電制御室の主電源ソケットに収まりそうだ。'
         ]
       });
     }
     if (hasPunch) {
       items.push({
         id: 'punch',
-        name: ['站長驗票鉗', 'Ticket Punch'],
+        name: ['站長驗票鉗', 'Ticket Punch', '駅長の改札鋏'],
         desc: [
           '父親使用了四十年的黃銅驗票鉗，握柄被手掌摩挲得溫潤發亮。在候車大廳或點擊車票即可拿在手上替回程票剪孔。',
-          'The brass ticket punch your father used for forty years, its handle worn smooth. Use it in the Waiting Hall or click your ticket to clip the route.'
+          'The brass ticket punch your father used for forty years, its handle worn smooth. Use it in the Waiting Hall or click your ticket to clip the route.',
+          '父が四十年使い込んだ真鍮の改札鋏。持ち手は掌になじんで滑らかに光っている。待合室か切符の選択から、帰りの切符に入鋏できる。'
         ]
       });
     }
     if (hasPhoto) {
       items.push({
         id: 'photo',
-        name: ['父子合照與黑傘', 'Photo & Umbrella'],
+        name: ['父子合照與黑傘', 'Photo & Umbrella', '親子写真と黒い傘'],
         desc: [
           '皮箱裡留著七年前你賭氣沒拿的黑傘，以及小時候父親在候車廳柱子刻痕前替你拍下的合照。點擊可重溫當年的記憶。',
-          'The black umbrella you refused seven years ago, alongside a photo taken by the height mark on the hall pillar. Click to revisit the memory.'
+          'The black umbrella you refused seven years ago, alongside a photo taken by the height mark on the hall pillar. Click to revisit the memory.',
+          '七年前に意地を張って受け取らなかった黒い傘と、幼い頃に待合室の背比べの柱の前で父と撮った写真。選ぶと当時の記憶が蘇る。'
         ]
       });
     }
     if (hasSideB) {
       items.push({
         id: 'tapeB',
-        name: ['父親的錄音帶', 'Father’s Tape'],
+        name: ['父親的錄音帶', 'Father’s Tape', '父の録音テープ'],
         desc: [
           '手寫標籤寫著：「B 面 · 給回家的你」。將它帶去「廣播室」放進盤式錄音機裡，就能聽見父親留下的聲音。',
-          'Labeled in your father’s handwriting: “Side B · For You, Coming Home.” Take it to the Broadcast Room to play it on the reel-to-reel deck.'
+          'Labeled in your father’s handwriting: “Side B · For You, Coming Home.” Take it to the Broadcast Room to play it on the reel-to-reel deck.',
+          '手書きのラベルに「B面・帰ってきたお前へ」とある。「放送室」のオープンリールに掛ければ、父の残した声が聴けるはずだ。'
         ]
       });
     }
@@ -3997,17 +4145,20 @@
       const heightText = dialOptions[1][dialTarget[1]][0];
       feedback = [
         `琴譜架下的暗格已經打開，泛黃的琴譜邊緣寫著老站長當年的筆跡：「你小時候在柱子上留下的身高刻痕是 ${heightText}。」`,
-        `The hidden compartment under the music stand lies open. On the margin of the sheet music is your father’s handwriting: “Your childhood height mark on the pillar is ${heightText}.”`
+        `The hidden compartment under the music stand lies open. On the margin of the sheet music is your father’s handwriting: “Your childhood height mark on the pillar is ${heightText}.”`,
+        `譜面台の下の隠し扉が開いた。黄ばんだ楽譜の余白に、老駅長の当時の筆跡がある。「幼い頃、柱に残した背比べの印は ${heightText} だ。」`
       ];
     } else if (finished === 'cutscene-rain') {
       feedback = [
         '你握緊了皮箱裡的黑傘，還有驗票鉗、合照與那捲寫著你名字的《B 面》磁帶。大廳盡頭通往「廣播室」的側門已經亮起，可以去那裡播放這捲磁帶了。',
-        'You hold fast to the black umbrella inside the suitcase, along with the punch, the photo, and the Side-B cassette. The side door to the Broadcast Room at the end of the hall is open—head there to play the tape.'
+        'You hold fast to the black umbrella inside the suitcase, along with the punch, the photo, and the Side-B cassette. The side door to the Broadcast Room at the end of the hall is open—head there to play the tape.',
+        'トランクの中の黒い傘を強く握りしめた。改札鋏、写真、そしてあなたの名が記された《B面》テープも手にした。待合室の奥にある「放送室」への脇戸が灯っている――そこでこのテープを聴こう。'
       ];
     } else if (finished === 'cutscene-arrival') {
       feedback = [
         '末班列車的車門敞開著，暖黃的燈光灑在月台上。站在車門與出口之間，你終於明白自己為什麼會醒在這裡了。',
-        'The doors of the last train stand open, spilling warm light across the platform. Standing between the carriage and the exit, you finally understand why you woke here.'
+        'The doors of the last train stand open, spilling warm light across the platform. Standing between the carriage and the exit, you finally understand why you woke here.',
+        '最終列車の扉が開かれ、温かな琥珀色の灯りがホームに溢れている。客車と出口の間に立ち、自分がなぜここで目覚めたのかを、ようやく理解した。'
       ];
     } else if (
       finished === 'cutscene-ending-board' ||
@@ -4016,7 +4167,8 @@
     ) {
       feedback = [
         '——《失落訊號 Lost Signal》 · 劇終 ——',
-        '— LOST SIGNAL · FIN —'
+        '— LOST SIGNAL · FIN —',
+        '――《ロスト・シグナル Lost Signal》・終 ――'
       ];
     }
     render();
@@ -4039,7 +4191,8 @@
       playSFX('click');
       feedback = [
         '驗票鉗在車票空白處剪下了一個小圓孔。請將驗票鉗移到車票中央的五格印記上方再剪孔。',
-        'The punch clipped a hole in the blank margin. Move the punch over one of the five emblem boxes on the ticket and clip.'
+        'The punch clipped a hole in the blank margin. Move the punch over one of the five emblem boxes on the ticket and clip.',
+        '切符の余白に小さな丸穴が開いた。改札鋏を切符中央の五つの紋章枠の上へ合わせて入鋏しよう。'
       ];
       render();
       return;
@@ -4057,16 +4210,19 @@
         playSFX('punchDone');
         feedback = [
           '第三聲清脆的「喀嚓」落定。三枚圓孔連成歸途的軌跡，車票背面浮現出老站長用鉛筆寫的一行小字：「無論走得多遠，這張車票永遠有效。」',
-          'With a third crisp snap, the three holes align along your homeward route. Pencil writing appears on the back: “No matter how far you go, this ticket is always valid.”'
+          'With a third crisp snap, the three holes align along your homeward route. Pencil writing appears on the back: “No matter how far you go, this ticket is always valid.”',
+          '三度目の小気味よい「パチン」という音が響いた。三つの丸穴が帰路の軌跡を結び、切符の裏に老駅長の鉛筆書きが浮かび上がる。「どれほど遠くへ行こうとも、この切符は永久に有効だ。」'
         ];
         triggerEffect('unlock', [
           '車票已剪下完整的三枚歸途印記',
-          'Return ticket validated with all three route emblems'
+          'Return ticket validated with all three route emblems',
+          '帰りの切符に三つの帰路の印が入鋏された'
         ], 900);
       } else {
         feedback = [
           `清脆的「喀嚓」一聲，第${cnNums[punchStep]}枚驗票孔已剪下。請依〈夜車行〉詩意繼續剪下下一枚印記。`,
-          `A crisp snap! Emblem ${punchStep} is clipped. Continue to the next emblem in the poem.`
+          `A crisp snap! Emblem ${punchStep} is clipped. Continue to the next emblem in the poem.`,
+          `小気味よい音とともに、${punchStep}つ目の入鋏が完了した。〈夜汽車の詩〉に従って次の紋章へ進もう。`
         ];
       }
     } else {
@@ -4075,7 +4231,8 @@
       punchStep = 0;
       feedback = [
         '剪下的印記與月台古詩〈夜車行〉所載的順序不符。你撫平票面，準備重新從初發之印開始剪孔。',
-        'That emblem does not match the sequence in the platform poem. Start over from the first emblem.'
+        'That emblem does not match the sequence in the platform poem. Start over from the first emblem.',
+        '選んだ紋章はホームの〈夜汽車の詩〉の順序と異なるようだ。切符を撫で直し、最初の紋章からやり直そう。'
       ];
     }
     render();
@@ -4090,11 +4247,13 @@
       updateAmbience();
       feedback = [
         '兩道波形完全重合，嘶嘶的底噪瞬間退去。老站長溫厚卻微微沙啞的聲音從喇叭裡傳來：「小時候你總問我，為什麼這座小站叫四〇四。因為有些迷路的人，需要一個不會催他們離開的地方……每個起霧的夜裡，我都會在檔案室桌上泡好一杯溫熱的茶。別怪自己回來得太晚，末班車我已經替你調好號誌了，去月台吧。」',
-        'As the waveforms lock together, the static melts away. Your father’s warm, slightly hoarse voice fills the room: “When you were little, you always asked why this station was called 404. Because some lost people need a place that won’t rush them away... Every misty night, I left a cup of warm tea waiting on the archive desk. Don’t blame yourself for coming back late. I’ve set the signal for the last train—head to the platform.”'
+        'As the waveforms lock together, the static melts away. Your father’s warm, slightly hoarse voice fills the room: “When you were little, you always asked why this station was called 404. Because some lost people need a place that won’t rush them away... Every misty night, I left a cup of warm tea waiting on the archive desk. Don’t blame yourself for coming back late. I’ve set the signal for the last train—head to the platform.”',
+        '二つの波形がぴったり重なり、砂嵐のようなノイズがすっと退いた。スピーカーから、老駅長の温かく少し嗄れた声が流れ出す。「小さい頃、なぜこの小さな駅が404なのかとよく訊いたな。道に迷った誰かには、急かさず迎えてくれる場所が要るからだよ……霧の出る夜はいつも、資料室の机に温かいお茶を淹れて待っていた。帰るのが遅くなったことを責めるな。最終列車の信号はもう切り替えておいた。ホームへ行っておいで。」'
       ];
       triggerEffect('tapeB', [
         'B 面磁帶播放完畢 · 父親留下的最後訊號已送達',
-        'Side B finished playing · Father’s final signal received'
+        'Side B finished playing · Father’s final signal received',
+        'B面テープ再生完了 · 父が残した最後の信号が届いた'
       ], 1450);
       render();
       return true;
@@ -4119,14 +4278,16 @@
         playSFX('lantern');
         feedback = [
           `你高舉提燈，金黃色的光束穿透濃霧！隧道深處傳來第${cnNums[lanternStage]}聲低沉的鳴笛回應，車頭燈越來越近了。`,
-          `You raise the lantern and golden light pierces the fog! A deep horn answers from the tunnel as the headlights draw closer.`
+          `You raise the lantern and golden light pierces the fog! A deep horn answers from the tunnel as the headlights draw closer.`,
+          `合図灯を高く掲げると、黄金色の光条が濃霧を貫いた！　トンネルの奥から${lanternStage}度目の低い汽笛が応え、前照灯がぐっと近づいてくる。`
         ];
       }
     } else {
       playSFX('error');
       feedback = [
         '光束舉起的時機偏了一點，被濃霧吞沒了。等光環收攏到提燈中央時再舉燈。',
-        'The beam was raised slightly off-timing and swallowed by the fog. Wait until the ring converges on the lantern center.'
+        'The beam was raised slightly off-timing and swallowed by the fog. Wait until the ring converges on the lantern center.',
+        '掲げるタイミングが少しずれ、光は濃霧に呑まれてしまった。光の輪が中央に収束する瞬間を待って掲げよう。'
       ];
     }
     render();
@@ -4186,18 +4347,21 @@
                 playSFX('unlock');
                 feedback = [
                   '三枚符號對準，鐵櫃鎖舌彈開。你取出了裡面的備用陶瓷保險絲。',
-                  'With the three symbols aligned, the latch springs open. You take the spare ceramic fuse inside.'
+                  'With the three symbols aligned, the latch springs open. You take the spare ceramic fuse inside.',
+                  '三つの紋章が揃い、鉄製ロッカーの錠が外れた。中から予備のセラミックヒューズを取り出した。'
                 ];
                 triggerEffect('unlock', [
                   '工具鐵櫃已解鎖 · 取得備用保險絲',
-                  'Cabinet unlocked · Spare fuse acquired'
+                  'Cabinet unlocked · Spare fuse acquired',
+                  '工具ロッカー解錠 · 予備ヒューズを入手'
                 ], 820);
               } else {
                 input = [];
                 playSFX('error');
                 feedback = [
                   '鎖芯彈回原位。請對照筆記本裡的古詩〈夜車行〉查出初發、中渡、終歸的三枚印記。',
-                  'The pins reset. Cross-reference the platform poem in your notebook.'
+                  'The pins reset. Cross-reference the platform poem in your notebook.',
+                  '錠前が元に戻った。手元のノートにある〈夜汽車の詩〉を見返し、三つの紋章の順を確かめよう。'
                 ];
               }
             } else {
@@ -4224,18 +4388,21 @@
                 updateAmbience();
                 feedback = [
                   '三道主迴路依序合上！整座車站的日光燈與候車大廳的暖黃立燈同時亮起，出口鐵捲門也緩緩升起。',
-                  'All three main circuits engage! The station lights and the warm standing lamp in the Waiting Hall flare on, and the exit shutter rises.'
+                  'All three main circuits engage! The station lights and the warm standing lamp in the Waiting Hall flare on, and the exit shutter rises.',
+                  '三つの主回路が順に繋がった！　駅構内の蛍光灯と待合室の温かなスタンドライトが一斉に灯り、出口の鉄格子シャッターもゆっくりと上がってゆく。'
                 ];
                 triggerEffect('power', [
                   '全站電力恢復 · 候車大廳與出口閘門已開啟',
-                  'Station power restored · Waiting Hall & Exit Gate open'
+                  'Station power restored · Waiting Hall & Exit Gate open',
+                  '構内電力復旧 · 待合室と出口改札が開放された'
                 ], 960);
               } else {
                 input = [];
                 playSFX('error');
                 feedback = [
                   '過載保護跳脫，開關彈回原位。請對照手札上的古詩〈送電吟〉查出先、繼、終三道迴路。',
-                  'Overload protection tripped. Check the startup order in the manual poem.'
+                  'Overload protection tripped. Check the startup order in the manual poem.',
+                  '過負荷保護が作動し、レバーが跳ね戻った。手帖の〈送電の歌〉を見返し、投入順を確かめよう。'
                 ];
               }
             } else {
@@ -4269,8 +4436,9 @@
           activeDial = i;
           playSFX('click');
           feedback = [
-            `第${cnNums[i + 1]}轉輪已轉至「${say(...dialOptions[i][dials[i]])}」。`,
-            `Wheel ${i + 1} turned to “${say(...dialOptions[i][dials[i]])}”.`
+            `第${cnNums[i + 1]}轉輪已轉至「${dialOptions[i][dials[i]][0]}」。`,
+            `Wheel ${i + 1} turned to “${dialOptions[i][dials[i]][1]}”.`,
+            `第${i + 1}ダイヤルを「${dialOptions[i][dials[i]][2]}」に回した。`
           ];
           render();
           return;
@@ -4286,7 +4454,8 @@
         if (!checkTunerSuccess()) {
           feedback = [
             `頻率波段已轉至第${cnNums[tunerFreq + 1]}道，目前訊號契合度為 ${getTunerLockPercent()}%。`,
-            `Frequency channel set to ${tunerFreq + 1}. Signal lock: ${getTunerLockPercent()}%.`
+            `Frequency channel set to ${tunerFreq + 1}. Signal lock: ${getTunerLockPercent()}%.`,
+            `波段を第${tunerFreq + 1}波段へ合わせた。現在の同調率は ${getTunerLockPercent()}%。`
           ];
           render();
         }
@@ -4297,7 +4466,8 @@
         if (!checkTunerSuccess()) {
           feedback = [
             `相位微調已轉至第${cnNums[tunerPhase + 1]}相，目前訊號契合度為 ${getTunerLockPercent()}%。`,
-            `Phase set to ${tunerPhase + 1}. Signal lock: ${getTunerLockPercent()}%.`
+            `Phase set to ${tunerPhase + 1}. Signal lock: ${getTunerLockPercent()}%.`,
+            `位相を第${tunerPhase + 1}位相へ合わせた。現在の同調率は ${getTunerLockPercent()}%。`
           ];
           render();
         }
@@ -4390,7 +4560,7 @@
     if (key === 'station') {
       const list = [
         {
-          label: ['查看牆上的木牌題詩〈夜車行〉', 'Read Platform Poem “Verse of the Night Train”'],
+          label: ['查看牆上的木牌題詩〈夜車行〉', 'Read Platform Poem “Verse of the Night Train”', '壁の木札に書かれた〈夜汽車の詩〉を読む'],
           run() {
             clues.add('schedule');
             playSFX('click');
@@ -4399,25 +4569,25 @@
           },
         },
         {
-          label: ['走進維修室', 'Enter Service Room'],
+          label: ['走進維修室', 'Enter Service Room', '整備室へ入る'],
           run: () => travel('service'),
         },
       ];
       if (powered) {
         list.push({
-          label: ['推門進入候車大廳', 'Enter Waiting Hall'],
+          label: ['推門進入候車大廳', 'Enter Waiting Hall', '扉を押して待合室へ入る'],
           run: () => travel('lounge'),
         });
         if (suitcaseOpen) {
           list.push({
-            label: ['前往廣播室', 'Go to Broadcast Room'],
+            label: ['前往廣播室', 'Go to Broadcast Room', '放送室へ向かう'],
             run: () => travel('radio'),
           });
         }
       }
       if (trainApproaching && !trainArrived) {
         list.unshift({
-          label: ['拿起月台柱旁的號誌提燈', 'Pick Up Signal Lantern'],
+          label: ['拿起月台柱旁的號誌提燈', 'Pick Up Signal Lantern', 'ホーム柱の合図灯を手に取る'],
           run() {
             puzzle = 'lanternGame';
             feedback = [];
@@ -4429,7 +4599,7 @@
       if (trainArrived) {
         if (ticketPunched) {
           list.unshift({
-            label: ['持驗訖車票與黑傘，踏上末班列車', 'Board the Last Train with Ticket & Umbrella'],
+            label: ['持驗訖車票與黑傘，踏上末班列車', 'Board the Last Train with Ticket & Umbrella', '入鋏済みの切符と黒い傘を手に、最終列車へ乗る'],
             run() {
               ending = 'board';
               room = 'carriage';
@@ -4437,7 +4607,8 @@
               inspectedItem = '';
               caption = [
                 '終章 · 破曉歸途',
-                'FINALE · HOMEWARD AT DAYBREAK'
+                'FINALE · HOMEWARD AT DAYBREAK',
+                '終章 · 夜明けの帰路'
               ];
               recordEndingCompletion('board');
               updateAmbience();
@@ -4446,7 +4617,7 @@
           });
         }
         list.push({
-          label: ['站在月台目送列車，轉身走上地面街口', 'Send Off the Train & Walk Up to Street'],
+          label: ['站在月台目送列車，轉身走上地面街口', 'Send Off the Train & Walk Up to Street', 'ホームで列車を見送り、地上の街角へ上がる'],
           run() {
             ending = 'send';
             room = 'outside';
@@ -4454,7 +4625,8 @@
             inspectedItem = '';
             caption = [
               '終章 · 目送黎明',
-              'FINALE · SENDING OFF THE DAWN'
+              'FINALE · SENDING OFF THE DAWN',
+              '終章 · 夜明けを見送る'
             ];
             recordEndingCompletion('send');
             updateAmbience();
@@ -4469,7 +4641,7 @@
       const list = [];
       if (!lockerOpen) {
         list.push({
-          label: ['走近角落的工具鐵櫃', 'Approach the Corner Tool Cabinet'],
+          label: ['走近角落的工具鐵櫃', 'Approach the Corner Tool Cabinet', '隅の鉄製工具ロッカーに近づく'],
           run() {
             puzzle = 'locker';
             input = [];
@@ -4481,15 +4653,15 @@
       }
       list.push(
         {
-          label: ['進入站務檔案室', 'Enter Station Archive'],
+          label: ['進入站務檔案室', 'Enter Station Archive', '駅務資料室へ入る'],
           run: () => travel('archive'),
         },
         {
-          label: ['前往配電控制室', 'Go to Control Room'],
+          label: ['前往配電控制室', 'Go to Control Room', '配電制御室へ向かう'],
           run: () => travel('booth'),
         },
         {
-          label: ['返回第四〇四號月台', 'Return to Platform 404'],
+          label: ['返回第四〇四號月台', 'Return to Platform 404', '404番ホームへ戻る'],
           run: () => travel('station'),
         }
       );
@@ -4499,7 +4671,7 @@
     if (key === 'archive') {
       const list = [
         {
-          label: ['翻閱桌上手札的題詩〈送電吟〉', 'Read Power Manual Poem “Verse of the Circuits”'],
+          label: ['翻閱桌上手札的題詩〈送電吟〉', 'Read Power Manual Poem “Verse of the Circuits”', '机上の手帖にある〈送電の歌〉を読む'],
           run() {
             clues.add('manual');
             playSFX('click');
@@ -4511,8 +4683,8 @@
       if (powered) {
         list.unshift({
           label: teaChecked
-            ? ['重讀家書背面的古詩〈寄遠人〉', 'Re-read Father’s Poem “Poem for the Traveler”']
-            : ['端起那杯溫熱的茶，展讀壓在杯底的家書〈寄遠人〉', 'Touch the Warm Tea & Read the Letter Beneath'],
+            ? ['重讀家書背面的古詩〈寄遠人〉', 'Re-read Father’s Poem “Poem for the Traveler”', '手紙の裏の詩〈遠き人へ〉を読み返す']
+            : ['端起那杯溫熱的茶，展讀壓在杯底的家書〈寄遠人〉', 'Touch the Warm Tea & Read the Letter Beneath', '温かいお茶を手に取り、下に敷かれた手紙〈遠き人へ〉を読む'],
           run() {
             teaChecked = true;
             clues.add('letter');
@@ -4523,19 +4695,20 @@
         });
       } else {
         list.push({
-          label: ['觸碰桌上的白瓷茶杯', 'Touch the Porcelain Teacup'],
+          label: ['觸碰桌上的白瓷茶杯', 'Touch the Porcelain Teacup', '机上の白磁の湯呑みに触れる'],
           run() {
             playSFX('click');
             feedback = [
               '茶杯裡的水目前還是微涼的。先把車站的電源接通後再回來看看吧。',
-              'The tea in the cup is still cool. Restore station power first and come back.'
+              'The tea in the cup is still cool. Restore station power first and come back.',
+              '湯呑みの中のお茶はまだぬるい。まずは駅の電気を復旧させてから戻ってこよう。'
             ];
             render();
           },
         });
       }
       list.push({
-        label: ['返回維修室', 'Return to Service Room'],
+        label: ['返回維修室', 'Return to Service Room', '整備室へ戻る'],
         run: () => travel('service'),
       });
       return list;
@@ -4546,7 +4719,7 @@
       if (!powered) {
         if (hasFuse) {
           list.push({
-            label: ['裝上備用保險絲，操作主配電盤', 'Insert Spare Fuse & Operate Breakers'],
+            label: ['裝上備用保險絲，操作主配電盤', 'Insert Spare Fuse & Operate Breakers', '予備ヒューズを挿し、主配電盤を操作する'],
             run() {
               puzzle = 'circuits';
               input = [];
@@ -4557,12 +4730,13 @@
           });
         } else {
           list.push({
-            label: ['查看斷電的主配電盤', 'Inspect Unpowered Breaker Panel'],
+            label: ['查看斷電的主配電盤', 'Inspect Unpowered Breaker Panel', '停電した主配電盤を調べる'],
             run() {
               playSFX('click');
               feedback = [
                 '保險絲座空著。得先去維修室打開角落的工具櫃，取出備用陶瓷保險絲。',
-                'The fuse socket is empty. Unlock the corner cabinet in the Service Room first to get the spare ceramic fuse.'
+                'The fuse socket is empty. Unlock the corner cabinet in the Service Room first to get the spare ceramic fuse.',
+                'ヒューズソケットが空になっている。先に整備室の隅にある工具ロッカーを開け、予備のセラミックヒューズを取り出そう。'
               ];
               render();
             },
@@ -4571,11 +4745,11 @@
       }
       list.push(
         {
-          label: ['前往出口閘門', 'Go to Exit Gate'],
+          label: ['前往出口閘門', 'Go to Exit Gate', '出口改札へ向かう'],
           run: () => travel('gate'),
         },
         {
-          label: ['返回維修室', 'Return to Service Room'],
+          label: ['返回維修室', 'Return to Service Room', '整備室へ戻る'],
           run: () => travel('service'),
         }
       );
@@ -4586,8 +4760,8 @@
       const list = [
         {
           label: pianoSolved
-            ? ['再次彈奏角落的立式鋼琴', 'Play the Upright Piano Again']
-            : ['走近角落的立式鋼琴', 'Approach the Upright Piano'],
+            ? ['再次彈奏角落的立式鋼琴', 'Play the Upright Piano Again', '隅のアップライトピアノをもう一度弾く']
+            : ['走近角落的立式鋼琴', 'Approach the Upright Piano', '隅のアップライトピアノに近づく'],
           run() {
             puzzle = 'pianoGame';
             pianoInput = [];
@@ -4597,14 +4771,15 @@
           },
         },
         {
-          label: ['查看磁磚柱上的童年身高刻痕', 'Inspect Childhood Height Mark on Pillar'],
+          label: ['查看磁磚柱上的童年身高刻痕', 'Inspect Childhood Height Mark on Pillar', 'タイル柱に残る幼い頃の背比べの印を見る'],
           run() {
             pillarChecked = true;
             playSFX('click');
             const hStr = dialOptions[1][dialTarget[1]][0];
             feedback = [
               `你蹲下身，指尖撫過磁磚柱上的鉛筆刻痕——最清晰的那道刻在「${hStr}」，旁邊寫著：「等你長過這道線，就能自己搭車去遠方了。」`,
-              `You trace the pencil notch on the tile pillar—marked clearly at “${hStr}”, beside your father’s note: “Once you grow past this line, you can ride the train anywhere.”`
+              `You trace the pencil notch on the tile pillar—marked clearly at “${hStr}”, beside your father’s note: “Once you grow past this line, you can ride the train anywhere.”`,
+              `しゃがみ込んでタイル柱の鉛筆のしるしをなぞる――一番くっきり残った線は「${hStr}」。その脇に父の文字がある。「この線より大きくなったら、一人で遠くまで汽車に乗れるぞ。」`
             ];
             render();
           },
@@ -4612,7 +4787,7 @@
       ];
       if (!suitcaseOpen) {
         list.unshift({
-          label: ['查看長椅上的老站長舊皮箱', 'Inspect Father’s Leather Suitcase'],
+          label: ['查看長椅上的老站長舊皮箱', 'Inspect Father’s Leather Suitcase', 'ベンチの老駅長の古い革トランクを調べる'],
           run() {
             puzzle = 'suitcase';
             feedback = [];
@@ -4622,12 +4797,12 @@
         });
       } else {
         list.unshift({
-          label: ['推開走廊側門，前往「廣播室」播放父親的錄音帶', 'Enter Broadcast Room to Play Father’s Tape'],
+          label: ['推開走廊側門，前往「廣播室」播放父親的錄音帶', 'Enter Broadcast Room to Play Father’s Tape', '脇戸を開けて「放送室」へ向かい、父のテープを聴く'],
           run: () => travel('radio'),
         });
         if (!ticketPunched) {
           list.unshift({
-            label: ['拿起黃銅驗票鉗，替口袋裡的回程票剪孔', 'Hold Brass Ticket Punch to Validate Return Ticket'],
+            label: ['拿起黃銅驗票鉗，替口袋裡的回程票剪孔', 'Hold Brass Ticket Punch to Validate Return Ticket', '真鍮の改札鋏を手に取り、帰りの切符に入鋏する'],
             run() {
               puzzle = 'punchGame';
               punchStep = 0;
@@ -4639,7 +4814,7 @@
           });
         }
         list.push({
-          label: ['靜靜回想七年前那個雨夜', 'Recall the Rainy Night Seven Years Ago'],
+          label: ['靜靜回想七年前那個雨夜', 'Recall the Rainy Night Seven Years Ago', '七年前のあの雨夜を静かに思い返す'],
           run() {
             startCutscene('cutscene-rain', 14000);
           },
@@ -4647,14 +4822,14 @@
       }
       if (pianoSolved) {
         list.push({
-          label: ['靜靜回想童年雨天的練琴午後', 'Recall the Rainy Afternoon Piano Lesson'],
+          label: ['靜靜回想童年雨天的練琴午後', 'Recall the Rainy Afternoon Piano Lesson', '幼い日の雨の午後のピアノを思い返す'],
           run() {
             startCutscene('cutscene-piano', 13500);
           },
         });
       }
       list.push({
-        label: ['返回第四〇四號月台', 'Return to Platform 404'],
+        label: ['返回第四〇四號月台', 'Return to Platform 404', '404番ホームへ戻る'],
         run: () => travel('station'),
       });
       return list;
@@ -4665,11 +4840,11 @@
       if (powered) {
         list.push(
           {
-            label: ['推門進入廣播室', 'Enter Broadcast Room'],
+            label: ['推門進入廣播室', 'Enter Broadcast Room', '扉を開けて放送室へ入る'],
             run: () => travel('radio'),
           },
           {
-            label: ['拾級走上地面無名街口', 'Walk Up the Stairs to the Street'],
+            label: ['拾級走上地面無名街口', 'Walk Up the Stairs to the Street', '石段を昇って地上の街角へ出る'],
             run() {
               ending = 'early';
               room = 'outside';
@@ -4677,7 +4852,8 @@
               inspectedItem = '';
               caption = [
                 '終章 · 未竟之夜',
-                'EPILOGUE · THE UNFINISHED NIGHT'
+                'EPILOGUE · THE UNFINISHED NIGHT',
+                '終章 · 終わらぬ夜'
               ];
               recordEndingCompletion('early');
               updateAmbience();
@@ -4687,7 +4863,7 @@
         );
       }
       list.push({
-        label: ['返回配電控制室', 'Return to Control Room'],
+        label: ['返回配電控制室', 'Return to Control Room', '配電制御室へ戻る'],
         run: () => travel('booth'),
       });
       return list;
@@ -4698,7 +4874,7 @@
       if (!sideBPlayed) {
         if (hasSideB) {
           list.push({
-            label: ['放入《B 面》磁帶，操作真空管示波器調頻', 'Insert Side B Tape & Tune Vacuum-Tube Receiver'],
+            label: ['放入《B 面》磁帶，操作真空管示波器調頻', 'Insert Side B Tape & Tune Vacuum-Tube Receiver', '《B面》テープを掛け、真空管オシロスコープで同調する'],
             run() {
               puzzle = 'tunerGame';
               feedback = [];
@@ -4708,12 +4884,13 @@
           });
         } else {
           list.push({
-            label: ['查看桌上的盤式錄音機', 'Inspect Reel-to-Reel Tape Deck'],
+            label: ['查看桌上的盤式錄音機', 'Inspect Reel-to-Reel Tape Deck', '机上のオープンリール録音機を調べる'],
             run() {
               playSFX('click');
               feedback = [
                 '機器裡只有例行廣播的 A 面。老站長留給你的《B 面》磁帶應該收在候車大廳長椅的舊皮箱裡。',
-                'Only the routine Side A tape is loaded. The Side B tape your father recorded for you must be inside the suitcase in the Waiting Hall.'
+                'Only the routine Side A tape is loaded. The Side B tape your father recorded for you must be inside the suitcase in the Waiting Hall.',
+                '掛かっているのは定時放送のA面だけだ。老駅長が残した《B面》のテープは、待合室のベンチの古い革トランクに納められているはずだ。'
               ];
               render();
             },
@@ -4721,12 +4898,13 @@
         }
       } else {
         list.push({
-          label: ['重聽老站長的《B 面》錄音', 'Replay Father’s Side B Recording'],
+          label: ['重聽老站長的《B 面》錄音', 'Replay Father’s Side B Recording', '老駅長の《B面》録音をもう一度聴く'],
           run() {
             playSFX('tapeB');
             feedback = [
               '「小時候你總問我，為什麼這座小站叫四〇四。因為有些迷路的人，需要一個不會催他們離開的地方……每個起霧的夜裡，我都會在檔案室桌上泡好一杯溫熱的茶。別怪自己回來得太晚，末班車我已經替你調好號誌了，去月台吧。」',
-              '“When you were little, you always asked why this station was called 404. Because some lost people need a place that won’t rush them away... Every misty night, I left a cup of warm tea waiting on the archive desk. Don’t blame yourself for coming back late. I’ve set the signal for the last train—head to the platform.”'
+              '“When you were little, you always asked why this station was called 404. Because some lost people need a place that won’t rush them away... Every misty night, I left a cup of warm tea waiting on the archive desk. Don’t blame yourself for coming back late. I’ve set the signal for the last train—head to the platform.”',
+              '「小さい頃、なぜこの小さな駅が404なのかとよく訊いたな。道に迷った誰かには、急かさず迎えてくれる場所が要るからだよ……霧の出る夜はいつも、資料室の机に温かいお茶を淹れて待っていた。帰るのが遅くなったことを責めるな。最終列車の信号はもう切り替えておいた。ホームへ行っておいで。」'
             ];
             render();
           },
@@ -4734,15 +4912,15 @@
       }
       list.push(
         {
-          label: ['返回第四〇四號月台', 'Return to Platform 404'],
+          label: ['返回第四〇四號月台', 'Return to Platform 404', '404番ホームへ戻る'],
           run: () => travel('station'),
         },
         {
-          label: ['返回候車大廳', 'Return to Waiting Hall'],
+          label: ['返回候車大廳', 'Return to Waiting Hall', '待合室へ戻る'],
           run: () => travel('lounge'),
         },
         {
-          label: ['前往出口閘門', 'Go to Exit Gate'],
+          label: ['前往出口閘門', 'Go to Exit Gate', '出口改札へ向かう'],
           run: () => travel('gate'),
         }
       );
@@ -4755,7 +4933,7 @@
       : (ending === 'send' ? 'cutscene-ending-send' : 'cutscene-ending-early');
     return [
       {
-        label: ['再次回到第四〇四號月台', 'Return to Platform 404'],
+        label: ['再次回到第四〇四號月台', 'Return to Platform 404', 'もう一度404番ホームへ戻る'],
         run() {
           resetAllState();
           showActCard(1);
@@ -4763,13 +4941,13 @@
         },
       },
       {
-        label: ['重溫終章畫面', 'Replay Finale'],
+        label: ['重溫終章畫面', 'Replay Finale', '終章の記憶をもう一度見る'],
         run() {
           startCutscene(finaleCutsceneName, ending === 'board' ? 15000 : 12000);
         },
       },
       {
-        label: ['返回 MAKOTO LAB 首頁', 'Return to MAKOTO LAB'],
+        label: ['返回 MAKOTO LAB 首頁', 'Return to MAKOTO LAB', 'MAKOTO LAB ホームへ戻る'],
         run() {
           window.location.href = '/';
         },
@@ -4789,31 +4967,34 @@
     }
 
     // Update Header & HUD
-    get('language').textContent = language === 'zh' ? 'EN' : '中文';
-    get('language').setAttribute('aria-label', say('切換為英文', 'Switch to Chinese'));
+    get('language').textContent = language === 'zh' ? 'EN' : (language === 'en' ? '日本語' : '中文');
+    get('language').setAttribute(
+      'aria-label',
+      say('切換為英文', 'Switch to Japanese', '中国語に切り替え')
+    );
     if (get('sound')) {
       get('sound').textContent = soundEnabled
-        ? say('聲音 · 開', 'SOUND · ON')
-        : say('聲音 · 關', 'SOUND · OFF');
+        ? say('聲音 · 開', 'SOUND · ON', '音声 · ON')
+        : say('聲音 · 關', 'SOUND · OFF', '音声 · OFF');
       get('sound').setAttribute('aria-pressed', String(soundEnabled));
     }
 
     const actInfo = actCards[currentAct] || actCards[1];
     get('chapter-hud').textContent = ending
-      ? say('FINALE · 終章結局', 'FINALE · EPILOGUE')
+      ? say('FINALE · 終章結局', 'FINALE · EPILOGUE', 'FINALE · 終章')
       : `${say(...actInfo.eyebrow)} · ${say(...actInfo.title)}`;
     get('status-hud').textContent = ending
-      ? say('第四〇四號月台 · 黎明破曉', 'PLATFORM 404 · DAYBREAK')
+      ? say('第四〇四號月台 · 黎明破曉', 'PLATFORM 404 · DAYBREAK', '404番ホーム · 夜明け')
       : (trainArrived
-        ? say('末班車 · 已進站停靠', 'LAST TRAIN · DOCKED')
+        ? say('末班車 · 已進站停靠', 'LAST TRAIN · DOCKED', '最終列車 · 停車中')
         : (trainApproaching
-          ? say('末班車 · 進站號誌待發', 'LAST TRAIN · APPROACHING')
+          ? say('末班車 · 進站號誌待發', 'LAST TRAIN · APPROACHING', '最終列車 · 進入接近')
           : (powered
-            ? say('全站電力 · 已恢復', 'POWER · ONLINE')
-            : say('全站電力 · 待復電', 'POWER · OFFLINE'))));
+            ? say('全站電力 · 已恢復', 'POWER · ONLINE', '構内電力 · 復旧')
+            : say('全站電力 · 待復電', 'POWER · OFFLINE', '構内電力 · 停電中'))));
 
     get('room-code').textContent = ending
-      ? say('FIN / 終章銘記', 'FIN / EPILOGUE')
+      ? say('FIN / 終章銘記', 'FIN / EPILOGUE', 'FIN / 終章の記録')
       : say(...roomMeta[room].code);
     get('location').textContent = say(...roomName);
     get('progress-text').textContent = `${pct}%`;
@@ -4826,17 +5007,17 @@
         epilogueBanner.hidden = false;
         const epilogueMeta = ending === 'board'
           ? {
-              eyebrow: ['TRUE ENDING · 終章結局', 'TRUE ENDING · EPILOGUE'],
-              title: ['破曉歸途', 'Homeward at Daybreak'],
+              eyebrow: ['TRUE ENDING · 終章結局', 'TRUE ENDING · EPILOGUE', 'TRUE ENDING · 終章'],
+              title: ['破曉歸途', 'Homeward at Daybreak', '夜明けの帰路'],
             }
           : (ending === 'send'
             ? {
-                eyebrow: ['ENDING · 終章結局', 'ENDING · EPILOGUE'],
-                title: ['目送黎明', 'Sending Off the Dawn'],
+                eyebrow: ['ENDING · 終章結局', 'ENDING · EPILOGUE', 'ENDING · 終章'],
+                title: ['目送黎明', 'Sending Off the Dawn', '夜明けを見送る'],
               }
             : {
-                eyebrow: ['ENDING · 結局', 'ENDING · EPILOGUE'],
-                title: ['未竟之夜', 'The Unfinished Night'],
+                eyebrow: ['ENDING · 結局', 'ENDING · EPILOGUE', 'ENDING · 結末'],
+                title: ['未竟之夜', 'The Unfinished Night', '終わらぬ夜'],
               });
         get('epilogue-eyebrow').textContent = say(...epilogueMeta.eyebrow);
         get('epilogue-title').textContent = say(...epilogueMeta.title);
@@ -4862,7 +5043,8 @@
       if (ending && !feedback.length) {
         get('feedback').textContent = say(
           '——《失落訊號 Lost Signal》 · 劇終 ——',
-          '— LOST SIGNAL · FIN —'
+          '— LOST SIGNAL · FIN —',
+          '――《ロスト・シグナル Lost Signal》・終 ――'
         );
       } else {
         get('feedback').textContent = feedback.length ? say(...feedback) : '';
@@ -4875,32 +5057,37 @@
       seqEl.textContent = input.length
         ? say(
           `已按下印記：${input.map((i) => symbolDefs[i][0]).join(' → ')}`,
-          `Pressed: ${input.map((i) => symbolDefs[i][1]).join(' → ')}`
+          `Pressed: ${input.map((i) => symbolDefs[i][1]).join(' → ')}`,
+          `押した紋章：${input.map((i) => symbolDefs[i][2]).join(' → ')}`
         )
         : '';
     } else if (puzzle === 'circuits') {
       seqEl.textContent = input.length
         ? say(
           `已推上閘刀：${input.map((i) => circuitDefs[i][0]).join(' → ')}`,
-          `Engaged: ${input.map((i) => circuitDefs[i][1]).join(' → ')}`
+          `Engaged: ${input.map((i) => circuitDefs[i][1]).join(' → ')}`,
+          `投入した回路：${input.map((i) => circuitDefs[i][2]).join(' → ')}`
         )
         : '';
     } else if (puzzle === 'pianoGame') {
       seqEl.textContent = pianoInput.length
         ? say(
           `目前彈奏音階：${pianoInput.map((n) => cnNums[n + 1]).join(' · ')}`,
-          `Played notes: ${pianoInput.map((n) => n + 1).join(' - ')}`
+          `Played notes: ${pianoInput.map((n) => n + 1).join(' - ')}`,
+          `弾いた音階：${pianoInput.map((n) => n + 1).join('・')}`
         )
         : '';
     } else if (puzzle === 'punchGame') {
       seqEl.textContent = say(
         `已剪下驗票孔：第${cnNums[punchStep]}枚`,
-        `Emblems clipped: ${punchStep} of 3`
+        `Emblems clipped: ${punchStep} of 3`,
+        `入鋏済み：${punchStep} / 3`
       );
     } else if (puzzle === 'tunerGame') {
       seqEl.textContent = say(
         `目前調頻：第${cnNums[tunerFreq + 1]}道 · 第${cnNums[tunerPhase + 1]}相 · 訊號契合度 ${getTunerLockPercent()}%`,
-        `Tuner: Channel ${tunerFreq + 1} · Phase ${tunerPhase + 1} · Lock ${getTunerLockPercent()}%`
+        `Tuner: Channel ${tunerFreq + 1} · Phase ${tunerPhase + 1} · Lock ${getTunerLockPercent()}%`,
+        `同調状態：第${tunerFreq + 1}波段 · 第${tunerPhase + 1}位相 · 同調率 ${getTunerLockPercent()}%`
       );
     } else {
       seqEl.textContent = '';
@@ -4925,8 +5112,8 @@
     // Render Interactive Inventory (#inventory & #inventory-items)
     const items = getInventoryList();
     get('inventory').textContent = ending
-      ? say('旅途信物', 'KEEPSAKES')
-      : say('隨身行囊', 'BELONGINGS');
+      ? say('旅途信物', 'KEEPSAKES', '旅の形見')
+      : say('隨身行囊', 'BELONGINGS', '持ち物');
     const invContainer = get('inventory-items');
     invContainer.replaceChildren();
     items.forEach((item) => {
@@ -4945,7 +5132,8 @@
           punchedHoles = [];
           feedback = [
             '你把回程車票平鋪在桌面上，右手拿起父親留下的黃銅驗票鉗。將驗票鉗移至車票上的印記方格上方，即可剪下驗票孔。',
-            'You lay the return ticket flat and hold your father’s brass punch. Position the punch over an emblem box to clip a hole.'
+            'You lay the return ticket flat and hold your father’s brass punch. Position the punch over an emblem box to clip a hole.',
+            '帰りの切符を机に広げ、右手に父の残した真鍮の改札鋏を握った。切符の紋章枠に鋏を合わせて入鋏しよう。'
           ];
           render();
           return;
@@ -4991,7 +5179,7 @@
     if (activeCutscene) {
       const skipBtn = document.createElement('button');
       skipBtn.type = 'button';
-      skipBtn.textContent = say('收起思緒，回到當下', 'Return to the Present');
+      skipBtn.textContent = say('收起思緒，回到當下', 'Return to the Present', '記憶をしまい、いまへ戻る');
       skipBtn.addEventListener('click', () => {
         initAudio();
         playSFX('click');
@@ -5004,7 +5192,11 @@
         button.type = 'button';
         const pos = input.indexOf(index);
         button.textContent = pos !== -1
-          ? `${say(...sym)} · 第${cnNums[pos + 1]}印`
+          ? say(
+            `${sym[0]} · 第${cnNums[pos + 1]}印`,
+            `${sym[1]} · #${pos + 1}`,
+            `${sym[2]} · 第${pos + 1}印`
+          )
           : say(...sym);
         button.disabled = pos !== -1;
         button.addEventListener('click', () => {
@@ -5014,8 +5206,9 @@
           if (input.length < 3) {
             playSFX('click');
             feedback = [
-              `已按下第${cnNums[input.length]}枚印記：${say(...sym)}。`,
-              `Pressed emblem ${input.length}: ${say(...sym)}.`
+              `已按下第${cnNums[input.length]}枚印記：${sym[0]}。`,
+              `Pressed emblem ${input.length}: ${sym[1]}.`,
+              `第${input.length}印を押した：${sym[2]}。`
             ];
             render();
             return;
@@ -5028,18 +5221,21 @@
             playSFX('unlock');
             feedback = [
               '三枚符號對準，鐵櫃鎖舌彈開。你取出了裡面的備用陶瓷保險絲。',
-              'With the three symbols aligned, the latch springs open. You take the spare ceramic fuse inside.'
+              'With the three symbols aligned, the latch springs open. You take the spare ceramic fuse inside.',
+              '三つの紋章が揃い、鉄製ロッカーの錠が外れた。中から予備のセラミックヒューズを取り出した。'
             ];
             triggerEffect('unlock', [
               '工具鐵櫃已解鎖 · 取得備用保險絲',
-              'Cabinet unlocked · Spare fuse acquired'
+              'Cabinet unlocked · Spare fuse acquired',
+              '工具ロッカー解錠 · 予備ヒューズを入手'
             ], 820);
           } else {
             input = [];
             playSFX('error');
             feedback = [
               '鎖芯彈回原位。請對照筆記本裡的古詩〈夜車行〉查出初發、中渡、終歸的三枚印記。',
-              'The pins reset. Cross-reference the platform poem in your notebook.'
+              'The pins reset. Cross-reference the platform poem in your notebook.',
+              '錠前が元に戻った。手元のノートにある〈夜汽車の詩〉を見返し、三つの紋章の順を確かめよう。'
             ];
           }
           render();
@@ -5052,7 +5248,11 @@
         button.type = 'button';
         const pos = input.indexOf(index);
         button.textContent = pos !== -1
-          ? `${say(...cDef)} · 第${cnNums[pos + 1]}道`
+          ? say(
+            `${cDef[0]} · 第${cnNums[pos + 1]}道`,
+            `${cDef[1]} · #${pos + 1}`,
+            `${cDef[2]} · ${pos + 1}番目`
+          )
           : say(...cDef);
         button.disabled = pos !== -1;
         button.addEventListener('click', () => {
@@ -5062,8 +5262,9 @@
           if (input.length < 3) {
             playSFX('click');
             feedback = [
-              `已推上第${cnNums[input.length]}道閘刀：${say(...cDef)}。`,
-              `Engaged switch ${input.length}: ${say(...cDef)}.`
+              `已推上第${cnNums[input.length]}道閘刀：${cDef[0]}。`,
+              `Engaged switch ${input.length}: ${cDef[1]}.`,
+              `${input.length}番目のレバーを投入した：${cDef[2]}。`
             ];
             render();
             return;
@@ -5077,18 +5278,21 @@
             updateAmbience();
             feedback = [
               '三道主迴路依序合上！整座車站的日光燈與候車大廳的暖黃立燈同時亮起，出口鐵捲門也緩緩升起。',
-              'All three main circuits engage! The station lights and the warm standing lamp in the Waiting Hall flare on, and the exit shutter rises.'
+              'All three main circuits engage! The station lights and the warm standing lamp in the Waiting Hall flare on, and the exit shutter rises.',
+              '三つの主回路が順に繋がった！　駅構内の蛍光灯と待合室の温かなスタンドライトが一斉に灯り、出口の鉄格子シャッターもゆっくりと上がってゆく。'
             ];
             triggerEffect('power', [
               '全站電力恢復 · 候車大廳與出口閘門已開啟',
-              'Station power restored · Waiting Hall & Exit Gate open'
+              'Station power restored · Waiting Hall & Exit Gate open',
+              '構内電力復旧 · 待合室と出口改札が開放された'
             ], 960);
           } else {
             input = [];
             playSFX('error');
             feedback = [
               '過載保護跳脫，開關彈回原位。請對照手札上的古詩〈送電吟〉查出先、繼、終三道迴路。',
-              'Overload protection tripped. Check the startup order in the manual poem.'
+              'Overload protection tripped. Check the startup order in the manual poem.',
+              '過負荷保護が作動し、レバーが跳ね戻った。手帖の〈送電の歌〉を見返し、投入順を確かめよう。'
             ];
           }
           render();
@@ -5099,22 +5303,22 @@
       pianoNotes.forEach((n, idx) => {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.textContent = say(n.label[0], n.label[1]);
+        btn.textContent = say(...n.label);
         btn.addEventListener('click', () => playPianoKey(idx));
         choicesEl.append(btn);
       });
       pianoBlackNotes.forEach((bNote, bIdx) => {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.textContent = say(bNote.label[0], bNote.label[1]);
+        btn.textContent = say(...bNote.label);
         btn.addEventListener('click', () => playPianoBlackKey(bIdx));
         choicesEl.append(btn);
       });
     } else if (puzzle === 'suitcase') {
       const wheelNames = [
-        ['左輪 · 季節', 'Left Wheel · Season'],
-        ['中輪 · 刻痕', 'Middle Wheel · Mark'],
-        ['右輪 · 番號', 'Right Wheel · Track'],
+        ['左輪 · 季節', 'Left Wheel · Season', '左ダイヤル · 季節'],
+        ['中輪 · 刻痕', 'Middle Wheel · Mark', '中央ダイヤル · 印'],
+        ['右輪 · 番號', 'Right Wheel · Track', '右ダイヤル · 番線'],
       ];
       for (let i = 0; i < 3; i++) {
         const button = document.createElement('button');
@@ -5126,8 +5330,9 @@
           dials[i] = (dials[i] + 1) % 5;
           activeDial = i;
           feedback = [
-            `已將${say(...wheelNames[i])}轉至「${say(...dialOptions[i][dials[i]])}」。`,
-            `Turned ${say(...wheelNames[i])} to “${say(...dialOptions[i][dials[i]])}”.`
+            `已將${wheelNames[i][0]}轉至「${dialOptions[i][dials[i]][0]}」。`,
+            `Turned ${wheelNames[i][1]} to “${dialOptions[i][dials[i]][1]}”.`,
+            `${wheelNames[i][2]}を「${dialOptions[i][dials[i]][2]}」に回した。`
           ];
           render();
         });
@@ -5136,7 +5341,7 @@
 
       const unlockButton = document.createElement('button');
       unlockButton.type = 'button';
-      unlockButton.textContent = say('壓下兩側銅扣開鎖', 'Press Brass Latches');
+      unlockButton.textContent = say('壓下兩側銅扣開鎖', 'Press Brass Latches', '両側の真鍮留め金を押し込む');
       unlockButton.addEventListener('click', () => {
         initAudio();
         if (dials.every((val, idx) => val === dialTarget[idx])) {
@@ -5152,7 +5357,8 @@
           playSFX('error');
           feedback = [
             '銅扣紋絲不動。請參照家書背面的〈寄遠人〉詩句，對準季節、身高與車票番號三組轉輪。',
-            'The latches hold fast. Consult your father’s poem to align the Season, Height, and Track wheels.'
+            'The latches hold fast. Consult your father’s poem to align the Season, Height, and Track wheels.',
+            '留め金はびくともしない。手紙の裏の詩〈遠き人へ〉を辿り、季節・背比べの印・番線の三つを合わせよう。'
           ];
           render();
         }
@@ -5164,7 +5370,8 @@
         btn.type = 'button';
         btn.textContent = say(
           `移至「${symbolDefs[idx][0]}」格剪孔`,
-          `Clip “${symbolDefs[idx][1]}” Emblem`
+          `Clip “${symbolDefs[idx][1]}” Emblem`,
+          `「${symbolDefs[idx][2]}」の枠に入鋏する`
         );
         btn.addEventListener('click', () => {
           mouseX = box.x;
@@ -5178,7 +5385,8 @@
       freqBtn.type = 'button';
       freqBtn.textContent = say(
         `轉動頻率波段旋鈕 · 第${cnNums[tunerFreq + 1]}道`,
-        `Turn Frequency Knob · Channel ${tunerFreq + 1}`
+        `Turn Frequency Knob · Channel ${tunerFreq + 1}`,
+        `波段つまみを回す · 第${tunerFreq + 1}波段`
       );
       freqBtn.addEventListener('click', () => {
         initAudio();
@@ -5188,7 +5396,8 @@
         if (!checkTunerSuccess()) {
           feedback = [
             `頻率波段已切換至第${cnNums[tunerFreq + 1]}道，目前訊號契合度為 ${getTunerLockPercent()}%。`,
-            `Frequency channel set to ${tunerFreq + 1}. Signal lock: ${getTunerLockPercent()}%.`
+            `Frequency channel set to ${tunerFreq + 1}. Signal lock: ${getTunerLockPercent()}%.`,
+            `波段を第${tunerFreq + 1}波段へ切り替えた。現在の同調率は ${getTunerLockPercent()}%。`
           ];
           render();
         }
@@ -5199,7 +5408,8 @@
       phaseBtn.type = 'button';
       phaseBtn.textContent = say(
         `轉動相位微調旋鈕 · 第${cnNums[tunerPhase + 1]}相`,
-        `Turn Phase Knob · Phase ${tunerPhase + 1}`
+        `Turn Phase Knob · Phase ${tunerPhase + 1}`,
+        `位相つまみを回す · 第${tunerPhase + 1}位相`
       );
       phaseBtn.addEventListener('click', () => {
         initAudio();
@@ -5209,7 +5419,8 @@
         if (!checkTunerSuccess()) {
           feedback = [
             `相位微調已切換至第${cnNums[tunerPhase + 1]}相，目前訊號契合度為 ${getTunerLockPercent()}%。`,
-            `Phase set to ${tunerPhase + 1}. Signal lock: ${getTunerLockPercent()}%.`
+            `Phase set to ${tunerPhase + 1}. Signal lock: ${getTunerLockPercent()}%.`,
+            `位相を第${tunerPhase + 1}位相へ切り替えた。現在の同調率は ${getTunerLockPercent()}%。`
           ];
           render();
         }
@@ -5220,7 +5431,8 @@
       flashBtn.type = 'button';
       flashBtn.textContent = say(
         '高舉號誌提燈揮動光束',
-        'Raise Signal Lantern'
+        'Raise Signal Lantern',
+        '手提げ合図灯を高く掲げる'
       );
       flashBtn.addEventListener('click', () => attemptLanternFlash());
       choicesEl.append(flashBtn);
@@ -5229,7 +5441,7 @@
     if (puzzle && !activeCutscene) {
       const leaveButton = document.createElement('button');
       leaveButton.type = 'button';
-      leaveButton.textContent = say('退開一步', 'Step Back');
+      leaveButton.textContent = say('退開一步', 'Step Back', '一歩下がる');
       leaveButton.addEventListener('click', () => {
         initAudio();
         playSFX('click');
@@ -5310,13 +5522,17 @@
     get('question').hidden = false;
     get('answers').hidden = true;
     get('destinations').hidden = true;
-    get('yes').textContent = say('是', 'Yes');
-    get('unsure').textContent = say('不知道', "I don't know");
-    get('back').textContent = say('返回', 'Back');
-    typeText(get('prompt-title'), say('你在找什麼嗎？', 'Are you looking for something?'), () => {
-      get('answers').hidden = false;
-      get('yes').focus();
-    });
+    get('yes').textContent = say('是', 'Yes', 'はい');
+    get('unsure').textContent = say('不知道', "I don't know", 'わからない');
+    get('back').textContent = say('返回', 'Back', '戻る');
+    typeText(
+      get('prompt-title'),
+      say('你在找什麼嗎？', 'Are you looking for something?', '何かお探しですか？'),
+      () => {
+        get('answers').hidden = false;
+        get('yes').focus();
+      }
+    );
   }
 
   function transition(next) {
@@ -5329,15 +5545,23 @@
     timer = window.setTimeout(next, reduced.matches ? 80 : 520);
   }
 
-  function setLanguage(next) {
-    language = next === 'en' ? 'en' : 'zh';
-    document.documentElement.lang = language === 'zh' ? 'zh-Hant' : 'en';
+  function setLanguage(next, persist = false) {
+    language = SUPPORTED_LANGS.includes(next) ? next : 'en';
+    document.documentElement.lang = language === 'zh' ? 'zh-Hant' : (language === 'ja' ? 'ja' : 'en');
     document.documentElement.dataset.lang = language;
-    document.title = say('404 — 失落訊號 | MAKOTO LAB', '404 — Lost Signal | MAKOTO LAB');
-    try { localStorage.setItem('portfolio-language', language); } catch {}
+    document.title = say(
+      '404 — 失落訊號 | MAKOTO LAB',
+      '404 — Lost Signal | MAKOTO LAB',
+      '404 — ロスト・シグナル | MAKOTO LAB'
+    );
+    if (persist) {
+      try { localStorage.setItem('portfolio-language', language); } catch {}
+    }
     document.querySelectorAll('[data-zh]').forEach((el) => {
       if (el.id === 'prompt-title' || el.id === 'sound') return;
-      el.textContent = language === 'zh' ? el.dataset.zh : el.dataset.en;
+      el.textContent = language === 'zh'
+        ? el.dataset.zh
+        : (language === 'ja' ? (el.dataset.ja || el.dataset.en) : el.dataset.en);
     });
     render();
     if (!get('act-card').hidden && actCards[currentAct]) {
@@ -5348,8 +5572,8 @@
     }
     if (document.body.dataset.phase === 'question') {
       get('prompt-title').textContent = get('answers').hidden && get('destinations').hidden
-        ? say('那為什麼你會在這？', 'Then why are you here?')
-        : say('你在找什麼嗎？', 'Are you looking for something?');
+        ? say('那為什麼你會在這？', 'Then why are you here?', 'では、なぜここにいるのですか？')
+        : say('你在找什麼嗎？', 'Are you looking for something?', '何かお探しですか？');
     }
   }
 
@@ -5373,30 +5597,35 @@
     initAudio();
     playSFX('click');
     get('answers').hidden = true;
-    typeText(get('prompt-title'), say('那為什麼你會在這？', 'Then why are you here?'), () => {
-      timer = window.setTimeout(() => {
-        transition(() => {
-          get('static').hidden = true;
-          get('question').hidden = true;
-          get('adventure').hidden = false;
-          document.body.dataset.phase = 'opening';
-          updateAmbience();
-          render();
-          timer = window.setTimeout(() => {
-            document.body.dataset.phase = 'playing';
+    typeText(
+      get('prompt-title'),
+      say('那為什麼你會在這？', 'Then why are you here?', 'では、なぜここにいるのですか？'),
+      () => {
+        timer = window.setTimeout(() => {
+          transition(() => {
+            get('static').hidden = true;
+            get('question').hidden = true;
+            get('adventure').hidden = false;
+            document.body.dataset.phase = 'opening';
             updateAmbience();
-            showActCard(1);
-            scheduleAmbient();
-          }, reduced.matches ? 40 : 2300);
-        });
-      }, reduced.matches ? 80 : 900);
-    });
+            render();
+            timer = window.setTimeout(() => {
+              document.body.dataset.phase = 'playing';
+              updateAmbience();
+              showActCard(1);
+              scheduleAmbient();
+            }, reduced.matches ? 40 : 2300);
+          });
+        }, reduced.matches ? 80 : 900);
+      }
+    );
   });
 
   get('language').addEventListener('click', () => {
     initAudio();
     playSFX('click');
-    setLanguage(language === 'zh' ? 'en' : 'zh');
+    const nextLang = language === 'zh' ? 'en' : (language === 'en' ? 'ja' : 'zh');
+    setLanguage(nextLang, true);
   });
 
   if (get('sound')) {
@@ -5415,6 +5644,6 @@
     });
   }
 
-  setLanguage(language);
+  setLanguage(language, false);
   timer = window.setTimeout(() => transition(showQuestion), reduced.matches ? 120 : 3000);
 })();

@@ -1,6 +1,7 @@
 body{-webkit-text-size-adjust:100%}
 .hero h1,.current-role strong,.current-grid h2,.project-index,.project-main h2,.number-stack strong,.editorial-panel span,.editorial-panel i,.lab-head h2,.lab-card h3,.big-copy,.contact h2{font-family:"Times New Roman","Songti TC","Songti SC",STSong,"Noto Serif CJK TC",serif}
 html[data-lang="zh"] .current-role strong,html[data-lang="zh"] .current-grid h2,html[data-lang="zh"] .project-main h2,html[data-lang="zh"] .lab-head h2,html[data-lang="zh"] .lab-card h3,html[data-lang="zh"] .big-copy,html[data-lang="zh"] .contact h2{font-family:"Songti TC","STSong","Songti SC",serif!important;font-synthesis:none}
+html[data-lang="ja"] .current-role strong,html[data-lang="ja"] .current-grid h2,html[data-lang="ja"] .project-main h2,html[data-lang="ja"] .lab-head h2,html[data-lang="ja"] .lab-card h3,html[data-lang="ja"] .big-copy,html[data-lang="ja"] .contact h2{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif!important;font-synthesis:none}
 a{font-variant-emoji:text}
 
 @media (min-width:901px){

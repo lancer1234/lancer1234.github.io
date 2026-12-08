@@ -6,8 +6,10 @@ category: MAKOTO LAB
 location: Taipei
 title_zh: Google Glass，生不逢時
 title_en: Google Glass, Born Too Early
+title_ja: Google Glass、時代が早すぎたデバイス
 description_zh: 從穿戴式設備的今天重新看 Google Glass：2012 的未來、2019 的 EE2、2023 的退場，以及我在 2025 買下 EE2 後做出 Makoto Glass 的理由。
 description_en: Reconsidering Google Glass through today's wearables — from the 2012 vision and EE2 to the device I bought in 2025 and the Makoto Glass software I built for it.
+description_ja: 現代のウェアラブルから Google Glass を見つめ直す。2012 年の未来像、2019 年の EE2、2023 年の終了、そして 2025 年に EE2 を購入して Makoto Glass を作った理由。
 ---
 
 <div class="lang-zh" markdown="1">
@@ -382,6 +384,241 @@ The rest of the world simply took longer than Google expected to catch up.
 ---
 
 ### Sources
+
+- [Google — Project Glass demo: Hangouts IN Air (2012)](https://blog.google/alphabet/project-glass-demo-hangouts-in-air/)
+- [Google — Glass Enterprise Edition 2: faster and more helpful (2019)](https://blog.google/products-and-platforms/devices/glass-enterprise-edition-2/)
+- [Google Support — Glass Enterprise Edition 2 specifications](https://support.google.com/glass-enterprise/customer/answer/9220200?hl=en)
+- [Google Support — End of Glass Enterprise Edition sales and support](https://support.google.com/glass-enterprise/customer/answer/10012550?hl=en)
+- [Google — Android XR glasses at I/O 2025](https://blog.google/products-and-platforms/platforms/android/android-xr-gemini-glasses-headsets/)
+- [TechCrunch — Explorer Edition sales ended January 19, 2015](https://techcrunch.com/2015/01/19/today-is-the-last-day-to-buy-google-glass/)
+
+</div>
+
+<div class="lang-ja" markdown="1">
+
+> **Google Glass は失敗が早すぎたのではない。生まれるのが早すぎたのだ。**
+
+十数年前に時計の針を戻してみると、Google Glass はいささか楽観的すぎる未来に見えた。
+
+1 本のメガネの右目の前方に、小さな透明ディスプレイが浮かんでいる。視線を少し上げるだけで通知やナビゲーションが見え、写真や動画を撮り、音声で操作し、スマートフォンとネットワークを通じて情報を引き出す。
+
+2012 年に Google が Project Glass を公開した当時、その機能はほとんど SF 映画の小道具のようだった。Google I/O のデモでは、スカイダイビングや BMX、ラペリングを仕掛け、Glass から撮影された一人称映像をリアルタイムで会場へ中継してみせた。いかにも Google らしい発表だった。まず未来を形にしてみせてから、世界の準備ができているかどうかを問いかけるやり方だ。
+
+だが、今の目で見返すと、その方向性が本当に間違っていたとは言い切りにくい。
+
+私たちはすでに Apple Watch で通知やナビゲーションを見ることに慣れ、AirPods を着けたまま電話に出て音声アシスタントを呼び出し、Meta Ray-Ban や AI Glasses のような「カメラとマイクを備え、周囲の状況を理解するメガネ」も少しずつ受け入れ始めている。2025 年には Google 自身も再び Android XR スマートグラスのプロトタイプを公開した。カメラ、マイク、スピーカー、スマートフォンとの連携、オプションのレンズ内ディスプレイ、そしてそこに Gemini を組み込んだインターフェースだ。
+
+すると問いは、むしろこう変わってくる。
+
+**Google Glass は本当に失敗だったのか。それとも、市場より 10 年早すぎただけなのか。**
+
+<figure class="article-figure article-figure-wide">
+  <img src="/assets/blog/wearable-ideas.svg" alt="Google Glass のコンセプトがスマートウォッチ、ワイヤレスイヤホン、AI グラス、Android XR へと分散していった図" loading="lazy">
+  <figcaption>Glass の核となるアイデアは消えたのではなく、さまざまなウェアラブルデバイスへと分散した。図：MAKOTO LAB。</figcaption>
+</figure>
+
+## 2012 年に現れた「未来のメガネ」
+
+Google は 2012 年に Project Glass を発表し、翌年から開発者やアーリーアダプター向けに Explorer Edition の提供を始めた。
+
+本当に特別だったのは、メガネの中に Android を詰め込んだことそのものではない。「コンピュータ」というものに対する想像のしかただった。
+
+Glass は、ユーザーに画面を見続けさせるための道具ではなかった。
+
+その核心は、今日でいう **glanceable computing**（一目で済むコンピューティング）に近い。情報は必要なときだけ短く現れ、すぐに視界から引く。天気、メッセージ、ナビゲーション、撮影、ビデオ通話、検索——そのすべてが数秒で完結するインタラクションに圧縮されていた。Google はのちに Enterprise Edition の説明でも、こうした体験を glanceable assistance と呼んでいる。ちらっと目を向けて必要な情報だけを受け取り、すぐに目の前の世界へ意識を戻すという発想だ。
+
+この考え方自体は、いまも古びていない。
+
+問題だったのは、当時の周辺条件がほとんど追いついていなかったことだ。
+
+バッテリー容量は限られ、プロセッサの発熱と消費電力は目立ち、モバイル回線もクラウドサービスも今ほど成熟していなかった。音声認識は実用レベルになり始めていたものの、現代の大規模言語モデルや AI アシスタントとは大きな隔たりがあった。
+
+そして何より、社会の側が「相手の顔に常にこちらを向いたカメラが載っている」という状況をまだ受け入れられなかった。
+
+やがて Glass は「Glasshole」という揶揄の言葉まで生み出すことになる。単なるハードウェアの課題ではなく、技術・デザイン・社会規範のすべてが、製品コンセプトに追いついていなかったのだ。
+
+<figure class="article-figure">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/8/8e/Google_Glass_Explorer_Edition.jpg" alt="Google Glass Explorer Edition" loading="lazy">
+  <figcaption>Google Glass Explorer Edition。撮影：Ted Eytan、Wikimedia Commons、CC BY-SA 2.0。<a href="https://commons.wikimedia.org/wiki/File:Google_Glass_Explorer_Edition.jpg" target="_blank" rel="noreferrer">出典 ↗</a></figcaption>
+</figure>
+
+2015 年 1 月、Explorer Program は終了し、初代 Glass のコンシューマー向け販売も幕を閉じた。
+
+物語がここで終わっていれば、たしかに典型的な「Google の墓場」入り製品に見えただろう。
+
+しかし、Glass は本当には消えていなかった。
+
+## Google Glass は消えたのではなく、工場の中へ移った
+
+Google はその後、Glass の軸足をコンシューマー市場からエンタープライズ市場へと移した。
+
+この方向転換は、きわめて理にかなっていた。
+
+一般の生活者が一日中仕事のメールを視界に映しておく必要はあまりないかもしれない。だが、機械を修理している技術者にとっては、両手がふさがった状態で手順を確認できることには明確な価値がある。倉庫でのピッキング、医療、製造、遠隔作業支援といった現場は、「一般消費者が朝から晩までかけ続ける」よりもはるかに Glass の意味を説明しやすかった。
+
+Google はのちに Glass を **assisted reality wearable**（アシステッドリアリティ・ウェアラブル）と定義した。作業員が手を止めずにチェックリストや指示、情報を確認でき、一人称の写真や動画も記録できる道具としての位置づけである。
+
+そして 2019 年、Google は **Glass Enterprise Edition 2（EE2）** を発表した。
+
+最初の Explorer Edition とは、もはや別世代のハードウェアだった。
+
+EE2 は Qualcomm Snapdragon XR1 プラットフォームを採用し、3GB の LPDDR4 メモリと 32GB の eMMC を搭載、OS は Android 8.1 AOSP。Wi-Fi、Bluetooth 5.0、8MP カメラ、タッチパッド、IMU、USB-C、そして 640 × 360 の透明ディスプレイを備えている。
+
+この仕様が重要な意味を持つ。
+
+つまり EE2 は、企業専用アプリしか動かない閉じた骨董品ではないということだ。本質的にはいまなお特殊な Android コンピュータであり、見慣れた Android の開発手法で APK をインストールして動かせる。
+
+<figure class="article-figure article-figure-wide">
+  <img src="/assets/blog/google-glass-timeline.svg" alt="2012 年の Project Glass から 2025 年の Android XR に至る Google Glass のタイムライン" loading="lazy">
+  <figcaption>Project Glass、Enterprise Edition 2、公式サポート終了、そして Android XR へ。図：MAKOTO LAB。</figcaption>
+</figure>
+
+## 2023 年、Google はもう一度 Glass を終わらせた
+
+2023 年 3 月 15 日、Google は Glass Enterprise Edition の販売を正式に終了し、同年 9 月 15 日をもって公式サポートも打ち切った。
+
+2012 年のコンセプト公開から数えれば、Google Glass は 10 年以上の歳月を歩んだことになる。
+
+だが、こうした製品が一番面白くなるのは、たいていメーカーのサポートが終わった瞬間からでもある。
+
+ハードウェア自体が突然壊れるわけではない。
+
+失われるのは、メーカーがそのデバイスの使い道を定義する力だけだ。
+
+メーカーが「この端末は何に使うべきか」を指示しなくなったとき、ハードウェアはむしろ、もう一度自由に再定義できる器へと戻る。
+
+## 2025 年、Glass EE2 を手に入れた
+
+いま使っている Google Glass Enterprise Edition 2 を購入したのは 2025 年のことだ。
+
+最初は、大それた計画があったわけではない。
+
+もともとこうした「失敗した未来の製品」に惹かれるところがあり、なかでも Glass は特別だった。
+
+10 年前のテクノロジー製品の多くは、手に取った瞬間に懐かしさしか残らない。しかし EE2 は違う。装着しても驚くほど軽く、右目の前に浮かぶ情報は下を向かずに確認でき、視界を完全に遮ることもない。右側のタッチパッドによるスワイプとタップの操作体系も、今使っても十分に直感的だ。
+
+古さを感じさせたのはハードウェアではなく、ソフトウェアだった。
+
+Glass 自体はきちんと動く。電源が入り、Wi-Fi や Bluetooth につながり、APK を入れられ、写真も撮れて、Android アプリが動く。
+
+ただ、かつて前提としていたエコシステムが徐々に姿を消してしまったのだ。
+
+特に私にとって最大の課題は **iPhone 連携** だった。
+
+現代のウェアラブルにとって、スマートフォンの通知を自然に受け取れず、再生中の音楽も操作できないようでは、毎日身につける道具にはなりにくい。
+
+最低限ほしい機能は、実は 2 つだけだった。
+
+1. スマートフォンに通知が来たとき、ポケットから取り出さずに確認できること。
+2. 音楽を再生しているとき、そのまま曲情報を見て操作できること。
+
+これが、私が **Makoto Glass** を作り始めた理由だ。
+
+## 本当に補いたかったのは、ランチャーではない
+
+外から見ると、Makoto Glass は Google Glass 用のカスタムランチャーのように見えるかもしれない。
+
+だが、私にとって本当に重要だったのはランチャーではない。
+
+**ANCS と AMS** だ。
+
+**ANCS（Apple Notification Center Service）** は、Apple が Bluetooth Low Energy アクセサリ向けに提供している通知サービスである。
+
+これを使えば、メッセージやアプリの通知、着信、さらに通知に対するアクションまで、Glass が iPhone から直接受け取れるようになる。
+
+一方の **AMS（Apple Media Service）** は、外部の Bluetooth デバイスから再生中の楽曲情報を取得し、再生・一時停止・前の曲・次の曲といった操作を行うための仕組みだ。
+
+この 2 つのプロトコルはもともとウェアラブルや Bluetooth アクセサリのために設計されたものであり、まさに Glass が本来担うべき役割とぴったり重なる。
+
+そこで私は、この 2 つを EE2 に組み込む作業を始めた。
+
+<figure class="article-figure article-figure-wide">
+  <img src="/assets/blog/makoto-glass-bridge.svg" alt="Makoto Glass が ANCS と AMS を通じて iPhone と直接接続する構成図" loading="lazy">
+  <figcaption>Makoto Glass の狙いはスマホ画面をそのまま映すことではなく、EE2 を再び現代の iPhone ウェアラブルとして機能させることにある。図：MAKOTO LAB。</figcaption>
+</figure>
+
+現在の Makoto Glass は iPhone と Bluetooth で直接接続し、iPhone の通知、通知履歴、着信、そして Now Playing とメディア操作を Glass 上に表示できる。
+
+これらの中核機能に root 化も jailbreak も必要ない。
+
+さらに ANCS と AMS の層に限れば、自作の iPhone アプリすら不要だ。Glass が Apple 標準の Bluetooth サービスと直接やり取りする。
+
+そのあとで、ランチャー、カメラ、写真ビューア、Tilt Wake、自動輝度調整、System Status、Bluetooth 再接続といった機能を少しずつ足し、さらに開発中の iPhone コンパニオンアプリ **Makoto Link** にも着手した。
+
+Makoto Link は今後、GPS／ロケーションブリッジ、リモコン操作、Find Glass など、iPhone 側から能動的にデータを送る必要のある機能を担う予定だ。
+
+ただ、それらはすべて後から広がった話である。
+
+最初にこのプロジェクトを動かした問いは、たったひとつだった。
+
+> **もし Glass が今も生き続けているなら、少なくともポケットの中のスマートフォンと自然に連携できるべきだ。**
+
+## 今の Makoto Glass は実際にどう見えるのか
+
+以下はモックアップではなく、現在 **Google Glass Enterprise Edition 2 / Android 8.1** の実機上で動かしている Makoto Glass の画面キャプチャだ。
+
+<figure class="article-figure app-ui-figure">
+  <div class="app-ui-grid">
+    <img src="/assets/blog/glass-ui-1.png" alt="Makoto Glass のホーム画面：時刻とバッテリー残量" width="640" height="360" loading="lazy">
+    <img src="/assets/blog/glass-ui-2.png" alt="Makoto Glass の Now Playing 画面：楽曲情報と再生コントロール" width="640" height="360" loading="lazy">
+    <img src="/assets/blog/glass-ui-3.png" alt="Makoto Glass の ANCS 通知履歴画面" width="640" height="360" loading="lazy">
+    <img src="/assets/blog/glass-ui-4.png" alt="Makoto Link の iPhone 接続ステータス画面" width="640" height="360" loading="lazy">
+    <img src="/assets/blog/glass-ui-5.png" alt="Makoto Glass の About 画面：Version 1.0 表示" width="640" height="360" loading="lazy">
+    <img src="/assets/blog/glass-ui-6.png" alt="Makoto Glass の System Status 画面：バッテリー、iPhone、Wi-Fi、ストレージ状態" width="640" height="360" loading="lazy">
+  </div>
+  <figcaption>Makoto Glass の実機 UI：Home、AMS Now Playing、ANCS 通知履歴、Makoto Link 接続状態、About、System Status。© MAKOTO LAB。</figcaption>
+</figure>
+
+現在の Public Beta に含まれる主な機能は次の通りだ。
+
+- カスタム Glass ランチャー
+- Apple Notification Center Service（ANCS）
+- iPhone 通知の表示と通知履歴
+- 対応する通知アクションおよび着信処理
+- Apple Media Service（AMS）
+- Now Playing 表示とメディア操作
+- カメラ／写真ビューア
+- アプリケーションランチャー
+- Tilt Wake
+- 自動輝度調整
+- System Status
+- Bluetooth 再接続とリカバリ
+
+現時点で十分にテストできているのは EE2 のみで、より初期の Enterprise Edition 1 や Explorer Edition との互換性については、さらなる検証が必要だ。
+
+[Makoto Glass — Public Beta / GitHub ↗](https://github.com/lancer1234/MakotoGlass-Beta)
+
+## 振り返ってみると、Google Glass はどこを間違えたのか
+
+いま改めて Glass を見ると、当時の Google の技術的な方向性が間違っていたとはとても思えない。
+
+むしろ、そこで提示されたアイデアの多くは、のちに主流となった。
+
+手首の通知はスマートウォッチになり、耳元の音声アシスタントはワイヤレスイヤホンに入った。一人称カメラは再びスマートグラスへ戻り、AI はウェアラブルにとって最も重要なインターフェースのひとつになりつつある。「何度もスマホを取り出すのではなく、必要な瞬間だけコンピュータが視界や耳元に現れる」という思想そのものが、いま改めてテクノロジー各社の目標になっている。
+
+Google Glass の本当の問題は、未来がどこにあるかを見誤ったことではないのかもしれない。
+
+2012 年の時点で、その未来へたどり着いてしまったことなのだ。
+
+当時のバッテリーはまだ力不足で、SoC も十分に省電力ではなく、AI もまだ賢くなかった。人々は身につけるカメラに慣れておらず、社会全体もスマートウェアラブルをめぐるマナーをまだ築けていなかった。
+
+だから市場が最終的に拒んだのは、「スマートグラス」そのものではなかったのかもしれない。
+
+拒まれたのは、**2012 年版のスマートグラス**だった。
+
+私が今でも EE2 に惹かれ続けるのは、そのためだ。
+
+最強のウェアラブルではない。スペック表を見れば、もう十分に古い端末だ。
+
+それでも頭にかけた瞬間、不思議な感覚が残る。
+
+**この製品が抱いていた未来感は、まだ本当には消えていない。**
+
+ただ、Google が想定していたよりもずっと長い時間をかけて、世界の側がようやく追いつき始めているだけなのだ。
+
+---
+
+### 出典
 
 - [Google — Project Glass demo: Hangouts IN Air (2012)](https://blog.google/alphabet/project-glass-demo-hangouts-in-air/)
 - [Google — Glass Enterprise Edition 2: faster and more helpful (2019)](https://blog.google/products-and-platforms/devices/glass-enterprise-edition-2/)

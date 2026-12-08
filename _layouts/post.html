@@ -19,21 +19,21 @@
   <a class="nameplate" href="/">MAKOTO LAB</a>
   <div class="topbar-right">
     <nav>
-      <a href="/blog/"><span class="lang-en">ALL NOTES</span><span class="lang-zh">所有文章</span></a>
+      <a href="/blog/"><span class="lang-en">ALL NOTES</span><span class="lang-zh">所有文章</span><span class="lang-ja">記事一覧</span></a>
       <a href="/">MAKOTO LAB</a>
     </nav>
-    <button class="lang-toggle" type="button" aria-label="Switch language"><span class="lang-zh">EN</span><span class="lang-en">中文</span></button>
+    <button class="lang-toggle" type="button" aria-label="Switch language"><span class="lang-zh">EN</span><span class="lang-en">日本語</span><span class="lang-ja">中文</span></button>
   </div>
 </header>
 <main class="article">
   <div class="article-top">
     <div class="meta-line"><span>{{ page.note | default: 'NOTE' }} / {{ page.category | upcase }}</span><span>{{ page.date | date: '%Y.%m.%d' }}{% if page.location %} / {{ page.location | upcase }}{% endif %}</span></div>
-    <h1><span class="lang-en">{{ page.title_en }}</span><span class="lang-zh">{{ page.title_zh }}</span></h1>
-    {% if page.description_en or page.description_zh %}<p class="dek"><span class="lang-en">{{ page.description_en }}</span><span class="lang-zh">{{ page.description_zh }}</span></p>{% endif %}
+    <h1><span class="lang-en">{{ page.title_en }}</span><span class="lang-zh">{{ page.title_zh }}</span><span class="lang-ja">{{ page.title_ja | default: page.title_en }}</span></h1>
+    {% if page.description_en or page.description_zh or page.description_ja %}<p class="dek"><span class="lang-en">{{ page.description_en }}</span><span class="lang-zh">{{ page.description_zh }}</span><span class="lang-ja">{{ page.description_ja | default: page.description_en }}</span></p>{% endif %}
     {% if page.author_name %}<p class="post-byline">{{ page.author_name | escape }} / MAKOTO LAB</p>{% endif %}
   </div>
   <article class="article-body">{{ content }}</article>
-  <a class="back" href="/blog/"><span class="lang-en">← BACK TO NOTES</span><span class="lang-zh">← 回到文章列表</span></a>
+  <a class="back" href="/blog/"><span class="lang-en">← BACK TO NOTES</span><span class="lang-zh">← 回到文章列表</span><span class="lang-ja">← 記事一覧へ戻る</span></a>
 </main>
 <footer class="wrap"><span>© <span id="year"></span> MAKOTO LAB</span><span>NOTES / BLOG</span></footer>
 <script src="/blog/blog.js"></script>

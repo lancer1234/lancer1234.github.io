@@ -6,7 +6,7 @@ body { background: var(--paper); }
 .hero h1 { margin: 0; font-size: clamp(76px, 10vw, 144px); line-height: .86; }
 .name-note { display: block; margin-top: 27px; font: 400 15px/1.6 Arial, sans-serif; letter-spacing: .035em; }
 .position-label { margin: 0 0 20px; font-size: 10px; letter-spacing: .1em; color: var(--muted); }
-.hero-position h2 { margin: 0 0 24px; font: 400 clamp(26px, 2.8vw, 40px)/1.4 "Songti TC", Georgia, serif; letter-spacing: -.025em; }
+.hero-position h2 { margin: 0 0 24px; font: 400 clamp(26px, 2.8vw, 40px)/1.4 "Songti TC", "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif; letter-spacing: -.025em; }
 .hero-position > p:not(.position-label) { max-width: 510px; margin: 0; font-size: 16px; line-height: 1.8; color: #454540; }
 .hero-links { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 30px; }
 .hero-links a { font-size: 12px; padding-bottom: 5px; border-bottom: 1px solid #0b0b0b; }

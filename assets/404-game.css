@@ -50,7 +50,7 @@ button { color: inherit; font: inherit; }
 #question p {
   margin: 1rem;
   text-align: center;
-  font: 400 clamp(1.8rem, 5vw, 4rem)/1.25 "Times New Roman", "Songti TC", serif;
+  font: 400 clamp(1.8rem, 5vw, 4rem)/1.25 "Times New Roman", "Songti TC", "Hiragino Mincho ProN", "Yu Mincho", serif;
 }
 @keyframes question-in { from { opacity: 0; } to { opacity: 1; } }
 
@@ -128,7 +128,7 @@ button { color: inherit; font: inherit; }
 }
 .act-title {
   margin: 0;
-  font: 400 clamp(2.2rem, 5.5vw, 3.8rem)/1.15 "Times New Roman", "Songti TC", serif;
+  font: 400 clamp(2.2rem, 5.5vw, 3.8rem)/1.15 "Times New Roman", "Songti TC", "Hiragino Mincho ProN", "Yu Mincho", serif;
   letter-spacing: .04em;
   color: var(--hdr-warm);
   text-shadow: 0 0 28px var(--hdr-glow);
@@ -137,7 +137,7 @@ button { color: inherit; font: inherit; }
   margin: .4rem 0 0;
   padding-top: 1rem;
   border-top: 1px solid rgba(255, 255, 255, 0.22);
-  font: 400 clamp(.98rem, 2vw, 1.18rem)/1.65 "Times New Roman", "Songti TC", serif;
+  font: 400 clamp(.98rem, 2vw, 1.18rem)/1.65 "Times New Roman", "Songti TC", "Hiragino Mincho ProN", "Yu Mincho", serif;
   color: #c8c8cf;
   letter-spacing: .03em;
 }
@@ -338,7 +338,7 @@ body[data-phase="opening"] { overflow: hidden; }
 }
 h2 {
   margin: 0;
-  font: 400 clamp(1.6rem, 3.4vw, 2.35rem)/1.1 "Times New Roman", "Songti TC", serif;
+  font: 400 clamp(1.6rem, 3.4vw, 2.35rem)/1.1 "Times New Roman", "Songti TC", "Hiragino Mincho ProN", "Yu Mincho", serif;
   letter-spacing: -.02em;
 }
 h2:focus { outline: none; }
@@ -539,7 +539,7 @@ h2:focus { outline: none; }
 }
 .epilogue-title {
   margin: 0;
-  font: 400 clamp(1.75rem, 3.6vw, 2.5rem)/1.2 "Times New Roman", "Songti TC", serif;
+  font: 400 clamp(1.75rem, 3.6vw, 2.5rem)/1.2 "Times New Roman", "Songti TC", "Hiragino Mincho ProN", "Yu Mincho", serif;
   letter-spacing: .04em;
   color: #ffffff;
   text-shadow: 0 0 24px var(--hdr-glow);
@@ -592,7 +592,7 @@ body[data-ending="early"] #feedback {
   border-bottom: 1px solid rgba(255, 244, 218, 0.24);
   background: rgba(255, 244, 218, 0.04);
   text-align: center;
-  font-family: "Times New Roman", "Songti TC", serif;
+  font-family: "Times New Roman", "Songti TC", "Hiragino Mincho ProN", "Yu Mincho", serif;
   letter-spacing: .08em;
   color: var(--hdr-warm);
 }
