@@ -47,6 +47,11 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid #77
 .gallery-land figcaption{color:#888;font-size:13px;line-height:1.6;margin-top:12px}
 .gallery-wide{margin-top:28px}
 .gallery-wide img{display:block;width:100%;max-width:820px;height:auto;border-radius:14px;border:1px solid #262626}
+.sub-label{font-size:11px;letter-spacing:.12em;color:#8a8a8a;text-transform:uppercase;margin:48px 0 20px;padding-top:28px;border-top:1px solid #1f1f1f}
+.gallery-mac-hero{margin-top:0}
+.gallery-mac-hero figure{margin:0}
+.gallery-mac-hero img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid #262626}
+.gallery-mac-hero figcaption{color:#888;font-size:13px;line-height:1.6;margin-top:12px}
 .steps{padding-left:20px;font-size:16px;line-height:1.9;color:#d8d8d8;max-width:740px}
 .steps li{padding:6px 0}
 .steps code{font-size:13px;background:#1a1a1a;padding:2px 7px;border-radius:5px;color:#eee}
