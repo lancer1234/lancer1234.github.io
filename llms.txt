@@ -4,6 +4,13 @@
 
 - [Project directory](https://makotolab.tw/#projects): software, wearable and web projects.
 
+## AirPulse
+
+- [Official project page](https://makotolab.tw/projects/airpulse/): rootless wireless audio bridge from Android phones, tablets, and Android TV / Google TV to Apple HomePod, Apple TV, and AirPlay 2 speakers with hardware remote volume control.
+- [Repository](https://github.com/lancer1234/AirPulse): Kotlin / Android source code (MIT license) and issue tracking.
+- [Releases](https://github.com/lancer1234/AirPulse/releases): latest APK downloads.
+- [Project facts](https://makotolab.tw/projects/airpulse/llms.txt): supported receivers, AudioPlaybackCapture boundaries, and local-first privacy.
+
 ## ㄅㄆMac ㄈ / bopo MAC fo
 
 - [Official project page](https://makotolab.tw/projects/bopo-mac-fo/): Mac-style Bopomofo typing logic on Windows; maintained by MAKOTO LAB, built on McBopomofoWeb and PIME.

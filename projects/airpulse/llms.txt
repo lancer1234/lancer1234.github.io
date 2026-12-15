@@ -1,0 +1,19 @@
+# AirPulse
+
+> A MAKOTO LAB open-source wireless audio bridge that streams Android phone, tablet, and Android TV / Google TV playback audio to Apple HomePod, HomePod mini, Apple TV, AirPlay / AirPlay 2 speakers, and DLNA renderers over local Wi-Fi without root.
+
+## Authoritative pages
+- [Official project page](https://makotolab.tw/projects/airpulse/): product overview, architecture diagrams, installation guide, and FAQ.
+- [MAKOTO LAB](https://makotolab.tw/): maintaining studio.
+- [Build story / note](https://makotolab.tw/blog/airpulse/): engineering background on resampling, scheduling presets, and TV remote integration.
+- [Source repository](https://github.com/lancer1234/AirPulse): Kotlin / Android source code (MIT license) and issue tracker.
+- [Releases](https://github.com/lancer1234/AirPulse/releases): latest APK downloads and release notes.
+
+## Verified product facts
+- Name: AirPulse (installed app label: AirPulse TV).
+- Maintainer: MAKOTO LAB / lancer1234. License: MIT.
+- Platforms: Android 8.0+ phones, tablets, Android TV, and Google TV (sender); Apple HomePod, HomePod mini, Apple TV 4K, AirPlay / AirPlay 2 speakers, and DLNA renderers (receivers).
+- Audio capture: uses Android AudioPlaybackCapture (no root required); supports apps that permit playback capture (e.g., YouTube, Spotify, KKBOX, Kodi, VLC, Plex). Apps enforcing hardware DRM (Widevine L1, such as Netflix or Disney+) cannot be captured by third-party software.
+- Audio pipeline: 48 kHz native capture with continuous-phase resampling to 44.1 kHz, scheduling presets (such as 150 ms), and automatic local speaker muting while streaming.
+- TV remote control: optional AccessibilityService integration maps physical TV remote Volume Up, Volume Down, and Mute buttons directly to HomePod volume.
+- Privacy: local-first on the user's Wi-Fi network; no user accounts, no ads, and no audio data collection.
